@@ -1,0 +1,840 @@
+/*
+  /events page styles (unlisted page).
+
+  Imported by src/pages/events.astro only, after src/styles/automotive.css, which
+  it depends on: the Events page is /automotive's sister and shares its tokens,
+  type scale, frames, video controls, brand strip, offers list, about, ledger and
+  contact block. This file holds only what differs, so the two pages cannot drift
+  apart by accident and /automotive's stylesheet is left untouched. It adds no
+  colour or font of its own.
+
+  What differs:
+    - the opening: its headline is longer ("ART ACTIVATIONS" is the longest line
+      of either page), it carries one paragraph and a call to action, and its
+      picture is a portrait, so on a screen it fills the right half and melts into
+      the ink instead of filling the frame;
+    - the call to action: a button, so it is easy to see and to tap;
+    - the offers section: a two-paragraph introduction and a picture per offer;
+    - the gallery: two rows of finished pieces, each row's pieces level;
+    - production: four pieces, not four roles, one of them landscape, under a
+      ruled row of four points;
+    - the surfaces of the approach, production and process sections;
+    - the contact block: the call to action labels the two routes.
+
+  Breakpoints are the same as /automotive's: 600, 768, 1024, 1280 (px), min-width
+  only. Everything is unlayered on purpose, like the file it extends.
+*/
+
+/*
+  Running text on this page breaks inside a word only when the word cannot fit its
+  column at all, which happens only when a visitor has raised the browser's default
+  text size (a 200 per cent root size in a narrow column). It changes nothing
+  otherwise; the shared stylesheet leaves such a word to run past the column.
+*/
+.evt-page .auto-lead,
+.evt-page .auto-body {
+  overflow-wrap: break-word;
+}
+
+/* ------------------------------------------------------------------- hero */
+
+/*
+  The longest line of the headline is "ART ACTIVATIONS" (about 8.4 em wide,
+  against 5.9 em for "CAR LOVERS."): the sizes below keep it as wide on the page
+  as that page's statement is, so it never reaches the screen edge. A long word
+  never runs past the screen either when a visitor has raised the browser's
+  default text size.
+*/
+.evt-hero-statement {
+  font-size: clamp(1.6rem, calc((100vw - 2 * var(--gutter)) / 8.8), 3.4rem);
+  overflow-wrap: anywhere;
+}
+
+/* The call to action, under the paragraph. */
+.evt-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.75rem;
+}
+
+/*
+  The picture is a portrait: an artist at a large wall, the head and the raised
+  can in the upper half. On a phone or a tablet it is a window on top of the type
+  (as on /automotive), steered up so the head and the can stay in frame.
+*/
+.evt-hero .auto-hero-art img {
+  object-position: 50% 28%;
+}
+
+/*
+  A little shorter than /automotive's picture on a phone, so that the button is on
+  the first screen of the usual phones (it would otherwise start at the very foot
+  of a 390 x 844 one). The portrait fits this window closely (about 0.8 to 0.9
+  against 0.80).
+*/
+.evt-hero .auto-hero-art {
+  height: clamp(20rem, 56svh, 36rem);
+}
+
+@media (min-width: 768px) {
+  .evt-hero-statement {
+    font-size: clamp(2.9rem, 7.4vw, 4.6rem);
+  }
+
+  .evt-hero-intro {
+    max-width: 34rem;
+  }
+
+  .evt-hero-actions {
+    margin-top: 2rem;
+  }
+
+  .evt-hero .auto-hero-art {
+    height: clamp(26rem, 58svh, 44rem);
+  }
+
+  .evt-hero .auto-hero-art img {
+    object-position: 50% 24%;
+  }
+}
+
+/*
+  Screens. The opening is two halves: the type on the ink at the left, the artist
+  on the right half, which melts into the ink at its left edge (a mask, so there
+  is no seam and no box). The picture is 1000 px wide and shown at 0.7 to 0.96 of
+  its size, so it stays sharp; the type never stands on the photograph (the
+  statement ends before the fade begins at 1024, 1440 and 1920 px), so its
+  contrast does not depend on the picture. The only text over the picture is the
+  small contact link at the top right, which has its own shade.
+*/
+@media (min-width: 1024px) {
+  .evt-hero-statement {
+    font-size: clamp(3.2rem, 5.2vw, 6.8rem);
+  }
+
+  .evt-hero-intro {
+    max-width: 27rem;
+  }
+
+  .evt-hero-actions {
+    margin-top: 2.25rem;
+  }
+
+  .evt-hero .auto-hero-art {
+    left: auto;
+    height: auto;
+    /*
+      About half of the opening, but never so wide that it reaches the type: the
+      headline ends at about 44 per cent of the width after the page's margin
+      (8.4 em at 5.2 vw), so the picture starts after it at every width.
+    */
+    width: min(52%, calc(53vw - var(--bleed)));
+    /* Only the mask's alpha counts: the opaque stop is any colour. */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--color-ink) 38%);
+    mask-image: linear-gradient(to right, transparent 0%, var(--color-ink) 38%);
+  }
+
+  .evt-hero .auto-hero-art img {
+    object-position: 50% 26%;
+  }
+
+  .evt-hero .auto-hero-veil {
+    background:
+      radial-gradient(
+        ellipse 70% 30% at 100% 0%,
+        color-mix(in srgb, var(--color-ink) 82%, transparent) 0%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-ink) 46%, transparent) 0%,
+        transparent 22%
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in srgb, var(--color-ink) 44%, transparent) 0%,
+        transparent 24%
+      );
+  }
+}
+
+@media (min-width: 1280px) {
+  .evt-hero-intro {
+    max-width: 33rem;
+  }
+}
+
+/*
+  Screens that are wide but short (a 1280 x 720 laptop): the opening carries more
+  type than /automotive's (three lines of headline, a paragraph and a button), so
+  on these the type is sized from the height as well as the width, and the
+  headline can never touch the logo above it. The opening grows a little past the
+  fold rather than crowd; on every taller screen these rules do not apply.
+*/
+@media (min-width: 1024px) {
+  .evt-hero .auto-hero-layout {
+    row-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 900px) {
+  .evt-hero-statement {
+    font-size: clamp(3rem, min(5.2vw, 9svh), 6.8rem);
+  }
+
+  .evt-hero-intro {
+    margin-top: 1.25rem;
+    font-size: clamp(0.95rem, min(1.35vw, 2.3svh), 1.45rem);
+  }
+
+  .evt-hero-actions {
+    margin-top: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------ call to action */
+
+/*
+  The page's one call to action, a link set as a button: a solid block of paper on
+  ink (and ink on paper where the section is light), at least 48 px tall and wide
+  enough to hit with a thumb, in the label type of the page's links. It reads as
+  the thing to press, so it is the first control in the opening and comes back once,
+  after the proof. On hover it turns into its own outline and the arrow moves; the
+  focus ring is the page's own. It is a link (it jumps to the contact block).
+*/
+.evt-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  /* On a phone the button is the width of the column, so it is the easiest thing to hit. */
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--color-paper-bright);
+  background: var(--color-paper-bright);
+  font-family: var(--font-notation);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.evt-cta:hover {
+  background: transparent;
+  color: var(--color-paper-bright);
+}
+
+.evt-cta-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.evt-cta:hover .evt-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* On a light section: ink on paper, the same way round. */
+.evt-cta--ink {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper-bright);
+}
+
+.evt-cta--ink:hover {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+/* From 600 px the button is as wide as its label needs, and its label never wraps (on a narrower screen it may, for a visitor who has raised the default text size). */
+@media (min-width: 600px) {
+  .evt-cta {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ------------------------------------------------------------ logo strip */
+
+/*
+  Seven marks instead of /automotive's five. Phones and tablets: four then three,
+  each row flush to both margins (four columns of the shared strip's grid): the
+  first row is the four narrow marks, the second the wide Majid Al Futtaim mark
+  between two others, centred across the two middle columns. /automotive's strip
+  becomes one flex row at 768 px; with seven marks there is not room for that
+  until 1024 px (at 768 px the gaps would be about half a mark's width), so the
+  grid is kept up to there and the flex row comes back at 1024 px. In the flex row
+  the `grid-column` and `justify-self` placements do not apply. The three marks
+  /automotive already sizes keep its sizes; the four chosen for this page are
+  sized one by one in the same way (a mark is held smaller or larger by its own
+  proportion, never one common height), and `--k` of the shared strip scales all
+  seven together by screen.
+*/
+.auto-brands-list {
+  grid-template-columns: repeat(4, auto);
+}
+
+.auto-brand--bmw-group {
+  grid-column: 1;
+}
+
+.auto-brand--binance {
+  --h: 44px;
+  grid-column: 2;
+  justify-self: center;
+}
+
+.auto-brand--world-art-dubai {
+  --h: 56px;
+  grid-column: 3;
+  justify-self: center;
+}
+
+.auto-brand--sikka {
+  --h: 56px;
+  grid-column: 4;
+  justify-self: end;
+}
+
+.auto-brand--finance-house {
+  --h: 52px;
+  grid-column: 1;
+  justify-self: start;
+}
+
+.auto-brand--majid-al-futtaim {
+  grid-column: 2 / span 2;
+  justify-self: center;
+}
+
+.auto-brand--louis-vuitton {
+  grid-column: 4;
+  justify-self: end;
+}
+
+@media (min-width: 768px) {
+  .auto-brands-list {
+    display: grid;
+    row-gap: 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .auto-brands-list {
+    display: flex;
+    row-gap: 0;
+  }
+}
+
+/* ----------------------------------------------------------- what we do */
+
+/* The paragraph after the lead line is a block in the layout's third row: it stacks from the top (the row may be taller than it is), close to the lead above. */
+.evt-wwd-support {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+@media (min-width: 600px) {
+  .evt-wwd .evt-wwd-support {
+    margin-top: -0.8rem;
+  }
+}
+
+/*
+  Each offer carries its own picture (4:3, all four the same size). The rules are
+  written at the page's own specificity (`.evt-wwd ...`) so they win over
+  /automotive's placements, which are made for a single tall picture beside the
+  list that this section no longer has.
+
+  Very small phones (under 360 px): the name, the text, then the picture across
+  the column. Phones from 360 px: the offer is a magazine line, the name and the
+  text in one column and the picture in the other, which bleeds off the screen's
+  edge, and the picture changes side from one offer to the next (right, left,
+  right, left): the four offers take about half the height they took when each
+  picture stood under its text, and the pictures are still half the screen wide,
+  not thumbnails. From 768 px the picture is always at the right.
+*/
+.evt-wwd-art {
+  margin-top: 1.1rem;
+}
+
+.evt-wwd-art .auto-frame {
+  width: 100%;
+  aspect-ratio: var(--r);
+}
+
+/* No picture stands beside the lead line any more: it takes the width of the column (from 600 px, /automotive's eight columns). */
+.evt-wwd .auto-wwd-lead {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .evt-wwd .auto-wwd-lead {
+    grid-column: 1 / span 8;
+  }
+}
+
+@media (min-width: 360px) {
+  .evt-wwd .auto-wwd-item {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    column-gap: 1rem;
+    align-items: start;
+    padding-block: 1rem 1.25rem;
+  }
+
+  /* The name runs across both columns (a long word never breaks), then the text and the picture share the line. */
+  .evt-wwd .auto-wwd-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 0.7rem;
+  }
+
+  .evt-wwd .auto-wwd-copy {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 0.55rem;
+  }
+
+  /* In the half column the text is set a touch tighter (16 px on a 1.5 line) so an offer does not grow into a tall strip of short lines. */
+  .evt-wwd .auto-wwd-copy .auto-body {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .evt-wwd-art {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 calc(var(--gutter) * -1) 0 0;
+  }
+
+  .evt-wwd .auto-wwd-item:nth-child(even) {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+  }
+
+  .evt-wwd .auto-wwd-item:nth-child(even) .auto-wwd-copy {
+    grid-column: 2;
+  }
+
+  .evt-wwd .auto-wwd-item:nth-child(even) .evt-wwd-art {
+    grid-column: 1;
+    margin: 0 0 0 calc(var(--gutter) * -1);
+  }
+}
+
+/* Tablets: the introduction across the page, then the list; in every offer the name over its text at the left, the picture at the right (no zigzag, no bleed). */
+@media (min-width: 768px) {
+  .evt-wwd .auto-wwd-item,
+  .evt-wwd .auto-wwd-item:nth-child(even) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    /* The picture spans the name and the text: the height it adds goes under the text, not between the name and the text. */
+    grid-template-rows: auto 1fr;
+    column-gap: var(--gap);
+    padding-block: clamp(1rem, 1.3vw, 1.4rem);
+  }
+
+  .evt-wwd .auto-wwd-name,
+  .evt-wwd .auto-wwd-copy,
+  .evt-wwd .auto-wwd-item:nth-child(even) .auto-wwd-name,
+  .evt-wwd .auto-wwd-item:nth-child(even) .auto-wwd-copy {
+    grid-column: 1;
+  }
+
+  .evt-wwd .auto-wwd-copy {
+    grid-row: 2;
+    gap: 0.8rem;
+  }
+
+  .evt-wwd .auto-wwd-copy .auto-body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .evt-wwd .auto-wwd-name {
+    margin-bottom: 0.5rem;
+  }
+
+  .evt-wwd-art,
+  .evt-wwd .auto-wwd-item:nth-child(even) .evt-wwd-art {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+}
+
+/*
+  Screens: the heading stands over the names and the introduction over the texts
+  (one table, as on /automotive), then every offer is three columns, the name,
+  the text and the picture. The picture is a quarter of the width: large enough
+  to read as a picture, small enough that four of them stay a list.
+*/
+@media (min-width: 1024px) {
+  .evt-wwd .auto-wwd-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    row-gap: 0;
+  }
+
+  .evt-wwd .auto-wwd-head {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+  }
+
+  .evt-wwd .auto-wwd-lead {
+    grid-column: 6 / span 7;
+    grid-row: 1;
+  }
+
+  .evt-wwd .auto-wwd-support {
+    grid-column: 6 / span 7;
+    grid-row: 2;
+    margin-top: 1.1rem;
+  }
+
+  .evt-wwd .auto-wwd-list {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: clamp(1.75rem, 2.8vw, 2.75rem);
+  }
+
+  /* A small laptop gives the picture a third of the line (a quarter would be 200 px wide). */
+  .evt-wwd .auto-wwd-item,
+  .evt-wwd .auto-wwd-item:nth-child(even) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  }
+
+  .evt-wwd .auto-wwd-name,
+  .evt-wwd .auto-wwd-item:nth-child(even) .auto-wwd-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .evt-wwd .auto-wwd-copy,
+  .evt-wwd .auto-wwd-item:nth-child(even) .auto-wwd-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .evt-wwd-art,
+  .evt-wwd .auto-wwd-item:nth-child(even) .evt-wwd-art {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* Wide screens: the picture is a quarter of the width, the name has room for one line. */
+@media (min-width: 1280px) {
+  .evt-wwd .auto-wwd-item,
+  .evt-wwd .auto-wwd-item:nth-child(even) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  }
+}
+
+/* ------------------------------------------------------ production (wall) */
+
+.evt-real {
+  background: var(--color-paper);
+  padding-block: calc(var(--pad) * 0.9);
+}
+
+/* Phones: the title, the two paragraphs, the four points two by two, then the wall edge to edge. */
+.evt-real-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.5rem;
+}
+
+.evt-real-col {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+/* The four points: type only, each under its own hairline, two by two on a phone and in one row from 768 px. */
+.evt-real-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evt-real-points li {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hair);
+  font-family: var(--font-notation);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+/*
+  Phones: two rows of two pieces, edge to edge. In a row each piece takes a share
+  equal to its own proportion, so the two pieces of a row stand level whatever
+  their shapes (the landscape site picture is wider than the portraits).
+*/
+.evt-real-wall {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0.5rem calc(var(--gutter) * -1) 0;
+}
+
+.evt-real-row {
+  display: flex;
+  gap: 0.625rem;
+  align-items: end;
+}
+
+.evt-real-item {
+  min-width: 0;
+  margin: 0;
+  flex: var(--r-art) 1 0;
+}
+
+/* Every frame keeps the proportion of its own picture (`--r-art`): a portrait is never cropped into a wide box. */
+.evt-real-item .auto-frame {
+  width: 100%;
+  aspect-ratio: var(--r-art);
+}
+
+/* Tablets: the two text columns side by side, the four pieces in one row under them, inside the margins. */
+@media (min-width: 768px) {
+  .evt-real-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+
+  .evt-real-head {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .evt-real-col--a {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+  }
+
+  .evt-real-col--b {
+    grid-column: 7 / span 6;
+    grid-row: 2;
+  }
+
+  .evt-real-points {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  /* The two rows become one: each piece takes a share of the row equal to its own proportion, which is what makes their heights match at every width. */
+  .evt-real-wall {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 4;
+    gap: var(--gap);
+    margin: 0;
+  }
+
+  .evt-real-row {
+    display: contents;
+  }
+}
+
+/* Screens: the row runs edge to edge (the text above keeps the page's margins) and the pieces are about a tenth larger for it. */
+@media (min-width: 1024px) {
+  .evt-real-wall {
+    gap: 1.25rem;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}
+
+/* Wide screens: the title, then the two columns of text, in one row above the points and the wall. */
+@media (min-width: 1280px) {
+  .evt-real-head {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+
+  .evt-real-col--a {
+    grid-column: 5 / span 4;
+    grid-row: 1;
+  }
+
+  .evt-real-col--b {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+  }
+
+  .evt-real-points {
+    grid-row: 2;
+  }
+
+  .evt-real-wall {
+    grid-row: 3;
+  }
+}
+
+/* ---------------------------------------------------------------- gallery */
+
+/*
+  The artistic range: on paper, right after the dark BMW section. Two rows at
+  every width, edge to edge: one wide mural across the page, then two pieces side
+  by side, each piece taking a share of its row equal to its own proportion so the
+  pieces of a row stand level. On a phone that is a lead image and two secondary
+  ones under it, with 10 px between them; from 768 px the title stands at the left
+  and the words at the right above the rows, which are as tall as their pieces
+  allow.
+*/
+.evt-gallery {
+  background: var(--color-paper);
+}
+
+.evt-gallery-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.5rem;
+}
+
+.evt-gallery-copy {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.evt-gallery-rows {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0.5rem calc(var(--gutter) * -1) 0;
+}
+
+.evt-gallery-row {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.evt-gallery-item {
+  flex: var(--r-art) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.evt-gallery-item .auto-frame {
+  width: 100%;
+  aspect-ratio: var(--r-art);
+}
+
+/* Under the rows, the call to action comes back once, where a reader who has seen the proof decides. */
+.evt-gallery-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .evt-gallery-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .evt-gallery-head {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+  }
+
+  .evt-gallery-copy {
+    grid-column: 7 / span 6;
+    grid-row: 1;
+  }
+
+  .evt-gallery-rows {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: var(--gap);
+    margin: 0;
+  }
+
+  .evt-gallery-row {
+    gap: var(--gap);
+  }
+
+  .evt-gallery-foot {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+}
+
+/* Screens: the rows run edge to edge, like the wall of the section above. */
+@media (min-width: 1024px) {
+  .evt-gallery-rows {
+    gap: 1.25rem;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .evt-gallery-row {
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .evt-gallery-head {
+    grid-column: 1 / span 5;
+  }
+
+  .evt-gallery-copy {
+    grid-column: 7 / span 5;
+  }
+}
+
+/* ------------------------------------------- approach, process, contact */
+
+/*
+  The approach and the process stand on the soft surface, between the paper of the
+  gallery and of production, so no two neighbours share a surface. The process
+  then needs no rule at its head and the same air above and below.
+*/
+.evt-about,
+.evt-process {
+  background: var(--surface-soft);
+  padding-block: calc(var(--pad) * 0.9);
+}
+
+.evt-process .auto-process-layout {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* The call to action of the contact block, over its two routes. */
+.evt-contact-cta {
+  margin: 0 0 1rem;
+}
+
+/* ----------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .evt-cta:hover .evt-cta-arrow {
+    transform: none;
+  }
+
+  .evt-cta {
+    transition: none;
+  }
+}

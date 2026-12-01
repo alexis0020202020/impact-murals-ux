@@ -1,0 +1,85 @@
+---
+/**
+ * /events: an outreach landing page for brands, agencies, producers and
+ * organisers. UNLISTED: online at its own address, for people who are sent it.
+ *
+ * It is /automotive's sister, built on the same stylesheet and the same
+ * conventions (src/styles/automotive.css, then src/styles/events.css for what
+ * differs). Order of the page (the owner's new copy, 28 November 2026): the
+ * opening with the studio's logo strip right under it, what the studio does (four
+ * formats), the selected work (a BMW painted live), the artistic range (a gallery
+ * of finished pieces from the studio's wider portfolio), the studio's approach,
+ * production, how a project runs and how to reach the studio. The surfaces
+ * alternate: ink (opening, strip), paper (offers), ink (BMW), paper (gallery),
+ * soft (approach), paper (production), soft (process), ink (contact). The artwork
+ * leads; type supports it. The copy is kept in src/content/events.ts. Media is
+ * provisional and every file is real (docs/EVENTS-MEDIA.md).
+ *
+ * UNLISTED, NOT PRIVATE. The page is deliberately not in the route registry
+ * (src/lib/routes.ts), so it is in no sitemap and has no breadcrumb; nothing on
+ * the site links to it; and it carries `noindex`. Anyone who has the address can
+ * open it. The output check (scripts/validate-content.mjs) names it among the
+ * unlisted pages, which excuses it from the orphan rule only while it stays
+ * noindex. Listing it (sitemap, links, indexing) is a separate decision.
+ */
+import { getImage } from "astro:assets";
+import "@/styles/automotive.css";
+import "@/styles/events.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/events/Hero.astro";
+import Brands from "@/components/events/Brands.astro";
+import WhatWeDo from "@/components/events/WhatWeDo.astro";
+import Editorial from "@/components/events/Editorial.astro";
+import Bmw from "@/components/events/Bmw.astro";
+import Gallery from "@/components/events/Gallery.astro";
+import About from "@/components/events/About.astro";
+import Process from "@/components/events/Process.astro";
+import ContactCta from "@/components/events/ContactCta.astro";
+import { eventsSeo } from "@/content/events";
+import { global } from "@/content/global";
+import { requireEventMedia } from "@/lib/events-media";
+
+/*
+  Link preview, as on /automotive: the opening picture cropped to the 1200x630
+  JPEG that messengers and social cards read reliably.
+*/
+const hero = await requireEventMedia("EVENTS_HERO");
+const preview = await getImage({
+  src: hero.image,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  position: "center",
+  format: "jpeg",
+  quality: 82
+});
+const canonical = new URL("/events/", global.domain).toString();
+---
+
+<BaseLayout
+  title={eventsSeo.title}
+  description={eventsSeo.description}
+  canonical={canonical}
+  ogImage={preview.src}
+  noindex
+  minimal
+>
+  <div class="auto-page evt-page">
+    <Hero />
+    <Brands />
+    <WhatWeDo />
+    <Bmw />
+    <Gallery />
+    <About />
+    <Editorial />
+    <Process />
+    <ContactCta />
+  </div>
+</BaseLayout>
+
+<script>
+  import { initAutomotiveMotion } from "@/lib/automotive-motion";
+  import { initAutomotiveVideo } from "@/lib/automotive-video";
+  initAutomotiveMotion(document);
+  initAutomotiveVideo(document);
+</script>

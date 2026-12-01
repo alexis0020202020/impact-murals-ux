@@ -1,0 +1,42 @@
+---
+import { about } from "@/content/events";
+import { requireEventMedia } from "@/lib/events-media";
+import EventMedia from "./EventMedia.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  Who is behind the work, as on /automotive: the studio's own words and the
+  studio at work. The clip is the one the homepage shows beside the same heading
+  (the same file, reused by address, kept at its native 16:9), set beside the text
+  and not around it: it supports the words, it is not a project and carries no
+  caption or client name. The first paragraph is the lead, the two that follow
+  are body text (how a project starts, how the studio works with creative teams).
+  It stands on the soft surface, between the gallery's paper and production's.
+*/
+const media = await requireEventMedia("STUDIO_AT_WORK");
+const [lead, ...rest] = about.body;
+---
+
+<section class="auto-section auto-about evt-about" aria-labelledby="evt-about-title">
+  <div class="auto-wrap">
+    <div class="auto-about-layout">
+      <h2 id="evt-about-title" class="headline-display auto-title-lg auto-about-head" data-auto-reveal>{about.headline}</h2>
+
+      <div class="auto-about-media" data-auto-reveal>
+        <div data-auto-scale>
+          <EventMedia
+            media={media}
+            mediaSlot="STUDIO_AT_WORK"
+            alt={about.alt}
+            sizes="(min-width: 1280px) 52vw, (min-width: 640px) 46vw, 90vw"
+          />
+        </div>
+      </div>
+
+      <div class="auto-about-copy" data-auto-reveal>
+        <p class="auto-lead"><Tight text={lead} /></p>
+        {rest.map((paragraph) => <p class="auto-body"><Tight text={paragraph} /></p>)}
+      </div>
+    </div>
+  </div>
+</section>

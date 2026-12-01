@@ -1,0 +1,78 @@
+---
+import { gallery, hero } from "@/content/events";
+import { requireEventMedia } from "@/lib/events-media";
+import EventMedia from "./EventMedia.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  The artistic range ("ART TAKES MANY FORMS."): an editorial gallery of finished
+  pieces from the studio's wider portfolio, in the page's wall rhythm. A display
+  title, the text beside it, then two rows of pictures: one wide mural across
+  the page, then two pieces side by side. In a row every piece keeps the
+  proportion of its own picture (`--r-art`) and takes a share of the row equal to
+  it, which is what makes the pieces of a row stand level at every width. Nothing
+  is captioned: the pieces are examples of the studio's range (a painted
+  environment, a mural, a facade), never presented as event projects, and the
+  page names no client, title or place for them. The call to action comes back
+  here once, where a reader who has seen the proof decides.
+
+  Phones: one column, each piece edge to edge. Screens: two rows, edge to edge.
+*/
+const [lead, ...support] = gallery.body;
+const rows = await Promise.all(
+  gallery.rows.map((row) =>
+    Promise.all(
+      row.map(async (piece) => {
+        const media = await requireEventMedia(piece.slot);
+        const ratio = Number((media.image.width / media.image.height).toFixed(4));
+        return { ...piece, media, ratio };
+      })
+    )
+  )
+);
+// From 768 px a piece takes a share of its row equal to its own proportion: what the browser should expect to fetch.
+const sizesFor = (row: typeof rows[number], ratio: number) => {
+  const total = row.reduce((sum, piece) => sum + piece.ratio, 0);
+  return `(min-width: 768px) ${Math.ceil((ratio / total) * 100)}vw, 100vw`;
+};
+---
+
+<section class="auto-section evt-gallery" aria-labelledby="evt-gallery-title">
+  <div class="auto-wrap">
+    <div class="evt-gallery-layout">
+      <h2 id="evt-gallery-title" class="headline-display auto-title-md evt-gallery-head" data-auto-reveal>
+        {gallery.headline}
+      </h2>
+
+      <div class="evt-gallery-copy" data-auto-reveal>
+        <p class="auto-lead"><Tight text={lead} /></p>
+        {support.map((paragraph) => <p class="auto-body"><Tight text={paragraph} /></p>)}
+      </div>
+
+      <div class="evt-gallery-rows">
+        {rows.map((row) => (
+          <div class="evt-gallery-row">
+            {row.map((piece) => (
+              <figure class="evt-gallery-item" style={`--r-art:${piece.ratio}`} data-auto-reveal>
+                <div data-auto-scale>
+                  <EventMedia
+                    media={piece.media}
+                    mediaSlot={piece.slot}
+                    alt={piece.alt}
+                    sizes={sizesFor(row, piece.ratio)}
+                  />
+                </div>
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div class="evt-gallery-foot" data-auto-reveal>
+        <a class="evt-cta evt-cta--ink" href="#contact" data-track="events_gallery_contact"
+          ><span>{hero.primary}</span><span class="evt-cta-arrow" aria-hidden="true">{hero.primaryArrow}</span></a
+        >
+      </div>
+    </div>
+  </div>
+</section>

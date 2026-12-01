@@ -26,6 +26,14 @@ import process from "node:process";
 
 const DIST = "dist";
 
+/*
+  Pages that are online on purpose without being part of the site: reached only by
+  someone who is sent the address. Each is excused from the orphan rule, and only
+  while it is marked noindex (which also keeps it out of the sitemaps, checked
+  below). Adding a route here is a publication decision of the site's owner.
+*/
+const UNLISTED = new Set(["/events"]);
+
 async function walk(dir) {
   const out = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -142,7 +150,11 @@ while (queue.length) {
   }
 }
 
-for (const route of pages.keys()) {
+for (const [route, page] of pages) {
+  if (UNLISTED.has(route)) {
+    if (!page.noindex) problems.push(`${route}: listed as unlisted but not marked noindex.`);
+    continue;
+  }
   if (!reached.has(route)) problems.push(`${route}: orphan. No path of links reaches it from the homepage.`);
 }
 
@@ -281,8 +293,8 @@ if (isStressBuild) {
 }
 
 console.log(
-  `Checked ${files.length} pages, all reachable from the homepage: ${reached.size === pages.size}` +
-    ".\n"
+  `Checked ${files.length} pages, all reachable from the homepage (unlisted pages aside): ` +
+    `${[...pages.keys()].every((route) => reached.has(route) || UNLISTED.has(route))}.\n`
 );
 
 if (warnings.length) {

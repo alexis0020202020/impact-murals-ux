@@ -1,0 +1,46 @@
+---
+import type { ImageMetadata } from "astro";
+import { brands } from "@/content/events";
+import bmwGroup from "@/assets/automotive-brands/bmw-group.webp";
+import majidAlFuttaim from "@/assets/automotive-brands/majid-al-futtaim.webp";
+import louisVuitton from "@/assets/automotive-brands/louis-vuitton.webp";
+import binance from "@/assets/events-brands/binance.webp";
+import sikka from "@/assets/events-brands/sikka.webp";
+import financeHouse from "@/assets/events-brands/finance-house.webp";
+import worldArtDubai from "@/assets/events-brands/world-art-dubai.webp";
+
+/*
+  The studio's logo strip, in the manner of /automotive's: marks in one quiet
+  row on the opening's own ink (four then three below 1024 px), no heading, no
+  caption, no card, no carousel. Three are /automotive's trimmed files
+  (src/assets/automotive-brands/, never copied), four are this page's own
+  (src/assets/events-brands/), all light marks on transparency, sized one by one
+  by the `.auto-brand--<id>` rules (the shared stylesheet for the first,
+  src/styles/events.css for the others). Nothing here says a brand commissioned
+  an event activation, and no logo is made or redrawn.
+*/
+const logos: Record<(typeof brands.items)[number]["id"], ImageMetadata> = {
+  "bmw-group": bmwGroup,
+  binance,
+  "world-art-dubai": worldArtDubai,
+  sikka,
+  "finance-house": financeHouse,
+  "majid-al-futtaim": majidAlFuttaim,
+  "louis-vuitton": louisVuitton
+};
+---
+
+<section class="auto-brands surface-dark" aria-label={brands.ariaLabel}>
+  <div class="auto-wrap">
+    <ul class="auto-brands-list" role="list">
+      {brands.items.map((brand) => {
+        const logo = logos[brand.id];
+        return (
+          <li class={`auto-brand auto-brand--${brand.id}`}>
+            <img src={logo.src} width={logo.width} height={logo.height} alt={brand.alt} loading="lazy" decoding="async" />
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
