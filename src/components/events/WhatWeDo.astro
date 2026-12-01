@@ -5,24 +5,14 @@ import EventMedia from "./EventMedia.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  Four formats, scannable in one glance: the same ruled list as /automotive, each
-  line a name in display type beside its text, no icons, no cards, no boxes. Each
-  offer has its own picture at the end of its line, all four in the same 4:3 frame
-  so the list keeps one rhythm: an artist painting live, a guest taking part, a
-  painted artwork, hands at a workshop table. A picture illustrates its offer and
-  is not a project, so it is not captioned. The introduction is two short
-  paragraphs, the lead line then how a concept is developed. An offer is a name
-  and one paragraph.
-
-  Phones: the name, the text, then the picture across the column. From 768 px the
-  name and the text stand in the left column and the picture at the right; from
-  1024 px the name, the text and the picture are three columns of one table. See
-  `.evt-wwd-*` in src/styles/events.css.
+  /automotive's composition: the heading, three offers as a ruled list, and one
+  large photograph beside them. No introduction and no small pictures. The
+  photograph supports the whole section and is not captioned. On a phone it
+  stands between the heading and the list; from 768 px it is the right-hand
+  column, as tall as the heading and the list together. See `.evt-wwd` in
+  src/styles/events.css.
 */
-const [lead, ...support] = whatWeDo.intro;
-const offers = await Promise.all(
-  whatWeDo.offers.map(async (offer) => ({ ...offer, media: await requireEventMedia(offer.slot) }))
-);
+const media = await requireEventMedia("WHAT_WE_DO_MAIN");
 ---
 
 <section class="auto-section auto-wwd evt-wwd" aria-labelledby="evt-wwd-title">
@@ -32,27 +22,23 @@ const offers = await Promise.all(
         {whatWeDo.headline}
       </h2>
 
-      <p class="auto-lead auto-wwd-lead" data-auto-reveal><Tight text={lead} /></p>
-      <div class="auto-wwd-support evt-wwd-support" data-auto-reveal>
-        {support.map((paragraph) => <p class="auto-body"><Tight text={paragraph} /></p>)}
+      <div class="auto-wwd-media evt-wwd-media" data-auto-scale>
+        <EventMedia
+          media={media}
+          mediaSlot="WHAT_WE_DO_MAIN"
+          alt={whatWeDo.alt}
+          sizes="(min-width: 768px) 42vw, 100vw"
+        />
       </div>
 
       <ul class="auto-wwd-list" role="list">
-        {offers.map((offer) => (
-            <li class="auto-wwd-item" data-auto-reveal>
-              <h3 class="auto-wwd-name">{offer.title}</h3>
-              <div class="auto-wwd-copy">
-                <p class="auto-body"><Tight text={offer.body} /></p>
-              </div>
-              <div class="evt-wwd-art" data-auto-scale>
-                <EventMedia
-                  media={offer.media}
-                  mediaSlot={offer.slot}
-                  alt={offer.alt}
-                  sizes="(min-width: 1024px) 26vw, (min-width: 768px) 40vw, 100vw"
-                />
-              </div>
-            </li>
+        {whatWeDo.offers.map((offer) => (
+          <li class="auto-wwd-item" data-auto-reveal>
+            <h3 class="auto-wwd-name">{offer.title}</h3>
+            <div class="auto-wwd-copy">
+              <p class="auto-body"><Tight text={offer.body} /></p>
+            </div>
+          </li>
         ))}
       </ul>
     </div>

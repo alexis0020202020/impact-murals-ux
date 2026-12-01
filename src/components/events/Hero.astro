@@ -6,20 +6,18 @@ import HeroLogo from "../HeroLogo.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  The opening, built on /automotive's: one picture, the type over the ink at the
-  lower left, the animated mark above. The picture is a still, never a clip, so
-  nothing but the title and this picture is on the critical path.
+  The opening, built on /automotive's: the type on the ink, the studio's "Art for
+  Brands" film beside or above it, the animated mark above. The film is a
+  portrait (3:4), so it is not stretched across the width: from 768 px it fills a
+  column at the right, close to its own proportion, and melts into the ink at its
+  left edge; on a phone it sits above the type. The headline, one paragraph, and
+  no button: the small link at the top right is the page's way to the contact
+  block.
 
-  The picture is a portrait (an artist spray-painting a large wall, 1000 x 1246),
-  so on a screen it is not stretched across the width: it fills the right half of
-  the opening and melts into the ink at its left edge, and the type stands on the
-  ink, where contrast never depends on the photograph. On a phone or a tablet it
-  sits above the type, as on /automotive. See `.evt-hero` in src/styles/events.css.
-
-  The type reads in this order: the headline (the three formats, the page's one
-  H1), one short paragraph, then the call to action, a button, so it is easy to
-  see and to tap. The small link at the top right is the page's navigation, as on
-  /automotive: the same jump to the contact block.
+  Only the poster (the film's first frame, an eager responsive image) and the
+  text are on the critical path. The film itself is attached after the page has
+  loaded (src/lib/events-hero-video.ts), never under reduced motion or data
+  saving, and has a pause button.
 */
 const media = await requireEventMedia("EVENTS_HERO");
 const set = await responsiveSet(media.image);
@@ -48,20 +46,15 @@ const [lead] = hero.intro;
         <div class="auto-hero-intro evt-hero-intro auto-open" style="--i:2">
           <p><Tight text={lead} /></p>
         </div>
-        <div class="evt-hero-actions auto-open" style="--i:3">
-          <a class="evt-cta" href="#contact" data-track="events_cta_contact"
-            ><span>{hero.primary}</span><span class="evt-cta-arrow" aria-hidden="true">{hero.primaryArrow}</span></a
-          >
-        </div>
       </div>
     </div>
 
     <div class="auto-hero-art">
-      <picture data-media-slot="EVENTS_HERO" data-media-state="image">
+      <div class="auto-frame evt-hero-film" data-media-slot="EVENTS_HERO" data-media-state="video" data-video-state="idle">
         <img
           src={set.src}
           srcset={set.srcset}
-          sizes="(min-width: 1024px) 52vw, 100vw"
+          sizes="(min-width: 768px) 46vw, 100vw"
           width={media.image.width}
           height={media.image.height}
           alt={hero.alt}
@@ -69,7 +62,31 @@ const [lead] = hero.intro;
           fetchpriority="high"
           decoding="async"
         />
-      </picture>
+        <video
+          class="auto-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          disableRemotePlayback
+          tabindex="-1"
+          aria-hidden="true"
+          data-hero-video
+          data-src={media.video?.src}
+        ></video>
+        <button
+          type="button"
+          class="auto-video-toggle"
+          hidden
+          aria-label={hero.pauseLabel}
+          data-video-toggle
+          data-label-pause={hero.pauseLabel}
+          data-label-play={hero.playLabel}
+        >
+          <span class="auto-video-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
       <div class="auto-hero-veil" aria-hidden="true"></div>
     </div>
   </div>

@@ -1,0 +1,32 @@
+---
+import { investment } from "@/content/events";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  /automotive's investment note with the owner's heading and range for events:
+  an editorial note, not a pricing component. The heading and the figure stand
+  together at the left (the figure is the anchor), the three sentences beside
+  them, the deposit closing the note under a ruled line. No tiers, list, button
+  or card.
+*/
+const [currency, ...amount] = investment.figure.split(" ");
+---
+
+<section class="auto-section auto-invest evt-invest" aria-labelledby="evt-invest-title">
+  <div class="auto-wrap">
+    <div class="auto-invest-layout">
+      <div class="evt-invest-head" data-auto-reveal>
+        <h2 id="evt-invest-title" class="headline-display auto-title-md">{investment.headline}</h2>
+        <p class="headline-display auto-invest-figure">
+          <span class="auto-invest-unit">{currency}</span>{" "}<span class="auto-invest-amount">{amount.join(" ")}</span>
+        </p>
+      </div>
+
+      <div class="auto-invest-copy" data-auto-reveal>
+        <p class="auto-lead"><Tight text={investment.body} /></p>
+        <p class="auto-body"><Tight text={investment.flexible} /></p>
+        <p class="auto-invest-deposit"><Tight text={investment.deposit} /></p>
+      </div>
+    </div>
+  </div>
+</section>

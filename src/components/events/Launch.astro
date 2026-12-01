@@ -1,0 +1,57 @@
+---
+import { launches } from "@/content/events";
+import { requireEventMedia } from "@/lib/events-media";
+import EventMedia from "./EventMedia.astro";
+
+/*
+  The two launch clips /automotive shows, in its composition, made compact: the
+  heading, then the two portrait clips with only the marque's name under each, no
+  description. On a screen they stand side by side on one baseline at the same
+  height; on a phone they are stacked and offset so each stays readable. The
+  clips load and play only near the screen (src/lib/automotive-video.ts).
+*/
+const [jetour, icaur] = await Promise.all([requireEventMedia("JETOUR_LAUNCH"), requireEventMedia("ICAUR_LAUNCH")]);
+const ratio = (media: typeof jetour) => Number((media.image.width / media.image.height).toFixed(4));
+---
+
+<section class="auto-section auto-launch evt-launch" aria-labelledby="evt-launch-title">
+  <div class="auto-wrap">
+    <div class="auto-launch-layout">
+      <h2 id="evt-launch-title" class="headline-display auto-title-lg auto-launch-head" data-auto-reveal>
+        {launches.headline}
+      </h2>
+
+      <div class="auto-launch-pair" style={`--ra:${ratio(jetour)};--rb:${ratio(icaur)}`}>
+        <figure class="auto-launch-a" data-auto-reveal>
+          <div data-auto-scale>
+            <EventMedia
+              media={jetour}
+              mediaSlot="JETOUR_LAUNCH"
+              alt={launches.jetour.alt}
+              class="auto-tall"
+              sizes="(min-width: 1024px) 24vw, (min-width: 768px) 40vw, 62vw"
+            />
+          </div>
+          <figcaption>
+            <h3 class="headline-display auto-title-sm">{launches.jetour.name}</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="auto-launch-b" data-auto-reveal>
+          <div data-auto-scale>
+            <EventMedia
+              media={icaur}
+              mediaSlot="ICAUR_LAUNCH"
+              alt={launches.icaur.alt}
+              class="auto-tall"
+              sizes="(min-width: 1024px) 20vw, (min-width: 768px) 34vw, 52vw"
+            />
+          </div>
+          <figcaption>
+            <h3 class="headline-display auto-title-sm auto-title--mixed">{launches.icaur.name}</h3>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

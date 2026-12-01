@@ -1,0 +1,29 @@
+---
+import { loreal } from "@/content/events";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  The second case study, in the BMW section's own voice (the same dark surface,
+  label, display title and lead) but composed differently so the two do not read
+  as one block: a ruled line sets it off, the title stands at the left and the
+  words at the right. Text only for now: no photograph of the workshop has been
+  supplied, and none may be invented or borrowed. Photographs of the children
+  need their authorisation before they are added.
+*/
+---
+
+<section class="auto-section evt-case surface-dark" aria-labelledby="evt-case-title">
+  <div class="auto-wrap">
+    <div class="evt-case-layout">
+      <h2 id="evt-case-title" class="auto-caption evt-case-head" data-auto-reveal>
+        <span class="auto-eyebrow">{loreal.eyebrow}</span>{" "}
+        <span class="headline-display auto-title-md">{loreal.title}</span>
+      </h2>
+
+      <div class="evt-case-copy" data-auto-reveal>
+        <p class="auto-lead"><Tight text={loreal.body[0]} /></p>
+        <p class="auto-body"><Tight text={loreal.body[1]} /></p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -5,12 +5,12 @@ import EventMedia from "./EventMedia.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  The selected work, composed exactly like /automotive's: the BMW being painted
+  The BMW project, composed exactly like /automotive's: the car being painted
   live (a tall, silent, native 9:16 loop, the process) beside the finished car (a
-  landscape photograph, the result), so the eye reads work in progress, then work
-  done. The text names no event or place; the section closes on the link to
-  AGMC's own article about the work (a new tab, since it leaves this page). The
-  finished car is a 1268 px photograph, cut to 4:3 from a taller portrait.
+  landscape photograph, the result), then the link to AGMC's own article (a new
+  tab, since it leaves this page). The eyebrow, title and description are
+  /automotive's, with the owner's added sentence at the end. The finished car is
+  a 1268 px photograph, cut to 4:3 from a taller portrait.
 */
 const [main, detail] = await Promise.all([requireEventMedia("BMW_PROCESS"), requireEventMedia("BMW_RESULT")]);
 // The clip's own proportions, so a phone can size it from the screen's height without a wide crop.
@@ -26,6 +26,7 @@ const ratio = Number((main.image.width / main.image.height).toFixed(4));
           <span class="headline-display auto-title-md">{bmw.title}</span>
         </h2>
         <p class="auto-lead"><Tight text={bmw.body[0]} /></p>
+        <p class="auto-body"><Tight text={bmw.body[1]} /></p>
       </div>
 
       <div class="auto-bmw-photo" data-auto-reveal>

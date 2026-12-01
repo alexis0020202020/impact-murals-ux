@@ -5,15 +5,14 @@
  *
  * It is /automotive's sister, built on the same stylesheet and the same
  * conventions (src/styles/automotive.css, then src/styles/events.css for what
- * differs). Order of the page (the owner's new copy, 28 November 2026): the
- * opening with the studio's logo strip right under it, what the studio does (four
- * formats), the selected work (a BMW painted live), the artistic range (a gallery
- * of finished pieces from the studio's wider portfolio), the studio's approach,
- * production, how a project runs and how to reach the studio. The surfaces
- * alternate: ink (opening, strip), paper (offers), ink (BMW), paper (gallery),
- * soft (approach), paper (production), soft (process), ink (contact). The artwork
- * leads; type supports it. The copy is kept in src/content/events.ts. Media is
- * provisional and every file is real (docs/EVENTS-MEDIA.md).
+ * differs). Order of the page (the owner's brief of 1 December 2026): the
+ * opening with the studio's film, the logo strip, what the studio does (one
+ * large photograph, three offers), the BMW project, the L'Oréal / Al Noor Center
+ * workshop, two vehicle launches, the studio, the investment note, how a project
+ * runs and how to reach the studio. Surfaces: ink (opening, logos), paper
+ * (offers), ink (BMW, workshop), paper (launches), soft (studio), paper
+ * (investment), soft (process), ink (contact). The copy is kept in
+ * src/content/events.ts (docs/EVENTS-MEDIA.md for the media).
  *
  * UNLISTED, NOT PRIVATE. The page is deliberately not in the route registry
  * (src/lib/routes.ts), so it is in no sitemap and has no breadcrumb; nothing on
@@ -29,10 +28,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/events/Hero.astro";
 import Brands from "@/components/events/Brands.astro";
 import WhatWeDo from "@/components/events/WhatWeDo.astro";
-import Editorial from "@/components/events/Editorial.astro";
 import Bmw from "@/components/events/Bmw.astro";
-import Gallery from "@/components/events/Gallery.astro";
+import CaseStudy from "@/components/events/CaseStudy.astro";
+import Launch from "@/components/events/Launch.astro";
 import About from "@/components/events/About.astro";
+import Investment from "@/components/events/Investment.astro";
 import Process from "@/components/events/Process.astro";
 import ContactCta from "@/components/events/ContactCta.astro";
 import { eventsSeo } from "@/content/events";
@@ -40,10 +40,11 @@ import { global } from "@/content/global";
 import { requireEventMedia } from "@/lib/events-media";
 
 /*
-  Link preview, as on /automotive: the opening picture cropped to the 1200x630
-  JPEG that messengers and social cards read reliably.
+  Link preview, as on /automotive: a picture cropped to the 1200x630 JPEG that
+  messengers and social cards read reliably. It is the photograph that opened the
+  page before the film, so the preview is the same as before.
 */
-const hero = await requireEventMedia("EVENTS_HERO");
+const hero = await requireEventMedia("WHAT_WE_DO_MAIN");
 const preview = await getImage({
   src: hero.image,
   width: 1200,
@@ -69,9 +70,10 @@ const canonical = new URL("/events/", global.domain).toString();
     <Brands />
     <WhatWeDo />
     <Bmw />
-    <Gallery />
+    <CaseStudy />
+    <Launch />
     <About />
-    <Editorial />
+    <Investment />
     <Process />
     <ContactCta />
   </div>
@@ -80,6 +82,8 @@ const canonical = new URL("/events/", global.domain).toString();
 <script>
   import { initAutomotiveMotion } from "@/lib/automotive-motion";
   import { initAutomotiveVideo } from "@/lib/automotive-video";
+  import { initEventsHeroVideo } from "@/lib/events-hero-video";
   initAutomotiveMotion(document);
   initAutomotiveVideo(document);
+  initEventsHeroVideo(document);
 </script>
