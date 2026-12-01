@@ -2,6 +2,7 @@
 import { bmw } from "@/content/events";
 import { requireEventMedia } from "@/lib/events-media";
 import EventMedia from "./EventMedia.astro";
+import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
@@ -9,8 +10,8 @@ import Tight from "../automotive/Tight.astro";
   live (a tall, silent, native 9:16 loop, the process) beside the finished car (a
   landscape photograph, the result), then the link to AGMC's own article (a new
   tab, since it leaves this page). The eyebrow, title and description are
-  /automotive's, with the owner's added sentence at the end. The finished car is
-  a 1268 px photograph, cut to 4:3 from a taller portrait.
+  /automotive's, without the year. The finished car is a 1268 px photograph, cut
+  to 4:3 from a taller portrait.
 */
 const [main, detail] = await Promise.all([requireEventMedia("BMW_PROCESS"), requireEventMedia("BMW_RESULT")]);
 // The clip's own proportions, so a phone can size it from the screen's height without a wide crop.
@@ -18,12 +19,14 @@ const ratio = Number((main.image.width / main.image.height).toFixed(4));
 ---
 
 <section id="work" class="auto-section auto-bmw evt-bmw surface-dark" aria-labelledby="evt-bmw-title">
+  <ImpactFragment fragment="10" drift={74} driftX={-20} rotate={12} class="evt-letter evt-letter--bmw-a" />
+  <ImpactFragment fragment="08" drift={52} driftX={24} rotate={-8} class="evt-letter evt-letter--bmw-b" />
   <div class="auto-wrap">
     <div class="auto-bmw-layout">
       <div class="auto-bmw-copy" data-auto-reveal>
         <h2 id="evt-bmw-title" class="auto-caption">
           <span class="auto-eyebrow">{bmw.eyebrow}</span>{" "}
-          <span class="headline-display auto-title-md">{bmw.title}</span>
+          <span class="headline-display auto-title-md" data-evt-cut>{bmw.title}</span>
         </h2>
         <p class="auto-lead"><Tight text={bmw.body[0]} /></p>
         <p class="auto-body"><Tight text={bmw.body[1]} /></p>

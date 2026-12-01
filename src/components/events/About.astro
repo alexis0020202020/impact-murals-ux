@@ -2,6 +2,7 @@
 import { about } from "@/content/events";
 import { requireEventMedia } from "@/lib/events-media";
 import EventMedia from "./EventMedia.astro";
+import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
@@ -18,9 +19,10 @@ const [lead, ...rest] = about.body;
 ---
 
 <section class="auto-section auto-about evt-about" aria-labelledby="evt-about-title">
+  <ImpactFragment fragment="06" drift={48} driftX={26} rotate={-9} class="evt-letter evt-letter--about-a" />
   <div class="auto-wrap">
     <div class="auto-about-layout">
-      <h2 id="evt-about-title" class="headline-display auto-title-lg auto-about-head" data-auto-reveal>{about.headline}</h2>
+      <h2 id="evt-about-title" class="headline-display auto-title-lg auto-about-head" data-evt-cut>{about.headline}</h2>
 
       <div class="auto-about-media" data-auto-reveal>
         <div data-auto-scale>

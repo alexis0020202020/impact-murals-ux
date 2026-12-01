@@ -3,9 +3,9 @@
  *
  * The copy is the owner's modification brief of 1 December 2026, stored exactly
  * as written. Two sections take their words from /automotive, as the brief asks,
- * word for word: the BMW project (eyebrow, title and description, plus one
- * sentence the owner added) and "ARTIST-LED. PROJECT-DRIVEN."; a test compares
- * them with src/content/automotive.ts, so a change there is noticed here. The
+ * word for word: the BMW project (eyebrow, title and description, without the
+ * year) and "ARTIST-LED. PROJECT-DRIVEN."; a test compares them with
+ * src/content/automotive.ts, so a change there is noticed here. The
  * only words that are not the owner's are the SEO title and description (left as
  * they were) and the functional labels (the small contact link, the label over
  * the two contact routes, the location, the site link, the arrows). Offer and
@@ -20,8 +20,7 @@
  * Every media slot names real files: a `still` (a picture, or the poster of a
  * clip) and optionally a `clip`, each as "<folder>/<stem>" where the folder is
  * `events` or `automotive` (src/assets/<folder>/<stem>.jpg,
- * public/videos/<folder>/<stem>.mp4). The L'Oréal / Al Noor Center case study
- * has no slot yet: no photograph of that workshop has been supplied.
+ * public/videos/<folder>/<stem>.mp4).
  */
 
 export interface EventMediaSource {
@@ -38,12 +37,14 @@ export interface EventMediaSource {
 export const eventsMedia = {
   /** The opening: the studio's "Art for Brands" film, a lighter copy made for this page (720 x 960, silent), over its first frame. */
   EVENTS_HERO: { still: "events/hero-art-for-brands", clip: "events/hero-art-for-brands" },
-  /** The one large picture of "WHAT WE DO.": the photograph that opened the page before the film (also the link preview). */
+  /** Not drawn on the page any more: the photograph that opened the page before the film. It is the link preview (the share picture), unchanged. */
   WHAT_WE_DO_MAIN: { still: "events/events-hero" },
   BMW_PROCESS: { still: "automotive/bmw-binance-main", clip: "automotive/bmw-binance-main" },
   /** The finished BMW M5 Touring (portfolio photograph, cut to 4:3). */
   BMW_RESULT: { still: "events/bmw-result" },
-  /** "BRAND LAUNCHES.": the two clips /automotive already shows, the same files. */
+  /** The L'Oréal / Al Noor Center workshop: one photograph, cut to hands, table and artwork. */
+  LOREAL_WORKSHOP: { still: "events/loreal-workshop" },
+  /** Beside the offers of "WHAT WE DO.": the two clips /automotive already shows, the same files. */
   JETOUR_LAUNCH: { still: "automotive/jetour-launch", clip: "automotive/jetour-launch" },
   ICAUR_LAUNCH: { still: "automotive/icaur-launch", clip: "automotive/icaur-launch" },
   /** The studio clip of the homepage, reused by address; its poster is the first frame the Automotive page already ships. */
@@ -102,8 +103,9 @@ export const brands = {
 } as const;
 
 /**
- * 03. What we do, composed like /automotive's: one large photograph, and the
- * three offers grouped beside it. No introduction.
+ * 03. What we do, composed like /automotive's: the three offers grouped at the
+ * left, and at the right the two vehicle launch clips (`launches`, below).
+ * No introduction.
  */
 export const whatWeDo = {
   headline: "WHAT WE DO.",
@@ -120,21 +122,20 @@ export const whatWeDo = {
       title: "Workshops & live customisation",
       body: "Hands-on creative experiences and personalised artwork on products, merchandise and objects that guests can take home."
     }
-  ],
-  /** The one picture beside the offers: it supports the whole section, so it describes none of the three. */
-  alt: "An artist in a respirator and a dark T-shirt spray-painting a large wall, a can raised in one hand, with blue outlines and pink and blue shapes behind"
+  ]
 } as const;
 
 /**
- * 04. The BMW project: /automotive's eyebrow, title and description word for
- * word, with the owner's added sentence at the end of the description.
+ * 04. The BMW project: /automotive's eyebrow, title and description, word for
+ * word, without the year ("2025" is left out of the eyebrow and of the event's
+ * name, on the owner's request of 1 December 2026; the link below is unchanged).
  */
 export const bmw = {
-  eyebrow: "BMW M5 TOURING / DUBAI, 2025",
+  eyebrow: "BMW M5 TOURING / DUBAI",
   title: "LIVE VEHICLE PAINTING.",
   body: [
-    "As part of AGMC's activation at Binance Blockchain Week 2025, Alexis live-painted a BMW M5 Touring outside Dubai's Coca-Cola Arena.",
-    "Visitors could watch the spray-painted artwork take shape directly on the vehicle. Guests could watch the artwork come to life throughout the event."
+    "As part of AGMC's activation at Binance Blockchain Week, Alexis live-painted a BMW M5 Touring outside Dubai's Coca-Cola Arena.",
+    "Visitors could watch the spray-painted artwork take shape directly on the vehicle."
   ],
   /** AGMC's own article, the same link as /automotive (new tab). The arrow is drawn separately, hidden from screen readers. */
   article: {
@@ -148,7 +149,8 @@ export const bmw = {
 
 /**
  * 05. The workshop with L'Oréal and Al Noor Center, in the owner's words, with
- * no claim beyond them. Text only until the workshop's photographs are supplied.
+ * no claim beyond them. One photograph, cut to the hands, the table and the
+ * artwork.
  */
 export const loreal = {
   eyebrow: "L’ORÉAL / AL NOOR CENTER.",
@@ -156,18 +158,21 @@ export const loreal = {
   body: [
     "A creative workshop inviting children from Al Noor Center to transform recycled materials into a collective artwork.",
     "The idea was to give the children a space to express themselves and create something together."
-  ]
+  ],
+  alt: "Hands in blue gloves around a large sheet of brown cardboard marked with black lines, setting pink and red lip products into pools of pink paint on its surface"
 } as const;
 
-/** 06. Two vehicle launches: the names only, no descriptions. */
+/**
+ * The two vehicle launches, shown beside the offers of "WHAT WE DO." (they have
+ * no section of their own): the names only, no descriptions.
+ */
 export const launches = {
-  headline: "BRAND LAUNCHES.",
   jetour: { name: "JETOUR", alt: "Live graffiti artwork being painted on a Jetour SUV at a launch event" },
   /** Mixed case on purpose: the marque is written iCAUR, so this title is never upper-cased. */
   icaur: { name: "iCAUR", alt: "Arabic calligraphy hand-painted on an iCAUR SUV at a launch event" }
 } as const;
 
-/** 07. About the studio: /automotive's title and words, exactly. The clip beside it is the homepage's studio clip. */
+/** 06. About the studio: /automotive's title and words, exactly. The clip beside it is the homepage's studio clip. */
 export const about = {
   headline: "ARTIST-LED. PROJECT-DRIVEN.",
   body: [
@@ -179,19 +184,19 @@ export const about = {
 } as const;
 
 /**
- * 08. Project investment: /automotive's note with the owner's heading and
+ * 07. Pricing: /automotive's investment note with the owner's heading and
  * figures for events. The range is written with an en dash, as supplied (the
  * non-breaking space keeps the dash with the first figure).
  */
 export const investment = {
-  headline: "PROJECT INVESTMENT.",
+  headline: "PRICING.",
   figure: "AED 5,000\u00a0– 15,000",
-  body: "Typical project investment, depending on scale, artistic complexity and production requirements.",
+  body: "Typical project budget, depending on scale, artistic complexity and production requirements.",
   flexible: "If you're working within a defined budget, we can usually shape the concept and format around it.",
   deposit: "A deposit is required to secure the project and begin creative development, typically 50%."
 } as const;
 
-/** 09. How we work, in three steps. */
+/** 08. How we work, in three steps. */
 export const process = {
   headline: "HOW WE WORK.",
   steps: [
@@ -210,7 +215,7 @@ export const process = {
   ]
 } as const;
 
-/** 10. Contact. The contact values come from src/content/global.ts, as on /automotive. */
+/** 09. Contact. The contact values come from src/content/global.ts, as on /automotive. */
 export const contact = {
   headline: "LET'S TALK IDEAS.",
   body: ["Tell us what you're planning, whether you have a clear brief or just an early idea."],

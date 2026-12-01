@@ -1,34 +1,66 @@
 ---
-import { whatWeDo } from "@/content/events";
+import { whatWeDo, launches } from "@/content/events";
 import { requireEventMedia } from "@/lib/events-media";
 import EventMedia from "./EventMedia.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  /automotive's composition: the heading, three offers as a ruled list, and one
-  large photograph beside them. No introduction and no small pictures. The
-  photograph supports the whole section and is not captioned. On a phone it
-  stands between the heading and the list; from 768 px it is the right-hand
-  column, as tall as the heading and the list together. See `.evt-wwd` in
+  /automotive's composition: the heading and three offers as a ruled list. Where
+  /automotive has one large photograph, this page has the two vehicle launch clips
+  it already shows there (Jetour, iCAUR), side by side at one height, each with
+  the marque's name under it and no other caption. Both are tall: each one's share
+  of the row is its own proportion, so the two are the same height at every width.
+  On a phone the pair stands between the heading and the list, edge to edge; from
+  768 px it is the right-hand column, beside the heading and the list. The clips
+  load and play only near the screen (src/lib/automotive-video.ts) and have the
+  same pause control as everywhere else. On a screen the two drift against each
+  other by a few pixels as the section scrolls by (src/lib/events-motion.ts), and
+  the name under a clip grows a signal slash under the pointer. See `.evt-wwd` in
   src/styles/events.css.
 */
-const media = await requireEventMedia("WHAT_WE_DO_MAIN");
+const [jetour, icaur] = await Promise.all([requireEventMedia("JETOUR_LAUNCH"), requireEventMedia("ICAUR_LAUNCH")]);
+const ratio = (media: typeof jetour) => Number((media.image.width / media.image.height).toFixed(4));
 ---
 
 <section class="auto-section auto-wwd evt-wwd" aria-labelledby="evt-wwd-title">
   <div class="auto-wrap">
     <div class="auto-wwd-layout">
-      <h2 id="evt-wwd-title" class="headline-display auto-title-lg auto-wwd-head" data-auto-reveal>
+      <h2 id="evt-wwd-title" class="headline-display auto-title-lg auto-wwd-head" data-evt-cut>
         {whatWeDo.headline}
       </h2>
 
-      <div class="auto-wwd-media evt-wwd-media" data-auto-scale>
-        <EventMedia
-          media={media}
-          mediaSlot="WHAT_WE_DO_MAIN"
-          alt={whatWeDo.alt}
-          sizes="(min-width: 768px) 42vw, 100vw"
-        />
+      <div class="evt-wwd-pair" style={`--ra:${ratio(jetour)};--rb:${ratio(icaur)}`}>
+        <figure class="evt-wwd-a" data-auto-reveal>
+          <div class="evt-wwd-move" data-evt-drift="a">
+            <div data-auto-scale>
+              <EventMedia
+                media={jetour}
+                mediaSlot="JETOUR_LAUNCH"
+                alt={launches.jetour.alt}
+                sizes="(min-width: 1024px) 24vw, (min-width: 768px) 24vw, 52vw"
+              />
+            </div>
+            <figcaption>
+              <h3 class="headline-display auto-title-sm">{launches.jetour.name}</h3>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="evt-wwd-b" data-auto-reveal>
+          <div class="evt-wwd-move" data-evt-drift="b">
+            <div data-auto-scale>
+              <EventMedia
+                media={icaur}
+                mediaSlot="ICAUR_LAUNCH"
+                alt={launches.icaur.alt}
+                sizes="(min-width: 1024px) 20vw, (min-width: 768px) 20vw, 44vw"
+              />
+            </div>
+            <figcaption>
+              <h3 class="headline-display auto-title-sm auto-title--mixed">{launches.icaur.name}</h3>
+            </figcaption>
+          </div>
+        </figure>
       </div>
 
       <ul class="auto-wwd-list" role="list">

@@ -1,15 +1,19 @@
 ---
 import { loreal } from "@/content/events";
+import { requireEventMedia } from "@/lib/events-media";
+import EventMedia from "./EventMedia.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
   The second case study, in the BMW section's own voice (the same dark surface,
   label, display title and lead) but composed differently so the two do not read
-  as one block: a ruled line sets it off, the title stands at the left and the
-  words at the right. Text only for now: no photograph of the workshop has been
-  supplied, and none may be invented or borrowed. Photographs of the children
-  need their authorisation before they are added.
+  as one block: a ruled line sets it off, and the composition is the BMW's
+  mirrored. On a screen the photograph is the wide left column and the title and
+  words stand at the right; on a phone the words come first and the photograph
+  runs edge to edge under them. One photograph, cut to the hands, the table and
+  the artwork. It is not captioned.
 */
+const media = await requireEventMedia("LOREAL_WORKSHOP");
 ---
 
 <section class="auto-section evt-case surface-dark" aria-labelledby="evt-case-title">
@@ -17,12 +21,23 @@ import Tight from "../automotive/Tight.astro";
     <div class="evt-case-layout">
       <h2 id="evt-case-title" class="auto-caption evt-case-head" data-auto-reveal>
         <span class="auto-eyebrow">{loreal.eyebrow}</span>{" "}
-        <span class="headline-display auto-title-md">{loreal.title}</span>
+        <span class="headline-display auto-title-md" data-evt-cut>{loreal.title}</span>
       </h2>
 
       <div class="evt-case-copy" data-auto-reveal>
         <p class="auto-lead"><Tight text={loreal.body[0]} /></p>
         <p class="auto-body"><Tight text={loreal.body[1]} /></p>
+      </div>
+
+      <div class="evt-case-photo" data-auto-reveal>
+        <div data-auto-scale>
+          <EventMedia
+            media={media}
+            mediaSlot="LOREAL_WORKSHOP"
+            alt={loreal.alt}
+            sizes="(min-width: 1024px) 56vw, (min-width: 768px) 58vw, 100vw"
+          />
+        </div>
       </div>
     </div>
   </div>

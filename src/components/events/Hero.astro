@@ -3,16 +3,23 @@ import { hero } from "@/content/events";
 import { requireEventMedia } from "@/lib/events-media";
 import { responsiveSet } from "@/lib/automotive-media";
 import HeroLogo from "../HeroLogo.astro";
+import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
   The opening, built on /automotive's: the type on the ink, the studio's "Art for
   Brands" film beside or above it, the animated mark above. The film is a
-  portrait (3:4), so it is not stretched across the width: from 768 px it fills a
-  column at the right, close to its own proportion, and melts into the ink at its
-  left edge; on a phone it sits above the type. The headline, one paragraph, and
-  no button: the small link at the top right is the page's way to the contact
-  block.
+  portrait (3:4), so it is never stretched: from 768 px it is a large panel at the
+  right (58 per cent of the width), cut top and bottom to fit and never by more
+  than a third, and it melts into the ink at its left edge, where the type runs a
+  little over it; on a phone it sits above the type, in its own proportion. The
+  headline, one paragraph, and no button: the small link at the top right is the
+  page's way to the contact block.
+
+  The identity of the mark is in the opening too: two of the site's cut letters
+  (the same fragments, the same drift) sit on the ink behind the type, and the
+  three lines of the headline arrive through a slanted wipe, the angle of the
+  logo's signal tick (events.css). Under reduced motion none of it moves.
 
   Only the poster (the film's first frame, an eager responsive image) and the
   text are on the critical path. The film itself is attached after the page has
@@ -26,6 +33,15 @@ const [lead] = hero.intro;
 
 <section class="auto-hero evt-hero surface-dark" aria-labelledby="evt-hero-title">
   <div class="auto-hero-layout">
+    <div class="evt-letters" aria-hidden="true">
+      <div data-depth="1">
+        <ImpactFragment fragment="09" drift={46} driftX={22} rotate={9} class="evt-letter evt-letter--hero-a" />
+      </div>
+      <div data-depth="2.2">
+        <ImpactFragment fragment="11" drift={34} driftX={-14} rotate={-6} class="evt-letter evt-letter--hero-b" />
+      </div>
+    </div>
+
     <div class="auto-hero-top">
       <HeroLogo class="auto-hero-logo" />
       <a class="auto-jump" href="#contact" data-track="events_jump_contact">{hero.jump}</a>
@@ -34,10 +50,10 @@ const [lead] = hero.intro;
     <div class="auto-hero-foot">
       <div class="auto-hero-copy">
         <h1 id="evt-hero-title" class="auto-hero-heading">
-          <span class="headline-display auto-title-hero auto-hero-statement evt-hero-statement auto-open" style="--i:1">
+          <span class="headline-display auto-title-hero auto-hero-statement evt-hero-statement">
             {hero.statementLines.map((line, index) => (
               <>
-                <span class="auto-line">{line}</span>
+                <span class="auto-line" data-evt-cut-in style={`--i:${index}`}>{line}</span>
                 {index < hero.statementLines.length - 1 && " "}
               </>
             ))}
@@ -54,7 +70,7 @@ const [lead] = hero.intro;
         <img
           src={set.src}
           srcset={set.srcset}
-          sizes="(min-width: 768px) 46vw, 100vw"
+          sizes="(min-width: 768px) 58vw, 100vw"
           width={media.image.width}
           height={media.image.height}
           alt={hero.alt}

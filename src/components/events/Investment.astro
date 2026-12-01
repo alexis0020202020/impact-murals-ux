@@ -1,5 +1,6 @@
 ---
 import { investment } from "@/content/events";
+import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
@@ -13,10 +14,11 @@ const [currency, ...amount] = investment.figure.split(" ");
 ---
 
 <section class="auto-section auto-invest evt-invest" aria-labelledby="evt-invest-title">
+  <ImpactFragment fragment="09" drift={48} driftX={28} rotate={9} class="evt-letter evt-letter--invest-a" />
   <div class="auto-wrap">
     <div class="auto-invest-layout">
       <div class="evt-invest-head" data-auto-reveal>
-        <h2 id="evt-invest-title" class="headline-display auto-title-md">{investment.headline}</h2>
+        <h2 id="evt-invest-title" class="headline-display auto-title-md" data-evt-cut>{investment.headline}</h2>
         <p class="headline-display auto-invest-figure">
           <span class="auto-invest-unit">{currency}</span>{" "}<span class="auto-invest-amount">{amount.join(" ")}</span>
         </p>
