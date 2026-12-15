@@ -27,8 +27,9 @@ const { hero } = homepage;
       the page the same layered, asymmetric depth every other section on
       this page already has.
     -->
-    <ImpactFragment fragment="09" drift={46} driftX={22} rotate={9} class="pointer-events-none absolute -right-[8vw] top-[0%] hidden w-[24vw] text-ink opacity-[0.05] md:block" />
-    <ImpactFragment fragment="11" drift={34} driftX={-14} rotate={-6} class="pointer-events-none absolute -right-[1vw] top-[46%] hidden w-[10vw] text-signal opacity-[0.12] md:block" />
+    <ImpactFragment fragment="09" drift={90} driftX={40} rotate={15} class="pointer-events-none absolute -right-[8vw] top-[0%] hidden w-[24vw] text-ink opacity-[0.07] md:block" />
+    <ImpactFragment fragment="11" drift={80} driftX={-34} rotate={-14} class="pointer-events-none absolute -right-[1vw] top-[46%] hidden w-[10vw] text-signal opacity-[0.22] md:block" />
+    <ImpactFragment fragment="11" drift={90} driftX={-30} rotate={-18} class="pointer-events-none absolute -right-[4vw] top-[1%] w-[18vw] text-signal opacity-[0.2] md:hidden" />
 
     <HeroLogo class="w-[76vw] max-w-[720px] sm:w-[62vw] md:w-[50vw] lg:w-[44vw]" />
 
@@ -41,7 +42,7 @@ const { hero } = homepage;
       rebalanced around it instead, and a short natural scroll on shorter
       screens is accepted rather than compressing the logo again.
     -->
-    <div class="mt-10 max-w-[40rem] md:mt-12">
+    <div class="mt-8 max-w-[40rem] md:mt-10">
       <h1
         data-hero-copy
         class="headline-display max-w-[13ch] text-[11.5vw] sm:text-[7.6vw] md:text-[3.6vw] lg:text-[3.1vw]"
@@ -49,38 +50,37 @@ const { hero } = homepage;
         {hero.headline}
       </h1>
 
-      <p data-hero-copy class="body-copy mt-6 max-w-[31rem] text-[16px] md:mt-6">
+      <p data-hero-copy class="body-copy mt-5 max-w-[31rem] text-[16px] md:mt-6">
         {hero.supportingText}
       </p>
+
+      <!-- The three offers come before the contact row: on a phone they are on the first screen. -->
+      <nav data-hero-copy aria-label="Go straight to an offer" class="mt-6 md:mt-7">
+        <ul class="hm-index">
+          {offers.map((offer, index) => (
+            <li>
+              <a href={`/what-we-do/${offer.slug}`} class="hm-index-link">
+                <span class="notation hm-index-n">0{index + 1}</span>
+                <span class="hm-index-name">
+                  {offer.shortTitle}
+                  <span aria-hidden="true" class="hm-index-arrow">↗</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div data-hero-copy class="mt-6 md:mt-7">
         <Contact primaryLabel="DISCUSS A PROJECT" />
       </div>
 
-      <div data-hero-copy class="mt-6 md:mt-7">
+      <div data-hero-copy class="mt-6">
         <a href="#offers" class="editorial-link">Explore what we do <span aria-hidden="true">↓</span></a>
-        <nav aria-label="Go straight to an offer" class="mt-5">
-          <ul class="grid grid-cols-1 divide-y divide-ink/10 border-t border-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {offers.map((offer, index) => (
-              <li>
-                <a
-                  href={`/what-we-do/${offer.slug}`}
-                  class="group/index flex items-center justify-between gap-4 py-3 transition-colors duration-200 sm:flex-col sm:items-start sm:gap-1.5 sm:py-1 sm:pr-6 sm:pl-6 sm:first:pl-0"
-                >
-                  <span class="notation text-[10px] text-stone">0{index + 1}</span>
-                  <span class="flex items-center gap-2 font-body text-[14px] text-ink transition-colors duration-200 group-hover/index:text-clay group-focus-visible/index:text-clay">
-                    {offer.shortTitle}
-                    <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover/index:translate-x-1">↗</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </div>
 
-    <div class="mt-12 flex items-end justify-between border-t border-ink/15 pt-3 md:mt-16">
+    <div class="mt-10 flex items-end justify-between border-t border-ink/15 pt-3 md:mt-12">
       <p data-hero-copy class="image-note">ARTIST-LED / UAE</p>
       <p data-hero-copy class="image-note hidden text-right sm:block">ART DIRECTION · ARTISTS · PRODUCTION</p>
     </div>

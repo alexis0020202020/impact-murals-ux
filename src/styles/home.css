@@ -1,0 +1,320 @@
+/*
+  Homepage only. Small finishing touches on the page's own layout, nothing that
+  changes its character: paper, ink, large type and space. One accent, the
+  existing signal colour, and only where it helps a visitor: "you can go here"
+  (the offer index) and "you are here" (the offer rail).
+*/
+
+:root {
+  --hm-header: 3.5625rem;
+  --hm-rail: 2.9rem;
+  /* The signal colour, deepened so that small text keeps a readable contrast on paper. */
+  --hm-signal-ink: #b8391a;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hm-header: 4.0625rem;
+  }
+}
+
+/* ---------------------------------------------------------------- cut words
+   The slanted seam of the mark, through one word. It closes once as the word
+   arrives (`--shift` from 1 to 0, set by lib/home-motion.ts). */
+
+.hm-cut {
+  --shift: 0;
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hm-cut-top {
+  display: inline-block;
+}
+
+@supports (content: "a" / "") {
+  .hm-cut-top {
+    clip-path: polygon(-8% -30%, 108% -30%, 108% 57%, -8% 39%);
+    transform: translateX(calc(var(--shift) * -0.12em));
+  }
+
+  .hm-cut::after {
+    content: attr(data-cut) / "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    clip-path: polygon(-8% 42%, 108% 60%, 108% 140%, -8% 140%);
+    transform: translateX(calc(var(--shift) * 0.12em));
+    pointer-events: none;
+  }
+}
+
+/* ---------------------------------------------------------------- opening: the three offers */
+
+.hm-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+.hm-index li {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+.hm-index-link {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 3.25rem;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+.hm-index-n {
+  font-size: 0.66rem;
+  color: var(--hm-signal-ink);
+}
+
+.hm-index-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 1.02rem;
+}
+
+.hm-index-arrow {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+.hm-index-link:hover .hm-index-arrow,
+.hm-index-link:focus-visible .hm-index-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (min-width: 640px) {
+  .hm-index {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    column-gap: clamp(1.25rem, 2.4vw, 2.25rem);
+    border-top: 0;
+  }
+
+  .hm-index li {
+    border-bottom: 0;
+  }
+
+  .hm-index-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    min-height: 0;
+    padding: 0.85rem 0 0.35rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  }
+
+  /* a short stroke of the accent at rest, the whole rule under the pointer or the focus */
+  .hm-index-link::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-signal);
+    transform: scaleX(0.14);
+    transform-origin: left;
+    transition: transform 320ms cubic-bezier(0.32, 0, 0.2, 1);
+  }
+
+  .hm-index-link:hover::before,
+  .hm-index-link:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .hm-index-name {
+    justify-content: flex-start;
+    font-size: 0.98rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------------------------------------------------------------- offers: where you are */
+
+.hm-rail {
+  position: sticky;
+  top: var(--hm-header);
+  z-index: 30;
+  margin-top: 1.75rem;
+  border-block: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  background: color-mix(in srgb, var(--color-paper) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.hm-rail ol {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.hm-rail-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--hm-rail);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  white-space: nowrap;
+  color: var(--color-stone);
+  transition: color 180ms ease;
+}
+
+.hm-rail-n {
+  font-size: 0.62rem;
+}
+
+.hm-rail-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--color-signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.32, 0, 0.2, 1);
+}
+
+.hm-rail-link:hover,
+.hm-rail-link[aria-current] {
+  color: var(--color-ink);
+}
+
+.hm-rail-link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.hm-rail-link[aria-current] .hm-rail-n {
+  color: var(--hm-signal-ink);
+}
+
+@media (min-width: 768px) {
+  .hm-rail ol {
+    justify-content: flex-start;
+    gap: 3rem;
+  }
+}
+
+.hm-chapter {
+  scroll-margin-top: calc(var(--hm-header) + var(--hm-rail) + 1rem);
+}
+
+/* the way into each offer, in the language of the site's own buttons */
+.hm-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 2.9rem;
+  padding: 0.82rem 1.15rem;
+  border: 1px solid var(--color-ink);
+  font-family: var(--font-notation);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.hm-go span {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+.hm-go:hover,
+.hm-go:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper-bright);
+}
+
+.hm-go:hover span,
+.hm-go:focus-visible span {
+  transform: translate(3px, -3px);
+}
+
+/* ---------------------------------------------------------------- point of view */
+
+.hm-rule {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-bottom: 1.25rem;
+  background: var(--color-signal);
+}
+
+/* ---------------------------------------------------------------- bring us in early */
+
+.hm-line {
+  position: relative;
+  height: 1px;
+  margin-top: 3.5rem;
+  background: color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+.hm-line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform-origin: left;
+}
+
+.hm-line-start,
+.hm-line-end {
+  position: absolute;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+}
+
+.hm-line-start {
+  left: 0;
+  background: var(--color-signal);
+}
+
+.hm-line-end {
+  right: 0;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+}
+
+@media (min-width: 768px) {
+  .hm-line {
+    margin-top: 5rem;
+  }
+}
+
+/* ---------------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-index-arrow,
+  .hm-index-link::before,
+  .hm-rail-link::after,
+  .hm-go span {
+    transition: none;
+  }
+}

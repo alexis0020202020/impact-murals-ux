@@ -1,0 +1,14 @@
+---
+/*
+  A word cut like the mark: the same slanted seam that runs through "IMPACT".
+  The real word is the inner span (clipped to its upper part); the lower part is
+  drawn by CSS from `data-cut` with empty alternative text, so the heading is
+  read once and its words are in the page once (src/styles/home.css, .hm-cut).
+*/
+interface Props {
+  word: string;
+}
+
+const { word } = Astro.props;
+---
+<span class="hm-cut" data-cut={word}><span class="hm-cut-top">{word}</span></span>

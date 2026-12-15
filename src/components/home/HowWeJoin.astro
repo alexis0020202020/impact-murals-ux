@@ -3,7 +3,7 @@ import ImpactFragment from "../ImpactFragment.astro";
 ---
 
 <section class="relative overflow-hidden px-[var(--gutter)] py-28 md:py-[20vh]">
-  <ImpactFragment fragment="09" drift={48} driftX={28} rotate={9} class="pointer-events-none absolute -right-[5vw] top-[10%] hidden w-[17vw] text-ink opacity-[0.07] md:block" />
+  <ImpactFragment fragment="09" drift={96} driftX={46} rotate={18} class="pointer-events-none absolute -right-[5vw] top-[10%] hidden w-[17vw] text-ink opacity-[0.09] md:block" />
 
   <div class="relative grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-10" data-reveal-group>
     <div class="md:col-span-8">
@@ -16,5 +16,12 @@ import ImpactFragment from "../ImpactFragment.astro";
         Bringing us in early gives the art a clear role from the start. If the direction is already defined, we can develop the work within it and carry it through production.
       </p>
     </div>
+  </div>
+
+  <!-- A project as one line: the filled mark sits at its start, which is the point of this section. -->
+  <div class="hm-line" data-line aria-hidden="true">
+    <span class="hm-line-fill" data-line-fill></span>
+    <span class="hm-line-start"></span>
+    <span class="hm-line-end"></span>
   </div>
 </section>

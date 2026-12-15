@@ -2,18 +2,33 @@
 import { offers } from "@/content/offers";
 import FractureReveal from "../FractureReveal.astro";
 import ImpactFragment from "../ImpactFragment.astro";
+import Cut from "./Cut.astro";
 
 const brands = offers.find((offer) => offer.key === "art-for-brands")!;
 const places = offers.find((offer) => offer.key === "art-for-places")!;
 const publicArt = offers.find((offer) => offer.key === "public-art")!;
 ---
 
-<section id="offers" class="relative overflow-hidden pb-16 pt-14 md:pb-44 md:pt-12" aria-labelledby="offers-heading">
+<section id="offers" class="relative overflow-clip pb-16 pt-9 md:pb-44 md:pt-12" aria-labelledby="offers-heading">
   <h2 id="offers-heading" class="sr-only">What we do</h2>
 
   <div class="px-[var(--gutter)]" data-reveal-group>
     <p data-reveal class="body-copy-strong max-w-[24rem]">Start with what the project needs from art.</p>
   </div>
+
+  <!-- Stays under the header while the three offers are read: where you are, and the way to the others. -->
+  <nav class="hm-rail" aria-label="Offers on this page">
+    <ol>
+      {[["brands", "Brands"], ["places", "Places"], ["public", "Public Art"]].map(([key, label], index) => (
+        <li>
+          <a href={`#offer-${key}`} class="hm-rail-link" data-rail-link>
+            <span class="notation hm-rail-n" aria-hidden="true">0{index + 1}</span>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
 
   <!--
     Desktop only: with the section's own top padding and the hero's closing
@@ -24,7 +39,7 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
   -->
   <div class="mt-10 md:mt-6">
     <!-- ART FOR BRANDS -->
-    <article class="offer-scene px-[var(--gutter)]" data-offer-chapter>
+    <article id="offer-brands" class="offer-scene hm-chapter px-[var(--gutter)]" data-offer-chapter>
       <!--
         Restructured (desktop only — the md: grid columns below; the mobile
         single-column stack is unchanged) so title, description and link live
@@ -37,15 +52,15 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
         rather than both defaulting to the same side.
       -->
       <div class="relative grid grid-cols-1 md:grid-cols-12 md:items-start md:gap-x-10">
-        <ImpactFragment fragment="08" drift={58} driftX={-24} rotate={-8} class="pointer-events-none absolute -right-[2vw] top-[2%] block w-[22vw] text-signal opacity-[0.14] md:-left-[6vw] md:top-[6%] md:right-auto md:w-[13vw] md:opacity-20" />
+        <ImpactFragment fragment="08" drift={110} driftX={-44} rotate={-18} class="pointer-events-none absolute -right-[2vw] top-[2%] block w-[22vw] text-signal opacity-[0.2] md:-left-[6vw] md:top-[6%] md:right-auto md:w-[13vw] md:opacity-[0.28]" />
 
         <div class="relative z-10 md:col-span-5 md:col-start-1">
           <h3 class="headline-display max-w-[8ch] text-[17vw] sm:text-[11vw] md:text-[5.7vw] lg:text-[5.15vw]">
-            {brands.title}
+            ART FOR <Cut word="BRANDS" />
           </h3>
           <p class="body-copy mt-8 max-w-sm">{brands.summary}</p>
           <p class="image-note mt-5">Activations · Live Art · Artist Collaborations · Murals</p>
-          <a href={`/what-we-do/${brands.slug}`} class="editorial-link mt-7 transition-colors duration-200 hover:text-clay focus-visible:text-clay" data-offer-link="art-for-brands">Art for Brands <span aria-hidden="true">↗</span></a>
+          <a href={`/what-we-do/${brands.slug}`} class="hm-go mt-7" data-offer-link="art-for-brands">Art for Brands <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="relative mt-10 md:col-span-7 md:col-start-6 md:mt-0 md:pt-[6vh]">
@@ -55,7 +70,7 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
             alt={brands.image.alt}
             video={brands.image.video}
             poster={brands.image.poster}
-            class="aspect-[4/5] min-h-[430px] md:aspect-[5/6] md:min-h-0"
+            class="aspect-[4/5] md:aspect-[5/6]"
             data-offer-panel="art-for-brands"
             href={`/what-we-do/${brands.slug}`}
             ariaLabel={brands.shortTitle}
@@ -65,17 +80,17 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
     </article>
 
     <!-- ART FOR PLACES -->
-    <article class="offer-scene px-[var(--gutter)]" data-offer-chapter>
+    <article id="offer-places" class="offer-scene hm-chapter px-[var(--gutter)]" data-offer-chapter>
       <div class="relative grid grid-cols-1 gap-y-8 md:grid-cols-12 md:gap-x-10">
-        <ImpactFragment fragment="06" drift={44} driftX={28} rotate={8} class="pointer-events-none absolute -left-[3vw] top-[1%] block w-[20vw] text-ink opacity-[0.1] md:-right-[4vw] md:left-auto md:top-[12%] md:w-[13vw] md:opacity-[0.09]" />
+        <ImpactFragment fragment="06" drift={96} driftX={48} rotate={18} class="pointer-events-none absolute -left-[3vw] top-[1%] block w-[20vw] text-ink opacity-[0.12] md:-right-[4vw] md:left-auto md:top-[12%] md:w-[13vw] md:opacity-[0.12]" />
 
         <div class="relative z-10 md:col-span-5 md:col-start-8 md:pt-[8vh]">
           <h3 class="headline-display max-w-[8ch] text-[17vw] sm:text-[11vw] md:text-[5.7vw] lg:text-[5.15vw]">
-            {places.title}
+            ART FOR <Cut word="PLACES" />
           </h3>
           <p class="body-copy mt-8 max-w-sm">{places.summary}</p>
           <p class="image-note mt-5">Murals · Commissioned Artworks · Canvases · Site-Specific Art</p>
-          <a href={`/what-we-do/${places.slug}`} class="editorial-link mt-7 transition-colors duration-200 hover:text-clay focus-visible:text-clay" data-offer-link="art-for-places">Art for Places <span aria-hidden="true">↗</span></a>
+          <a href={`/what-we-do/${places.slug}`} class="hm-go mt-7" data-offer-link="art-for-places">Art for Places <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="md:col-span-7 md:col-start-1 md:row-start-1">
@@ -85,7 +100,7 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
             alt={places.image.alt}
             video={places.image.video}
             poster={places.image.poster}
-            class="aspect-[4/5] min-h-[430px] md:aspect-[5/6] md:min-h-0"
+            class="aspect-[4/5] md:aspect-[5/6]"
             data-offer-panel="art-for-places"
             href={`/what-we-do/${places.slug}`}
             ariaLabel={places.shortTitle}
@@ -95,7 +110,7 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
     </article>
 
     <!-- PUBLIC ART -->
-    <article class="offer-scene px-[var(--gutter)]" data-offer-chapter>
+    <article id="offer-public" class="offer-scene hm-chapter px-[var(--gutter)]" data-offer-chapter>
       <!--
         Same one-column-of-text-beside-the-image structure as Art for Brands
         (text left, image right — continuing the alternation rather than
@@ -107,7 +122,7 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
         changed, not the panel or its animation.
       -->
       <div class="relative grid grid-cols-1 md:grid-cols-12 md:items-start md:gap-x-10">
-        <ImpactFragment fragment="10" drift={70} driftX={-18} rotate={-10} class="pointer-events-none absolute -right-[4vw] top-[0%] block w-[24vw] text-signal opacity-[0.15] md:-left-[6vw] md:top-[8%] md:right-auto md:w-[13vw] md:opacity-[0.18]" />
+        <ImpactFragment fragment="10" drift={120} driftX={-40} rotate={-20} class="pointer-events-none absolute -right-[4vw] top-[0%] block w-[24vw] text-signal opacity-[0.2] md:-left-[6vw] md:top-[8%] md:right-auto md:w-[13vw] md:opacity-[0.26]" />
 
         <div class="relative z-10 md:col-span-5 md:col-start-1">
           <!--
@@ -118,12 +133,12 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
             than wrapping awkwardly wide or overflowing its column.
           -->
           <h3 class="headline-display max-w-[15ch] text-[11.5vw] sm:text-[8.5vw] md:max-w-[10ch] md:text-[4.6vw] lg:text-[4.15vw]">
-            {publicArt.title}
+            <Cut word="PUBLIC" /> ART & LARGE-SCALE MURALS
           </h3>
           <p class="body-copy-strong mt-8 max-w-sm">Creative intent, built for the real site.</p>
           <p class="body-copy mt-4 max-w-sm">{publicArt.summary}</p>
           <p class="image-note mt-5">Murals · Facades · Public Art · Multi-Site Programmes</p>
-          <a href={`/what-we-do/${publicArt.slug}`} class="editorial-link mt-7 transition-colors duration-200 hover:text-clay focus-visible:text-clay" data-offer-link="public-art">Public Art <span aria-hidden="true">↗</span></a>
+          <a href={`/what-we-do/${publicArt.slug}`} class="hm-go mt-7" data-offer-link="public-art">Public Art <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="relative mt-10 md:col-span-7 md:col-start-6 md:mt-0 md:pt-[6vh]">
@@ -134,7 +149,7 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
             video={publicArt.image.video}
             poster={publicArt.image.poster}
             split="b"
-            class="aspect-[4/5] min-h-[430px] md:aspect-[5/6] md:min-h-0"
+            class="aspect-[4/5] md:aspect-[5/6]"
             data-offer-panel="public-art"
             href={`/what-we-do/${publicArt.slug}`}
             ariaLabel={publicArt.shortTitle}

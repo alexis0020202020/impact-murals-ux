@@ -8,6 +8,7 @@ import StudioMoment from "@/components/home/StudioMoment.astro";
 import FinalCta from "@/components/home/FinalCta.astro";
 import FragmentMotion from "@/components/FragmentMotion.astro";
 import { pageSeo } from "@/content/seo";
+import "@/styles/home.css";
 ---
 
 <BaseLayout
@@ -23,3 +24,9 @@ import { pageSeo } from "@/content/seo";
   <FinalCta />
   <FragmentMotion />
 </BaseLayout>
+
+<script>
+  import { initHomeMotion } from "@/lib/home-motion";
+
+  initHomeMotion(document);
+</script>
