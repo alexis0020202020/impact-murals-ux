@@ -1,0 +1,47 @@
+---
+import type { ImageMetadata } from "astro";
+import { brands } from "@/content/art-for-brands";
+import bmwGroup from "@/assets/automotive-brands/bmw-group.webp";
+import louisVuitton from "@/assets/automotive-brands/louis-vuitton.webp";
+import jetour from "@/assets/automotive-brands/jetour.webp";
+import icaur from "@/assets/automotive-brands/icaur.webp";
+import binance from "@/assets/events-brands/binance.webp";
+import financeHouse from "@/assets/events-brands/finance-house.webp";
+
+/*
+  The studio's logo strip, in the manner of /automotive's and /events': marks in
+  one quiet row on the opening's own ink (three then three below 768 px), no
+  heading, no caption, no card, no carousel. Four are /automotive's trimmed files
+  (src/assets/automotive-brands/: BMW Group, Louis Vuitton, Jetour, iCAUR), two
+  are the owner's own images from the portfolio document (src/assets/events-brands/:
+  Finance House, Binance), never copied, all light marks on transparency, sized
+  one by one by the `.auto-brand--<id>` rules (the shared stylesheet, then
+  src/styles/art-for-brands.css). L'Oréal is on the owner's list and has no file in
+  the project, so it is not drawn: no mark is ever made or redrawn
+  (docs/ART-FOR-BRANDS-MEDIA.md). Majid Al Futtaim and Carrefour are never shown.
+  Nothing here says what a brand commissioned.
+*/
+const logos: Record<(typeof brands.items)[number]["id"], ImageMetadata> = {
+  "bmw-group": bmwGroup,
+  "finance-house": financeHouse,
+  "louis-vuitton": louisVuitton,
+  jetour,
+  icaur,
+  binance
+};
+---
+
+<section class="auto-brands surface-dark" aria-label={brands.ariaLabel}>
+  <div class="auto-wrap">
+    <ul class="auto-brands-list" role="list">
+      {brands.items.map((brand) => {
+        const logo = logos[brand.id];
+        return (
+          <li class={`auto-brand auto-brand--${brand.id}`}>
+            <img src={logo.src} width={logo.width} height={logo.height} alt={brand.alt} loading="lazy" decoding="async" />
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

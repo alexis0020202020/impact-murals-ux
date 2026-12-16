@@ -1,0 +1,81 @@
+---
+import { financeHouse } from "@/content/art-for-brands";
+import { resolveAfbMedia } from "@/lib/art-for-brands-media";
+import AfbMedia from "./AfbMedia.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  The second case study, in the BMW section's own voice (the same dark surface,
+  display title and lead) but composed differently so the two do not read as one
+  block: a ruled line sets it off, and the composition is the BMW's mirrored.
+
+  The photograph is the owner's own picture of the wall (the car-park mural with
+  the boy and the two yellow doors, signed 2025), which the owner confirmed on
+  15 December 2026 is the Finance House project. It is the Events folder's
+  gallery-car-park-boy, borrowed by address (FINANCE_HOUSE_PHOTO in
+  src/content/art-for-brands.ts, a required slot). Another project's mural is never
+  shown in its place.
+
+  There is no film of this wall (the only footage is the studio clip further down
+  the page), so the page ships the photograph alone: it is the wide left column,
+  the BMW composition mirrored, the title and the words at the right. The film
+  slot (FINANCE_HOUSE_FILM) stays optional: the day a poster and a clip are added
+  under the names written there, the section lays itself out around both and
+  nothing else has to change (docs/ART-FOR-BRANDS-MEDIA.md):
+    - a film and the photograph: the film is a tall panel at the left, the words
+      and the photograph at the right;
+    - without media at all, the section would be typeset with the words alone.
+  On a phone the words come first and the media follows, edge to edge, in the
+  picture's own proportion (a mural is never cropped there).
+*/
+const [film, photo] = await Promise.all([resolveAfbMedia("FINANCE_HOUSE_FILM"), resolveAfbMedia("FINANCE_HOUSE_PHOTO")]);
+const variant = film ? (photo ? "film-photo" : "film") : photo ? "photo" : "text";
+const filmRatio = film ? Number((film.image.width / film.image.height).toFixed(4)) : 0;
+---
+
+<section class={`auto-section afb-case afb-case--${variant} surface-dark`} aria-labelledby="afb-case-title" data-case-variant={variant}>
+  <div class="auto-wrap">
+    <div class="afb-case-layout">
+      <h2 id="afb-case-title" class="headline-display auto-title-md afb-title afb-case-head" data-afb-cut>
+        {financeHouse.titleLines.map((line, index) => (
+          <>
+            <span class="afb-title-line">{line}</span>
+            {index < financeHouse.titleLines.length - 1 && " "}
+          </>
+        ))}
+      </h2>
+
+      <div class="afb-case-copy" data-auto-reveal>
+        <p class="auto-lead"><Tight text={financeHouse.body[0]} /></p>
+        <p class="auto-body"><Tight text={financeHouse.body[1]} /></p>
+      </div>
+
+      {film && (
+        <div class="afb-case-film" style={`--r-film:${filmRatio}`} data-auto-reveal>
+          <div data-auto-scale>
+            <AfbMedia
+              media={film}
+              mediaSlot="FINANCE_HOUSE_FILM"
+              alt={financeHouse.filmAlt}
+              class="auto-tall"
+              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 38vw, 80vw"
+            />
+          </div>
+        </div>
+      )}
+
+      {photo && (
+        <div class="afb-case-photo" data-auto-reveal>
+          <div data-auto-scale>
+            <AfbMedia
+              media={photo}
+              mediaSlot="FINANCE_HOUSE_PHOTO"
+              alt={financeHouse.photoAlt}
+              sizes="(min-width: 1024px) 56vw, (min-width: 768px) 58vw, 100vw"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

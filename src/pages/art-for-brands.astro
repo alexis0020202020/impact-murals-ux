@@ -1,0 +1,95 @@
+---
+/**
+ * /art-for-brands: an outreach landing page for creative agencies, marketing
+ * teams and brands (murals, custom art, brand activations). Online but
+ * unlisted: reachable by its address, not indexed.
+ *
+ * It is /events' sister, forked from it so the two stay independent (nothing
+ * here imports from /events), on the same stylesheet and the same conventions
+ * (src/styles/automotive.css, then src/styles/art-for-brands.css for what
+ * differs). Order of the page (the owner's brief of 15 December 2026): the
+ * opening with a film of the studio's work, the logo strip, what the studio does
+ * (three offers, beside two pictures of its work), the BMW project, the Finance
+ * House mural, the studio, pricing, how a project runs and how to reach the
+ * studio. Surfaces: ink (opening, logos), paper (offers), ink (BMW, Finance
+ * House), soft (studio), paper (pricing), soft (process), ink (contact). The copy
+ * is kept in src/content/art-for-brands.ts (docs/ART-FOR-BRANDS-MEDIA.md for the
+ * media).
+ *
+ * ONLINE, UNLISTED (the owner's decision of 16 December 2026). The page is
+ * deliberately not in the route registry (src/lib/routes.ts), so it is in no
+ * sitemap and has no breadcrumb; nothing on the site links to it; and it carries
+ * `noindex`. The output check (scripts/validate-content.mjs) names it among the
+ * unlisted pages. Listing it (indexing, sitemap, links) is a separate decision.
+ */
+import { getImage } from "astro:assets";
+import "@/styles/automotive.css";
+import "@/styles/art-for-brands.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/art-for-brands/Hero.astro";
+import Brands from "@/components/art-for-brands/Brands.astro";
+import WhatWeDo from "@/components/art-for-brands/WhatWeDo.astro";
+import Bmw from "@/components/art-for-brands/Bmw.astro";
+import FinanceHouse from "@/components/art-for-brands/FinanceHouse.astro";
+import About from "@/components/art-for-brands/About.astro";
+import Pricing from "@/components/art-for-brands/Pricing.astro";
+import Process from "@/components/art-for-brands/Process.astro";
+import ContactCta from "@/components/art-for-brands/ContactCta.astro";
+import FragmentMotion from "@/components/FragmentMotion.astro";
+import { afbSeo } from "@/content/art-for-brands";
+import { global } from "@/content/global";
+import { requireAfbMedia } from "@/lib/art-for-brands-media";
+
+
+/*
+  Link preview, as on /automotive and /events: a picture cropped to the 1200x630
+  JPEG that messengers and social cards read reliably. It is a finished mural of
+  the studio's (the Little Prince), which is real work of the studio and not a
+  vehicle or an event.
+*/
+const share = await requireAfbMedia("SHARE_PREVIEW");
+const preview = await getImage({
+  src: share.image,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  position: "center",
+  format: "jpeg",
+  quality: 82
+});
+const canonical = new URL("/art-for-brands/", global.domain).toString();
+---
+
+<BaseLayout
+  title={afbSeo.title}
+  description={afbSeo.description}
+  canonical={canonical}
+  ogImage={preview.src}
+  noindex
+  minimal
+>
+  <div class="auto-page afb-page">
+    <Hero />
+    <Brands />
+    <WhatWeDo />
+    <Bmw />
+    <FinanceHouse />
+    <About />
+    <Pricing />
+    <Process />
+    <ContactCta />
+  </div>
+  {/* The site's own drift of the cut letters, unchanged: the fragments behind the sections move as they scroll by. */}
+  <FragmentMotion />
+</BaseLayout>
+
+<script>
+  import { initAutomotiveMotion } from "@/lib/automotive-motion";
+  import { initAutomotiveVideo } from "@/lib/automotive-video";
+  import { initAfbHeroVideo } from "@/lib/art-for-brands-hero-video";
+  import { initAfbMotion } from "@/lib/art-for-brands-motion";
+  initAutomotiveMotion(document);
+  initAutomotiveVideo(document);
+  initAfbHeroVideo(document);
+  initAfbMotion(document);
+</script>

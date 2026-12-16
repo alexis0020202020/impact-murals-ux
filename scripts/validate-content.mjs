@@ -32,7 +32,7 @@ const DIST = "dist";
   while it is marked noindex (which also keeps it out of the sitemaps, checked
   below). Adding a route here is a publication decision of the site's owner.
 */
-const UNLISTED = new Set(["/events"]);
+const UNLISTED = new Set(["/events", "/art-for-brands"]);
 
 async function walk(dir) {
   const out = [];

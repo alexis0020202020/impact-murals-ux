@@ -1,0 +1,34 @@
+---
+import { pricing } from "@/content/art-for-brands";
+import ImpactFragment from "../ImpactFragment.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  /automotive's investment note, rebuilt for a page that states no figure: the
+  owner's brief has no range and no deposit percentage, so there is nothing to
+  anchor the note and the note is set as an editorial statement instead. The
+  heading stands alone; under it the first sentence is the statement, set large
+  (the way a price would be); beside it, on a screen, the other two sentences stand
+  quietly, the deposit closing the note under a ruled line with the logo's signal
+  tick. On a phone the three simply follow one another. No tiers, list, button,
+  card or number, and no empty column: the statement and the two sentences are
+  about the same height, side by side, from 1024 px. See `.afb-pricing` in
+  src/styles/art-for-brands.css.
+*/
+---
+
+<section class="auto-section afb-pricing" aria-labelledby="afb-pricing-title">
+  <ImpactFragment fragment="09" drift={48} driftX={28} rotate={9} class="afb-letter afb-letter--pricing-a" />
+  <div class="auto-wrap">
+    <div class="afb-pricing-layout">
+      <h2 id="afb-pricing-title" class="headline-display auto-title-lg afb-pricing-head" data-afb-cut>{pricing.headline}</h2>
+
+      <p class="headline-display afb-pricing-statement" data-auto-reveal><Tight text={pricing.body} /></p>
+
+      <div class="afb-pricing-notes" data-auto-reveal>
+        <p class="auto-body"><Tight text={pricing.flexible} /></p>
+        <p class="auto-invest-deposit"><Tight text={pricing.deposit} /></p>
+      </div>
+    </div>
+  </div>
+</section>

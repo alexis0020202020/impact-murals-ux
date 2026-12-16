@@ -1,0 +1,73 @@
+---
+import { bmw } from "@/content/art-for-brands";
+import { requireAfbMedia } from "@/lib/art-for-brands-media";
+import AfbMedia from "./AfbMedia.astro";
+import ImpactFragment from "../ImpactFragment.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  The BMW project, composed exactly like /automotive's and /events': the car being
+  painted live (a tall, silent, native 9:16 loop, the process) beside the finished
+  car (a landscape photograph, the result), then the link to AGMC's own article (a
+  new tab, since it leaves this page). The title and the two paragraphs are the
+  owner's words; there is no label above the title. The title is set in the two
+  lines the owner wrote (it breaks after the slash at every width), and joined with
+  one space it reads as one title. The clip and the photograph are the ones
+  /events shows, reused by address (docs/ART-FOR-BRANDS-MEDIA.md).
+*/
+const [main, detail] = await Promise.all([requireAfbMedia("BMW_PROCESS"), requireAfbMedia("BMW_RESULT")]);
+// The clip's own proportions, so a phone can size it from the screen's height without a wide crop.
+const ratio = Number((main.image.width / main.image.height).toFixed(4));
+---
+
+<section id="work" class="auto-section auto-bmw afb-bmw surface-dark" aria-labelledby="afb-bmw-title">
+  <ImpactFragment fragment="10" drift={74} driftX={-20} rotate={12} class="afb-letter afb-letter--bmw-a" />
+  <ImpactFragment fragment="08" drift={52} driftX={24} rotate={-8} class="afb-letter afb-letter--bmw-b" />
+  <div class="auto-wrap">
+    <div class="auto-bmw-layout">
+      <div class="auto-bmw-copy" data-auto-reveal>
+        <h2 id="afb-bmw-title" class="headline-display auto-title-md afb-title" data-afb-cut>
+          {bmw.titleLines.map((line, index) => (
+            <>
+              <span class="afb-title-line">{line}</span>
+              {index < bmw.titleLines.length - 1 && " "}
+            </>
+          ))}
+        </h2>
+        <p class="auto-lead"><Tight text={bmw.body[0]} /></p>
+        <p class="auto-body"><Tight text={bmw.body[1]} /></p>
+      </div>
+
+      <div class="auto-bmw-photo" data-auto-reveal>
+        <div data-auto-scale>
+          <AfbMedia
+            media={detail}
+            mediaSlot="BMW_RESULT"
+            alt={bmw.detailAlt}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
+        </div>
+      </div>
+
+      <div class="auto-bmw-stage" style={`--r-bmw:${ratio}`} data-auto-scale>
+        <AfbMedia
+          media={main}
+          mediaSlot="BMW_PROCESS"
+          alt={bmw.alt}
+          class="auto-tall"
+          sizes="(min-width: 1024px) 28vw, (min-width: 768px) 38vw, 80vw"
+        />
+      </div>
+
+      <div class="auto-bmw-also" data-auto-reveal>
+        <a
+          class="auto-link"
+          href={bmw.article.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="afb_agmc_article_click"
+        >{bmw.article.label}&nbsp;<span class="auto-link-arrow" aria-hidden="true">{bmw.article.arrow}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
