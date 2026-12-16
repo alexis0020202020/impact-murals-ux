@@ -1,6 +1,7 @@
 ---
 import { contact } from "@/content/art-for-brands";
 import { global } from "@/content/global";
+import Arrow from "./Arrow.astro";
 import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
@@ -44,21 +45,21 @@ const [invitation] = contact.body;
             >
               <span class="auto-contact-label">{contact.whatsapp}</span>{" "}
               <span class="auto-contact-value">{global.contact.phoneDisplay}</span>
-              <span class="auto-contact-arrow" aria-hidden="true">↗</span>
+              <span class="auto-contact-arrow" aria-hidden="true"><Arrow direction="out" /></span>
             </a>
           </li>
           <li>
             <a href={`mailto:${global.contact.email}`} class="auto-contact-row" data-track="afb_email_click">
               <span class="auto-contact-label">{contact.email}</span>{" "}
               <span class="auto-contact-value">{global.contact.email}</span>
-              <span class="auto-contact-arrow" aria-hidden="true">↗</span>
+              <span class="auto-contact-arrow" aria-hidden="true"><Arrow direction="out" /></span>
             </a>
           </li>
         </ul>
 
         <div class="auto-contact-foot">
           <a href="/" class="auto-link" data-track="afb_website_click"
-            >{contact.site.label}&nbsp;<span class="auto-link-arrow" aria-hidden="true">{contact.site.arrow}</span></a
+            >{contact.site.label}&nbsp;<span class="auto-link-arrow" aria-hidden="true"><Arrow /></span></a
           >
           <p>{contact.location}</p>
         </div>

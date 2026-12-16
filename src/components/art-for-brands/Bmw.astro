@@ -2,18 +2,19 @@
 import { bmw } from "@/content/art-for-brands";
 import { requireAfbMedia } from "@/lib/art-for-brands-media";
 import AfbMedia from "./AfbMedia.astro";
+import Arrow from "./Arrow.astro";
 import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  The BMW project, composed exactly like /automotive's and /events': the car being
-  painted live (a tall, silent, native 9:16 loop, the process) beside the finished
-  car (a landscape photograph, the result), then the link to AGMC's own article (a
-  new tab, since it leaves this page). The title and the two paragraphs are the
-  owner's words; there is no label above the title. The title is set in the two
-  lines the owner wrote (it breaks after the slash at every width), and joined with
-  one space it reads as one title. The clip and the photograph are the ones
-  /events shows, reused by address (docs/ART-FOR-BRANDS-MEDIA.md).
+  The BMW project, composed like /automotive's and /events': the car being painted
+  live (a tall, silent, native 9:16 loop, the process) beside the finished car (a
+  landscape photograph, the result). The words stand together at the head: the
+  title in two lines (the car first and larger, the summit second), the two
+  paragraphs at a comfortable measure, then the link to AGMC's own article on a
+  ruled line (a new tab, since it leaves this page). Joined with one space the two
+  title lines read as the owner's one title. The clip and the photograph are the
+  ones /events shows, reused by address (docs/ART-FOR-BRANDS-MEDIA.md).
 */
 const [main, detail] = await Promise.all([requireAfbMedia("BMW_PROCESS"), requireAfbMedia("BMW_RESULT")]);
 // The clip's own proportions, so a phone can size it from the screen's height without a wide crop.
@@ -36,6 +37,18 @@ const ratio = Number((main.image.width / main.image.height).toFixed(4));
         </h2>
         <p class="auto-lead"><Tight text={bmw.body[0]} /></p>
         <p class="auto-body"><Tight text={bmw.body[1]} /></p>
+        <div class="afb-article">
+          <a
+            class="auto-link"
+            href={bmw.article.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="afb_agmc_article_click"
+          >
+            <span>{bmw.article.label}</span>
+            <span class="auto-link-arrow" aria-hidden="true"><Arrow direction="out" /></span>
+          </a>
+        </div>
       </div>
 
       <div class="auto-bmw-photo" data-auto-reveal>
@@ -57,16 +70,6 @@ const ratio = Number((main.image.width / main.image.height).toFixed(4));
           class="auto-tall"
           sizes="(min-width: 1024px) 28vw, (min-width: 768px) 38vw, 80vw"
         />
-      </div>
-
-      <div class="auto-bmw-also" data-auto-reveal>
-        <a
-          class="auto-link"
-          href={bmw.article.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track="afb_agmc_article_click"
-        >{bmw.article.label}&nbsp;<span class="auto-link-arrow" aria-hidden="true">{bmw.article.arrow}</span></a>
       </div>
     </div>
   </div>

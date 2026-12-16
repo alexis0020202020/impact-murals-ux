@@ -4,13 +4,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Motion of /art-for-brands (the /events motion, forked so the two pages stay independent), on top of /automotive's (`automotive-motion.ts`: the small
- * fade and the settling picture) and of the site's letter fragments
- * (`FragmentMotion.astro`: the drift of the cut letters as a section scrolls by).
- * What it adds is small and answers to the identity of the mark, not to effects:
+ * Motion of /art-for-brands (the /events motion, forked so the two pages stay
+ * independent), on top of the site's letter fragments (`FragmentMotion.astro`: the
+ * drift of the cut letters as a section scrolls by). /automotive's shared scroll
+ * fade is not used here: it held sections almost invisible during a quick scroll.
+ * What moves is small, short, starts before it is seen and never dims the content:
  *
+ *   - `[data-auto-reveal]`: a block rises a few pixels as it comes in (no fade).
+ *   - `[data-auto-scale]`: a picture settles from a slight enlargement, once.
  *   - `[data-afb-cut]`: a heading is revealed by a slanted wipe, the angle of the
- *     logo's signal tick, once, as it enters.
+ *     logo's signal tick, once, just before it enters.
  *   - the opening: the film settles from a slight enlargement and the type rises a
  *     little as the opening scrolls away; the cut letters behind the type follow
  *     the pointer a few pixels, each at its own depth (fine pointers only).
@@ -31,10 +34,34 @@ export function initAfbMotion(root: ParentNode = document) {
   const screen = window.matchMedia("(min-width: 1024px)").matches;
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  reveals(root);
   cutHeadings(root);
   steps(root, phone);
   if (!phone) opening(root, fine);
   if (screen) launchPair(root);
+}
+
+/** Blocks rise and pictures settle as they reach the screen. Nothing fades, so content is never dimmed however fast the scroll. */
+function reveals(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>("[data-auto-reveal]").forEach((element) => {
+    gsap.from(element, {
+      y: 18,
+      duration: 0.35,
+      ease: "power2.out",
+      scrollTrigger: { trigger: element, start: "top bottom", once: true }
+    });
+  });
+
+  root.querySelectorAll<HTMLElement>("[data-auto-scale]").forEach((element) => {
+    // A clip and its poster settle together, so the loop never slides against its own still.
+    const media = element.querySelectorAll<HTMLElement>("img, video");
+    if (!media.length) return;
+    gsap.fromTo(
+      media,
+      { scale: 1.04, transformOrigin: "50% 50%" },
+      { scale: 1, duration: 0.6, ease: "power2.out", scrollTrigger: { trigger: element, start: "top bottom", once: true } }
+    );
+  });
 }
 
 /** A heading arrives through a slanted wipe: `--cut` runs from 0 to 1 (art-for-brands.css draws the clip from it). */
@@ -46,9 +73,9 @@ function cutHeadings(root: ParentNode) {
       {
         "--cut": 1,
         x: 0,
-        duration: 1,
+        duration: 0.4,
         ease: "power3.out",
-        scrollTrigger: { trigger: heading, start: "top 90%", once: true }
+        scrollTrigger: { trigger: heading, start: "top bottom+=80", once: true }
       }
     );
   });
@@ -135,8 +162,8 @@ function opening(root: ParentNode, fine: boolean) {
 /** The two pictures of "what we do" drift against each other, by a few pixels. */
 function launchPair(root: ParentNode) {
   const drifts: Array<[string, number, number]> = [
-    ["[data-afb-drift='a']", 16, -16],
-    ["[data-afb-drift='b']", 30, -30]
+    ["[data-afb-drift='a']", 10, -10],
+    ["[data-afb-drift='b']", 18, -18]
   ];
   for (const [selector, from, to] of drifts) {
     const element = root.querySelector<HTMLElement>(selector);

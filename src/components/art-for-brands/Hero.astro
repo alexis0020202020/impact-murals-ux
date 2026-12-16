@@ -13,12 +13,15 @@ import Tight from "../automotive/Tight.astro";
   at the right (58 per cent of the width), cut top and bottom to fit and never by
   more than a third, and it melts into the ink at its left edge, where the type
   runs a little over it; on a phone it sits above the type, in its own
-  proportion. The headline, one paragraph, and no button: the small link at the
-  top right is the page's way to the contact block.
+  proportion. From 768 px the mark, the headline and the paragraph are one group,
+  centred in the height, so no hole opens between the logo and the title. The
+  mark leads to the studio's main page; the link at the top right is the page's
+  way to the contact block, and there is no button.
 
-  The film is not an events or automotive reel: it is cut from the studio's own
-  clips so that the opening shows what the page offers, murals, a painting on
-  canvas, spray cans, a painter at work and a finished wall (docs/ART-FOR-BRANDS-MEDIA.md).
+  The film is cut from the studio's own clips so that the opening shows different
+  kinds of work: a finished mural, an art car at a brand launch, brush lettering,
+  a detailed painting, a large artwork and painters on a lift
+  (docs/ART-FOR-BRANDS-MEDIA.md).
 
   The identity of the mark is in the opening too: two of the site's cut letters
   (the same fragments, the same drift) sit on the ink behind the type, and the
@@ -47,9 +50,12 @@ const [lead] = hero.intro;
     </div>
 
     <div class="auto-hero-top">
-      <HeroLogo class="auto-hero-logo" />
-      <a class="auto-jump" href="#contact" data-track="afb_jump_contact">{hero.jump}</a>
+      <a class="afb-home" href="/" aria-label={hero.homeLabel}>
+        <HeroLogo class="auto-hero-logo" />
+      </a>
     </div>
+
+    <a class="auto-jump afb-jump" href="#contact" data-track="afb_jump_contact"><span>{hero.jump}</span></a>
 
     <div class="auto-hero-foot">
       <div class="auto-hero-copy">

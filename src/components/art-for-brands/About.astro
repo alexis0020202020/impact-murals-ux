@@ -7,11 +7,12 @@ import Tight from "../automotive/Tight.astro";
 
 /*
   Who is behind the work, as on /automotive: the studio's own words and the
-  studio at work. The clip is the one the homepage shows beside the same heading
-  (the same file, reused by address, kept at its native 16:9), set beside the text
-  and not around it: it supports the words, it is not a project and carries no
-  caption or client name. The first paragraph is the lead, the two that follow
-  are body text. The words are the owner's. It stands on the soft surface.
+  studio at work. The square film is cut for this page from the studio's clips: an
+  artist with a spray can at a launch, a vehicle being painted, a large wall being
+  painted and an artist explaining a project. It supports the words: it is not a
+  project and carries no caption, no name and no client. The first paragraph is
+  the lead, the two that follow are body text. From 1024 px the film stands at the
+  left and the words are centred on its height. It stands on the soft surface.
 */
 const media = await requireAfbMedia("STUDIO_AT_WORK");
 const [lead, ...rest] = about.body;
@@ -29,7 +30,7 @@ const [lead, ...rest] = about.body;
             media={media}
             mediaSlot="STUDIO_AT_WORK"
             alt={about.alt}
-            sizes="(min-width: 1280px) 52vw, (min-width: 640px) 46vw, 90vw"
+            sizes="(min-width: 1024px) 38vw, (min-width: 640px) 46vw, 90vw"
           />
         </div>
       </div>

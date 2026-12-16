@@ -9,16 +9,16 @@
   adds no colour or font of its own.
 
   What differs from /automotive:
-    - the opening: a three-line headline, a larger paragraph, and a portrait film
-      that from 768 px is a large panel at the right (58 per cent of the width), cut
-      top and bottom to fit, with the type running a little over its soft edge;
+    - the opening: a three-line headline, a larger paragraph, a portrait film that
+      from 768 px is a large panel at the right, the logo and the words centred as
+      one group, the logo leading home;
     - the logo strip: six marks, three then three below 768 px;
-    - what we do: three offers and, beside them, two pictures at one height (a
-      mural and a painted artwork), each with a short factual caption;
-    - the two case studies (BMW, Finance House), whose titles are set in two lines;
-      the second is the BMW's composition mirrored, around a photograph of the wall;
-    - the pricing note, which has no figure: a statement and two quiet sentences;
-    - the surfaces of the studio and process sections, and a three-step ledger.
+    - what we do: three offers and two pictures of work, a facade and an artwork
+      made with a brand's products;
+    - the two case studies (BMW, Finance House), titles in two voices; the second
+      sets its words above the photograph and the film of one wall;
+    - the studio, a three-step ledger, a compact pricing note with no figure, and
+      drawn arrows for the links.
 
   Breakpoints are the same as /automotive's: 600, 768, 1024, 1280 (px), min-width
   only. Everything is unlayered on purpose, like the file it extends.
@@ -87,6 +87,11 @@
     radial-gradient(
       ellipse 85% 30% at 0% 0%,
       color-mix(in srgb, var(--color-ink) 80%, transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 55% 22% at 100% 0%,
+      color-mix(in srgb, var(--color-ink) 82%, transparent) 0%,
       transparent 100%
     ),
     linear-gradient(
@@ -193,12 +198,12 @@
     pointer-events: none;
     background: linear-gradient(
       to right,
-      color-mix(in srgb, var(--color-ink) 82%, transparent) 0%,
-      color-mix(in srgb, var(--color-ink) 46%, transparent) 16%,
-      transparent 34%
+      color-mix(in srgb, var(--color-ink) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 66%, transparent) 22%,
+      transparent 44%
     );
-    -webkit-mask-image: linear-gradient(to bottom, transparent 34%, var(--color-ink) 60%);
-    mask-image: linear-gradient(to bottom, transparent 34%, var(--color-ink) 60%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 6%, var(--color-ink) 46%, var(--color-ink) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 6%, var(--color-ink) 46%, var(--color-ink) 82%, transparent 100%);
   }
 
   .afb-hero .auto-hero-veil {
@@ -228,7 +233,7 @@
   }
 
   .afb-hero-statement {
-    font-size: clamp(2.6rem, 4.9vw, 5.8rem);
+    font-size: clamp(2.6rem, 5.4vw, 6rem);
   }
 
   .afb-hero .afb-hero-intro {
@@ -240,7 +245,7 @@
 /* Screens that are wide but short (a 1280 x 720 laptop): the type is sized from the height as well, so the headline never touches the logo. */
 @media (min-width: 1024px) and (max-height: 900px) {
   .afb-hero-statement {
-    font-size: clamp(2.4rem, min(4.9vw, 8.2svh), 5.8rem);
+    font-size: clamp(2.4rem, min(5.4vw, 8.6svh), 6rem);
   }
 
   .afb-hero .afb-hero-intro {
@@ -249,57 +254,112 @@
   }
 }
 
+/* The mark leads to the studio's main page. */
+.afb-home {
+  display: block;
+  width: max-content;
+}
+
+/* The one navigation of the page: the signal tick before the word and a rule under it, so it is seen over any frame of the film. */
+.afb-hero .afb-jump {
+  position: absolute;
+  z-index: 3;
+  top: 1.25rem;
+  right: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0.875rem 0 0.875rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.afb-jump::before {
+  content: "";
+  width: 1.1rem;
+  height: 3px;
+  background: var(--color-signal);
+  transform: skewX(-22deg);
+}
+
+.afb-jump span {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-paper-bright) 60%, transparent);
+  transition: border-color 0.2s ease;
+}
+
+/*
+  From 768 px the mark, the headline and the paragraph are one group centred in
+  the opening's height: the distance from the logo to the title is set, not left
+  to whatever the screen leaves over.
+*/
+@media (min-width: 768px) {
+  .afb-hero .auto-hero-layout {
+    justify-content: center;
+    row-gap: clamp(1.75rem, 5svh, 3.75rem);
+  }
+
+  .afb-hero .auto-hero-logo {
+    width: clamp(10rem, min(19vw, 30svh), 21rem);
+  }
+
+  .afb-hero .afb-jump {
+    top: 1.75rem;
+    right: var(--bleed);
+    font-size: 0.875rem;
+  }
+}
+
 /* ------------------------------------------------------------ logo strip */
 
 /*
-  Six marks: BMW Group, Finance House, Louis Vuitton, then Jetour, iCAUR, Binance.
-  Phones: three then three, each row flush to both margins (the shared strip's
-  three columns; the first mark of a row at the left, the middle one centred, the
-  last at the right). From 768 px, the shared strip's single row. BMW Group, Louis
-  Vuitton, Jetour and iCAUR keep /automotive's sizes; the shared stylesheet pins
-  Jetour and iCAUR to the columns of its own two-row strip, so those pins are
-  lifted here. Finance House and Binance are sized one by one in the same way.
+  Six marks, industries alternating: BMW Group, Louis Vuitton, Finance House, then
+  Binance, Jetour, iCAUR. Phones: three then three, each row flush to both margins
+  (the shared strip's three columns; the first mark of a row at the left, the
+  middle one centred, the last at the right). From 768 px, the shared strip's
+  single row. BMW Group, Louis Vuitton, Jetour and iCAUR keep /automotive's sizes;
+  the shared stylesheet pins Jetour and iCAUR to the columns of its own two-row
+  strip, so those pins are lifted here. Finance House is held taller than the
+  others because its name is set small under its arch.
 */
 .afb-page .auto-brand--bmw-group {
   justify-self: start;
 }
 
-.afb-page .auto-brand--finance-house {
-  --h: 52px;
+.afb-page .auto-brand--louis-vuitton {
   justify-self: center;
 }
 
-.afb-page .auto-brand--louis-vuitton {
+.afb-page .auto-brand--finance-house {
+  --h: 62px;
   justify-self: end;
+}
+
+.afb-page .auto-brand--binance {
+  --h: 40px;
+  justify-self: start;
 }
 
 .afb-page .auto-brand--jetour {
   grid-column: auto;
-  justify-self: start;
+  justify-self: center;
 }
 
 .afb-page .auto-brand--icaur {
   grid-column: auto;
-  justify-self: center;
-}
-
-.afb-page .auto-brand--binance {
-  --h: 44px;
   justify-self: end;
 }
 
 /* ----------------------------------------------------------- what we do */
 
 /*
-  /automotive's composition without its introduction: the heading, the three
-  offers as a ruled list, and, where /automotive has one large photograph, two
-  pictures of the studio's work side by side at one height (a mural being painted
-  and a painted artwork), each with a short caption under it. Closer spacing than
-  /automotive's. Phones and tablets: the heading,
-  the pair, then the list. Screens: the heading and the list in the left half, the
-  pair filling the right half, from the head of the section down. The rules are
-  written at the page's own specificity (`.afb-wwd ...`) so they win over
-  /automotive's.
+  The heading, the three offers as a ruled list, and two pictures of finished work.
+  Phones and tablets: the offers first, the pictures after them, so the services
+  are reached without scrolling past artwork. Phones: the facade edge to edge, the
+  second picture a little narrower at the right. Tablets: the two side by side on
+  one baseline. Screens: the offers in the left half, the two pictures one under
+  the other at the right. The rules are written at the page's own specificity
+  (`.afb-wwd ...`) so they win over /automotive's.
 */
 .afb-wwd {
   padding-block: calc(var(--pad) * 0.7);
@@ -313,27 +373,18 @@
 }
 
 .afb-wwd .auto-wwd-head,
-.afb-wwd .afb-wwd-pair,
-.afb-wwd .auto-wwd-list {
+.afb-wwd .auto-wwd-list,
+.afb-wwd .afb-wwd-pair {
   grid-column: 1;
   grid-row: auto;
   margin-top: 0;
 }
 
-/*
-  The pair: each picture's share of the row is its own proportion (`--ra`, `--rb`,
-  written by WhatWeDo.astro), which is what makes the two the same height at
-  every width. `--h` is that height: the row is no wider than it allows, so both
-  pictures are whole on screen at once and never cut to fill a box.
-*/
 .afb-wwd .afb-wwd-pair {
-  --pair-gap: 0.625rem;
-  --h: 60svh;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--pair-gap);
-  width: 100%;
-  max-width: calc(var(--h) * (var(--ra, 0.5625) + var(--rb, 0.4625)) + var(--pair-gap));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  margin-top: 0.5rem;
 }
 
 .afb-wwd .afb-wwd-a,
@@ -343,22 +394,16 @@
 }
 
 .afb-wwd .afb-wwd-a {
-  flex: var(--ra, 0.5625) 1 0;
+  margin-inline: calc(var(--gutter) * -1);
 }
 
 .afb-wwd .afb-wwd-b {
-  flex: var(--rb, 0.4625) 1 0;
+  justify-self: end;
+  width: 88%;
 }
 
 .afb-wwd .afb-wwd-pair .auto-frame {
   width: 100%;
-}
-
-/* The second picture stands a little lower than the first, so the pair reads as two works hung side by side, not one block, and the column keeps the height of the offers beside it. */
-@media (min-width: 768px) {
-  .afb-wwd .afb-wwd-b {
-    margin-top: clamp(2rem, 6vw, 5.5rem);
-  }
 }
 
 .afb-wwd .afb-wwd-pair figcaption {
@@ -374,14 +419,8 @@
   margin-bottom: 0.4rem;
 }
 
-/* Tablets: the pair is wider (as tall as a good share of the screen allows), the offers' names stand beside their texts, as on /automotive. */
+/* Tablets: the offers' names stand beside their texts, as on /automotive, and the two pictures share a row. */
 @media (min-width: 768px) {
-  .afb-wwd .afb-wwd-pair {
-    --pair-gap: var(--gap);
-    --h: max(52svh, 18rem);
-    justify-self: start;
-  }
-
   .afb-wwd .auto-wwd-layout {
     row-gap: clamp(1.5rem, 3vw, 2.25rem);
   }
@@ -397,19 +436,29 @@
   .afb-wwd .auto-wwd-name {
     margin-bottom: 0;
   }
+
+  .afb-wwd .afb-wwd-pair {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gap);
+    align-items: end;
+    margin-top: 0;
+  }
+
+  .afb-wwd .afb-wwd-a {
+    margin-inline: 0;
+  }
+
+  .afb-wwd .afb-wwd-b {
+    width: 100%;
+  }
 }
 
-/*
-  Screens: the offers in the left half (the name over its text), the pair in the
-  right half. The pair's height follows the width (36 per cent of it, at most
-  34rem), so the two pictures are about as tall as the text beside them, as on
-  /automotive: one table with a picture at its side, and no tall hole of paper
-  under a short one.
-*/
+/* Screens: the list at the left, the two pictures one under the other at the right, the second set off to the right. */
 @media (min-width: 1024px) {
   .afb-wwd .auto-wwd-layout {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-rows: auto 1fr;
+    column-gap: var(--gap);
     row-gap: clamp(1.25rem, 2vw, 2rem);
   }
 
@@ -428,10 +477,15 @@
   }
 
   .afb-wwd .afb-wwd-pair {
-    --h: min(36vw, 34rem, 72svh);
-    grid-column: 7 / -1;
+    grid-column: 8 / -1;
     grid-row: 1 / span 2;
-    justify-self: end;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.75rem);
+    align-content: center;
+  }
+
+  .afb-wwd .afb-wwd-b {
+    width: 86%;
   }
 
   .afb-wwd .auto-wwd-item {
@@ -448,10 +502,11 @@
 
 /*
   The two case studies share the ink; the second follows the first closely, set
-  off by a ruled line. Their titles are the owner's, set in two lines each: a line
-  never breaks after the slash that ends the first (each is a block of its own),
-  and the lines are never joined by a gap (the shared BMW rule makes a heading a
-  column with a gap, undone here).
+  off by a ruled line. Their titles are the owner's, each set in two voices: the
+  subject first and large, the place or the occasion second, smaller and quieter.
+  A line never breaks after the slash that ends the first (each is a block of its
+  own), and the lines are never joined by a gap (the shared BMW rule makes a
+  heading a column with a gap, undone here).
 */
 .afb-bmw {
   padding-bottom: calc(var(--pad) * 0.6);
@@ -463,6 +518,84 @@
 
 .afb-title-line {
   display: block;
+}
+
+.afb-title-line + .afb-title-line {
+  margin-top: 0.4em;
+  font-size: 0.6em;
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--color-paper-bright) 72%, transparent);
+}
+
+/*
+  Stacked, the finished car comes before the film of its painting: the result
+  first, and the order on screen is the order of the page. From 768 px the two
+  sit side by side, as on the shared composition.
+*/
+.afb-bmw .auto-bmw-copy,
+.afb-bmw .auto-bmw-photo,
+.afb-bmw .auto-bmw-stage {
+  order: 0;
+}
+
+.afb-bmw .auto-bmw-photo {
+  margin-top: 0;
+}
+
+.afb-bmw .auto-bmw-stage {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .afb-bmw .auto-bmw-stage {
+    margin-top: 0;
+  }
+}
+
+/* The words keep a comfortable measure: wide enough not to stack into a narrow column. */
+.afb-bmw .auto-bmw-copy .auto-lead {
+  max-width: 36em;
+}
+
+.afb-bmw .auto-bmw-copy .auto-body {
+  max-width: 60ch;
+}
+
+/* AGMC's article: a ruled line of its own, straight after the words. */
+.afb-article {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+}
+
+.afb-article .auto-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--hair);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.afb-article .auto-link-arrow {
+  flex: none;
+  font-size: 1.5rem;
+}
+
+/* The drawn arrow of this page's links: the size and colour of the text around it. */
+.afb-arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.25;
+  vertical-align: -0.125em;
 }
 
 .afb-case {
@@ -500,114 +633,83 @@
   align-content: start;
 }
 
+.afb-case-copy .auto-lead {
+  max-width: 36em;
+}
+
 .afb-case-copy .auto-body {
-  max-width: 46ch;
+  max-width: 60ch;
 }
 
-/* Phones: the photograph, edge to edge under the words, in its own proportion (it is a mural: no cut). */
-.afb-case-photo {
-  margin: 0.5rem calc(var(--gutter) * -1) 0;
+/* Phones: the finished wall, then the film of it, both edge to edge in their own proportions. */
+.afb-case-media {
+  display: grid;
+  row-gap: 0.625rem;
+  margin: 0.25rem calc(var(--gutter) * -1) 0;
 }
 
-/* Phones: a film, when there is one, is a tall panel at the right, as the BMW's (never more than three quarters of the screen's height). */
+.afb-case-photo,
 .afb-case-film {
-  --cap: 72svh;
-  width: min(80%, calc(var(--cap) * var(--r-film, 0.5625)));
-  margin: 0.5rem 0 0 auto;
+  min-width: 0;
+  margin: 0;
 }
 
-.afb-case-film .auto-frame {
+.afb-case-media .auto-frame {
   width: 100%;
 }
 
 /*
-  From 768 px. Base layout, with no media (kept for a section that has none): the
-  title at the left, the two paragraphs at the right, on the BMW section's own
-  columns, so the section is a composition of type and not a hole. The ruled line
-  above it stays. The page ships the "photo" variant below.
+  From 768 px: the title at the left and the words at the right, then the
+  photograph and the film in one row. Each takes its share of the row from its own
+  proportion (`--r-photo`, `--r-film`, written by FinanceHouse.astro), which is what
+  makes the two exactly the same height.
 */
 @media (min-width: 768px) {
   .afb-case-layout {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap);
+    row-gap: clamp(1.75rem, 3vw, 2.75rem);
     align-items: start;
   }
 
   .afb-case-head {
-    grid-column: 1 / span 6;
-    grid-row: 1;
+    grid-column: 1 / span 5;
   }
 
   .afb-case-copy {
-    grid-column: 8 / span 5;
-    grid-row: 1;
+    grid-column: 6 / -1;
   }
 
-  /* With a photograph alone: the BMW's composition mirrored. The photograph is the wide left column, in its own proportion, the title and the words at the right. */
-  .afb-case--photo .afb-case-layout {
-    grid-template-rows: auto 1fr;
-  }
-
-  .afb-case--photo .afb-case-head {
-    grid-column: 8 / span 5;
-  }
-
-  /* The title stays at the top, the words sit on the photograph's bottom edge: the two ends of the picture's height, nothing floating in between. */
-  .afb-case--photo .afb-case-copy {
-    grid-column: 8 / span 5;
-    grid-row: 2;
-    align-self: end;
+  .afb-case-media {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.75rem, 1.2vw, 1.25rem);
+    margin: 0;
   }
 
   .afb-case-photo {
-    grid-column: 1 / span 7;
-    grid-row: 1 / span 2;
-    margin: 0;
-  }
-
-  /* With a film: the film is a tall panel at the left, the words beside it, a photograph (if any) under them. */
-  .afb-case--film .afb-case-layout,
-  .afb-case--film-photo .afb-case-layout {
-    grid-template-rows: auto auto 1fr;
-  }
-
-  .afb-case--film .afb-case-head,
-  .afb-case--film-photo .afb-case-head {
-    grid-column: 6 / span 7;
-    grid-row: 1;
-  }
-
-  .afb-case--film .afb-case-copy,
-  .afb-case--film-photo .afb-case-copy {
-    grid-column: 6 / span 5;
-    grid-row: 2;
+    flex: var(--r-photo, 1) 1 0;
   }
 
   .afb-case-film {
-    --cap: 80svh;
-    grid-column: 1 / span 4;
-    grid-row: 1 / span 3;
-    width: 100%;
-    margin: 0;
-  }
-
-  .afb-case--film-photo .afb-case-photo {
-    grid-column: 6 / span 7;
-    grid-row: 3;
-    align-self: end;
+    flex: var(--r-film, 1.7778) 1 0;
   }
 }
 
-/* ------------------------------------------------- studio, pricing, process */
+/* ------------------------------------------------- studio, process, pricing */
 
 /*
-  The studio and the process stand on the soft surface with the pricing note's
-  paper between them, so no two neighbours share a surface; neither the note nor
-  the process then needs a rule at its head.
+  The studio and the pricing note stand on the soft surface with the process's
+  paper between them, so no two neighbours share a surface.
 */
 .afb-about,
-.afb-process {
+.afb-pricing {
   background: var(--surface-soft);
+}
+
+.afb-about,
+.afb-process {
   padding-block: calc(var(--pad) * 0.9);
 }
 
@@ -616,34 +718,55 @@
   border-top: 0;
 }
 
+/* Screens: the square film at the left, the heading and the words centred on its height. */
+@media (min-width: 1024px) {
+  .afb-about .auto-about-layout {
+    grid-template-rows: 1fr auto auto 1fr;
+    row-gap: 0;
+  }
+
+  .afb-about .auto-about-media {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 4;
+  }
+
+  .afb-about .auto-about-head {
+    grid-column: 7 / -1;
+    grid-row: 2;
+  }
+
+  .afb-about .auto-about-copy {
+    grid-column: 7 / -1;
+    grid-row: 3;
+    margin-top: 1.5rem;
+  }
+}
+
 /*
-  Pricing has no figure, so the note is an editorial statement. Phones: the
-  heading, the statement, the two quiet sentences. From 1024 px: the heading across
-  the top, then the statement in the left seven columns and the two sentences in
-  the right five (the columns the words of "artist-led" begin on), top aligned and
-  about the same height, so the section has no empty column. The statement is the
-  display face in sentence case, not capitals: it is a sentence to read.
+  Pricing has no figure, so the note is compact and light: the first sentence a
+  step larger, the rest running text. Phones: everything in one column. From 768
+  px: the two following texts side by side. From 1024 px: the heading at the left,
+  the words at its right.
 */
 .afb-pricing {
-  padding-block: calc(var(--pad) * 0.9);
+  padding-block: calc(var(--pad) * 0.8);
 }
 
 .afb-pricing-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: clamp(1.25rem, 3vw, 2rem);
+  row-gap: 1.25rem;
 }
 
-.afb-pricing-statement {
+.afb-pricing-lead {
   max-width: 24em;
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 6.6vw, 2.25rem);
+  font-size: clamp(1.35rem, 5.6vw, 1.6rem);
   font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  text-transform: none;
-  text-wrap: pretty;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--color-ink);
+  text-wrap: pretty;
 }
 
 .afb-pricing-notes {
@@ -653,42 +776,51 @@
   align-content: start;
 }
 
-.afb-pricing-notes .auto-body {
-  max-width: 40ch;
+.afb-pricing .auto-body {
+  max-width: 46ch;
 }
 
 @media (min-width: 768px) {
-  .afb-pricing-statement {
-    font-size: clamp(1.9rem, 3.8vw, 3rem);
+  .afb-pricing-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+  }
+
+  .afb-pricing-head,
+  .afb-pricing-lead {
+    grid-column: 1 / -1;
+  }
+
+  .afb-pricing-scope {
+    grid-column: 1 / span 6;
   }
 
   .afb-pricing-notes {
-    max-width: 44ch;
+    grid-column: 7 / -1;
   }
 }
 
 @media (min-width: 1024px) {
-  .afb-pricing-layout {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    row-gap: clamp(1.75rem, 3vw, 3rem);
-    align-items: start;
-  }
-
   .afb-pricing-head {
-    grid-column: 1 / -1;
+    grid-column: 1 / span 4;
+    grid-row: 1 / span 2;
   }
 
-  .afb-pricing-statement {
-    grid-column: 1 / span 7;
-    max-width: none;
-    font-size: clamp(2.1rem, 3.5vw, 4.4rem);
+  .afb-pricing-lead {
+    grid-column: 5 / -1;
+    grid-row: 1;
+    font-size: clamp(1.5rem, 1.9vw, 2rem);
+  }
+
+  .afb-pricing-scope {
+    grid-column: 5 / span 4;
+    grid-row: 2;
   }
 
   .afb-pricing-notes {
-    grid-column: 8 / span 5;
-    max-width: none;
-    padding-top: 0.5rem;
+    grid-column: 9 / -1;
+    grid-row: 2;
   }
 }
 
@@ -965,8 +1097,13 @@
 }
 
 [data-afb-cut-in] {
-  animation: afb-cut-in 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  animation: afb-cut-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 40ms);
+}
+
+.afb-hero .afb-hero-intro.auto-open {
+  animation-duration: 0.45s;
+  animation-delay: 0.18s;
 }
 
 /* ------------------------------------------------------------------ seams */
@@ -980,6 +1117,7 @@
 .afb-bmw::before,
 .afb-about::before,
 .afb-process::before,
+.afb-pricing::before,
 .afb-contact::before {
   content: "";
   position: absolute;
@@ -998,10 +1136,11 @@
 }
 
 .afb-bmw::before,
-.afb-process::before {
+.afb-pricing::before {
   background: var(--color-paper);
 }
 
+.afb-process::before,
 .afb-contact::before {
   background: var(--surface-soft);
 }
@@ -1070,6 +1209,18 @@
 }
 
 @media (hover: hover) {
+  .afb-jump:hover {
+    text-decoration: none;
+  }
+
+  .afb-jump:hover span {
+    border-color: var(--color-signal);
+  }
+
+  .afb-article .auto-link:hover {
+    border-color: var(--color-signal);
+  }
+
   .afb-page .auto-brand:hover img {
     opacity: 1;
     transform: translateY(-3px);
@@ -1088,7 +1239,6 @@
     transform: scale(1.025);
   }
 
-  .afb-wwd .afb-wwd-a:hover .afb-wwd-cap::before,
   .afb-wwd .afb-wwd-b:hover .afb-wwd-cap::before {
     transform: skewX(-22deg) scaleX(1);
   }
@@ -1113,13 +1263,17 @@
 */
 .afb-process .auto-steps {
   border-bottom: 0;
-  row-gap: clamp(2.25rem, 5vw, 3.5rem);
+  row-gap: 1.25rem;
 }
 
+/* Phones: the numeral stands in a narrow column beside the step's name and text, so the words lead. */
 .afb-process .auto-step {
   position: relative;
-  display: block;
-  padding-block: 1.5rem 0.25rem;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  align-content: start;
+  padding-block: 1.25rem 0.25rem;
 }
 
 /* The signal tick on each step's rule, as on the lists. */
@@ -1138,18 +1292,31 @@
 
 .afb-process .auto-step-n {
   position: relative;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
   display: block;
   width: max-content;
-  margin: 0 0 clamp(1rem, 2.2vw, 1.75rem);
+  margin: 0;
   padding: 0;
   font-family: var(--font-display);
-  font-size: clamp(4.5rem, 22vw, 6.75rem);
+  font-size: 2.9rem;
   font-weight: 610;
   letter-spacing: -0.05em;
   line-height: 0.86;
   color: color-mix(in srgb, var(--color-ink) 7%, transparent);
   -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-ink) 62%, transparent);
   --p: 100;
+}
+
+.afb-process .auto-step-name {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.afb-process .auto-step .auto-body {
+  grid-column: 2;
+  grid-row: 2;
 }
 
 /* The fill: the figure again, cut by the slanted wipe. */
@@ -1185,9 +1352,20 @@
   pointer-events: none;
 }
 
+/* From 768 px: three columns, each a numeral, then its name and text. */
 @media (min-width: 768px) {
+  .afb-process .auto-steps {
+    row-gap: 0;
+  }
+
+  .afb-process .auto-step {
+    display: block;
+    padding-block: 1.5rem 0.25rem;
+  }
+
   .afb-process .auto-step-n {
-    font-size: clamp(5rem, 11.5vw, 10rem);
+    margin-bottom: clamp(0.875rem, 1.5vw, 1.25rem);
+    font-size: clamp(3.5rem, 5.5vw, 5.5rem);
   }
 }
 
@@ -1204,11 +1382,14 @@
 /* ----------------------------------------------------------- reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  [data-afb-cut-in] {
+  [data-afb-cut-in],
+  .afb-hero .afb-hero-intro.auto-open {
     animation: none;
   }
 
   .afb-page .auto-brand img,
+  .afb-jump span,
+  .afb-article .auto-link,
   .afb-wwd .auto-wwd-item::before,
   .afb-wwd .auto-wwd-name,
   .afb-wwd .afb-wwd-pair .auto-frame,

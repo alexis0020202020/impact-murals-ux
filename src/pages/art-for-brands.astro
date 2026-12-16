@@ -7,12 +7,12 @@
  * It is /events' sister, forked from it so the two stay independent (nothing
  * here imports from /events), on the same stylesheet and the same conventions
  * (src/styles/automotive.css, then src/styles/art-for-brands.css for what
- * differs). Order of the page (the owner's brief of 15 December 2026): the
+ * differs). Order of the page (the owner's brief of 16 December 2026): the
  * opening with a film of the studio's work, the logo strip, what the studio does
  * (three offers, beside two pictures of its work), the BMW project, the Finance
- * House mural, the studio, pricing, how a project runs and how to reach the
+ * House mural, the studio, how a project runs, pricing and how to reach the
  * studio. Surfaces: ink (opening, logos), paper (offers), ink (BMW, Finance
- * House), soft (studio), paper (pricing), soft (process), ink (contact). The copy
+ * House), soft (studio), paper (process), soft (pricing), ink (contact). The copy
  * is kept in src/content/art-for-brands.ts (docs/ART-FOR-BRANDS-MEDIA.md for the
  * media).
  *
@@ -32,8 +32,8 @@ import WhatWeDo from "@/components/art-for-brands/WhatWeDo.astro";
 import Bmw from "@/components/art-for-brands/Bmw.astro";
 import FinanceHouse from "@/components/art-for-brands/FinanceHouse.astro";
 import About from "@/components/art-for-brands/About.astro";
-import Pricing from "@/components/art-for-brands/Pricing.astro";
 import Process from "@/components/art-for-brands/Process.astro";
+import Pricing from "@/components/art-for-brands/Pricing.astro";
 import ContactCta from "@/components/art-for-brands/ContactCta.astro";
 import FragmentMotion from "@/components/FragmentMotion.astro";
 import { afbSeo } from "@/content/art-for-brands";
@@ -43,9 +43,8 @@ import { requireAfbMedia } from "@/lib/art-for-brands-media";
 
 /*
   Link preview, as on /automotive and /events: a picture cropped to the 1200x630
-  JPEG that messengers and social cards read reliably. It is a finished mural of
-  the studio's (the Little Prince), which is real work of the studio and not a
-  vehicle or an event.
+  JPEG that messengers and social cards read reliably. It is the finished BMW art
+  car, the page's clearest example of art made for a brand.
 */
 const share = await requireAfbMedia("SHARE_PREVIEW");
 const preview = await getImage({
@@ -75,8 +74,8 @@ const canonical = new URL("/art-for-brands/", global.domain).toString();
     <Bmw />
     <FinanceHouse />
     <About />
-    <Pricing />
     <Process />
+    <Pricing />
     <ContactCta />
   </div>
   {/* The site's own drift of the cut letters, unchanged: the fragments behind the sections move as they scroll by. */}
@@ -84,11 +83,9 @@ const canonical = new URL("/art-for-brands/", global.domain).toString();
 </BaseLayout>
 
 <script>
-  import { initAutomotiveMotion } from "@/lib/automotive-motion";
   import { initAutomotiveVideo } from "@/lib/automotive-video";
   import { initAfbHeroVideo } from "@/lib/art-for-brands-hero-video";
   import { initAfbMotion } from "@/lib/art-for-brands-motion";
-  initAutomotiveMotion(document);
   initAutomotiveVideo(document);
   initAfbHeroVideo(document);
   initAfbMotion(document);

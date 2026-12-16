@@ -5,22 +5,18 @@ import AfbMedia from "./AfbMedia.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  /automotive's composition: the heading and three offers as a ruled list. Where
-  /automotive has one large photograph, this page has two pictures of the
-  studio's own work, side by side at one height: a mural being painted and a
-  painted artwork, so the page shows a wall and an object (a canvas) before it
-  says anything about vehicles. Both are 3:4 stills, each with one short factual
-  caption that describes what is shown (no project and no client is named: none is
-  recorded for these two pictures). Each one's share of the row is its own
-  proportion, so the two are the same height at every width. On a phone the pair
-  stands between the heading and the list, edge to edge; from 768 px it is the
-  right-hand column, beside the heading and the list. On a screen the two drift
-  against each other by a few pixels as the section scrolls by
-  (src/lib/art-for-brands-motion.ts), and the caption under a picture grows a
-  signal slash under the pointer. See `.afb-wwd` in src/styles/art-for-brands.css.
+  The heading and the three offers as a ruled list, with two pictures of finished
+  work in two different fields: a painted facade (art that changes a space) and a
+  participatory artwork made with a brand's products (art with a product). On a
+  phone and a tablet the three offers come first, so a visitor reaches the
+  services without scrolling past pictures; from 1024 px the pictures are the
+  right-hand column, one under the other. A picture has a caption only when there
+  is something true to say about it (the facade has no recorded name or client).
+  On a screen the two drift against each other by a few pixels as the section
+  scrolls by (src/lib/art-for-brands-motion.ts). See `.afb-wwd` in
+  src/styles/art-for-brands.css.
 */
-const [mural, artwork] = await Promise.all([requireAfbMedia("WWD_MURAL"), requireAfbMedia("WWD_ARTWORK")]);
-const ratio = (media: typeof mural) => Number((media.image.width / media.image.height).toFixed(4));
+const [space, collaboration] = await Promise.all([requireAfbMedia("WWD_SPACE"), requireAfbMedia("WWD_COLLABORATION")]);
 ---
 
 <section class="auto-section auto-wwd afb-wwd" aria-labelledby="afb-wwd-title">
@@ -29,40 +25,6 @@ const ratio = (media: typeof mural) => Number((media.image.width / media.image.h
       <h2 id="afb-wwd-title" class="headline-display auto-title-lg auto-wwd-head" data-afb-cut>
         {whatWeDo.headline}
       </h2>
-
-      <div class="afb-wwd-pair" style={`--ra:${ratio(mural)};--rb:${ratio(artwork)}`}>
-        <figure class="afb-wwd-a" data-auto-reveal>
-          <div class="afb-wwd-move" data-afb-drift="a">
-            <div data-auto-scale>
-              <AfbMedia
-                media={mural}
-                mediaSlot="WWD_MURAL"
-                alt={pictures.mural.alt}
-                sizes="(min-width: 1024px) 24vw, (min-width: 768px) 30vw, 46vw"
-              />
-            </div>
-            <figcaption>
-              <p class="auto-label afb-wwd-cap">{pictures.mural.caption}</p>
-            </figcaption>
-          </div>
-        </figure>
-
-        <figure class="afb-wwd-b" data-auto-reveal>
-          <div class="afb-wwd-move" data-afb-drift="b">
-            <div data-auto-scale>
-              <AfbMedia
-                media={artwork}
-                mediaSlot="WWD_ARTWORK"
-                alt={pictures.artwork.alt}
-                sizes="(min-width: 1024px) 24vw, (min-width: 768px) 30vw, 46vw"
-              />
-            </div>
-            <figcaption>
-              <p class="auto-label afb-wwd-cap">{pictures.artwork.caption}</p>
-            </figcaption>
-          </div>
-        </figure>
-      </div>
 
       <ul class="auto-wwd-list" role="list">
         {whatWeDo.offers.map((offer) => (
@@ -74,6 +36,37 @@ const ratio = (media: typeof mural) => Number((media.image.width / media.image.h
           </li>
         ))}
       </ul>
+
+      <div class="afb-wwd-pair">
+        <div class="afb-wwd-a" data-auto-reveal>
+          <div class="afb-wwd-move" data-afb-drift="a">
+            <div data-auto-scale>
+              <AfbMedia
+                media={space}
+                mediaSlot="WWD_SPACE"
+                alt={pictures.space.alt}
+                sizes="(min-width: 1024px) 40vw, (min-width: 768px) 56vw, 100vw"
+              />
+            </div>
+          </div>
+        </div>
+
+        <figure class="afb-wwd-b" data-auto-reveal>
+          <div class="afb-wwd-move" data-afb-drift="b">
+            <div data-auto-scale>
+              <AfbMedia
+                media={collaboration}
+                mediaSlot="WWD_COLLABORATION"
+                alt={pictures.collaboration.alt}
+                sizes="(min-width: 1024px) 34vw, (min-width: 768px) 40vw, 88vw"
+              />
+            </div>
+            <figcaption>
+              <p class="auto-label afb-wwd-cap">{pictures.collaboration.caption}</p>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
