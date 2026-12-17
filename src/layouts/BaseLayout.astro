@@ -29,8 +29,8 @@ interface Props {
    */
   minimal?: boolean;
   /**
-   * Set by a page whose palette must not be repainted by a browser's automatic
-   * dark mode ("only light"). Omitted everywhere else, and then nothing is added.
+   * The site has one palette: "only light" stops a browser's automatic dark
+   * mode from repainting it.
    */
   colorScheme?: string;
 }
@@ -43,7 +43,7 @@ const {
   canonical,
   noindex = false,
   minimal = false,
-  colorScheme
+  colorScheme = 'only light'
 } = Astro.props;
 
 const resolvedTitle = title

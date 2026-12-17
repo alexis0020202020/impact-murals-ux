@@ -31,7 +31,7 @@
 
   html {
     background: var(--color-paper);
-    color-scheme: light;
+    color-scheme: only light;
     scroll-behavior: smooth;
   }
 
