@@ -2,85 +2,76 @@
 import { hero } from "@/content/art-for-brands";
 import { requireAfbMedia } from "@/lib/art-for-brands-media";
 import { responsiveSet } from "@/lib/automotive-media";
+import Cut from "../home/Cut.astro";
 import HeroLogo from "../HeroLogo.astro";
-import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  The opening, built on /events' (itself /automotive's): the type on the ink, a
-  film of the studio's work beside or above it, the animated mark above. The film
-  is a portrait (3:4), so it is never stretched: from 768 px it is a large panel
-  at the right (58 per cent of the width), cut top and bottom to fit and never by
-  more than a third, and it melts into the ink at its left edge, where the type
-  runs a little over it; on a phone it sits above the type, in its own
-  proportion. From 768 px the mark, the headline and the paragraph are one group,
-  centred in the height, so no hole opens between the logo and the title. The
-  mark leads to the studio's main page; the link at the top right is the page's
-  way to the contact block, and there is no button.
+  The opening. A large headline carries the type and the film stands beside it
+  with a hard edge: nothing is blurred into anything, nothing runs over the film,
+  and the film is never cut (it keeps its own 3:4 at every width).
 
-  The film is cut from the studio's own clips so that the opening shows different
-  kinds of work: a finished mural, an art car at a brand launch, brush lettering,
-  a detailed painting, a large artwork and painters on a lift
-  (docs/ART-FOR-BRANDS-MEDIA.md).
+    - Phone: the mark and the link, the headline, the paragraph, then the film
+      edge to edge, so the offer is read before anything has to play.
+    - Tablet: the headline across the width, then the paragraph beside the film.
+    - Screen: the headline and the paragraph at the left, resting on the foot of
+      the film; the film at the right, flush with the top, the right edge and the
+      logo strip.
 
-  The identity of the mark is in the opening too: two of the site's cut letters
-  (the same fragments, the same drift) sit on the ink behind the type, and the
-  three lines of the headline arrive through a slanted wipe, the angle of the
-  logo's signal tick (art-for-brands.css). Under reduced motion none of it moves.
+  The film is the one of the homepage's "Art for Brands" section, used as it is
+  (AFB_HERO in src/content/art-for-brands.ts, docs/ART-FOR-BRANDS-MEDIA.md).
 
-  Only the poster (the film's first frame, an eager responsive image) and the
-  text are on the critical path. The film itself is attached after the page has
+  The identity of the mark: its animated logo and the homepage's cut word (the
+  same component and seam) on the two words that carry the offer. The cut closes once, on load, and
+  the words are readable throughout (art-for-brands.css). Under reduced motion
+  nothing moves.
+
+  Only the poster (the frame the homepage shows as its poster, an eager
+  responsive image) and the text are on the critical path. The film itself is attached after the page has
   loaded (src/lib/art-for-brands-hero-video.ts), never under reduced motion or
   data saving, and has a pause button.
 */
 const media = await requireAfbMedia("AFB_HERO");
 const set = await responsiveSet(media.image);
 const [lead] = hero.intro;
+
+/* The words cut like the mark; every other word is plain type. */
+const CUT = new Set(["BRANDS", "CAMPAIGNS."]);
 ---
 
 <section class="auto-hero afb-hero surface-dark" aria-labelledby="afb-hero-title">
-  <div class="auto-hero-layout">
-    <div class="afb-letters" aria-hidden="true">
-      <div data-depth="1">
-        <ImpactFragment fragment="09" drift={46} driftX={22} rotate={9} class="afb-letter afb-letter--hero-a" />
-      </div>
-      <div data-depth="2.2">
-        <ImpactFragment fragment="11" drift={34} driftX={-14} rotate={-6} class="afb-letter afb-letter--hero-b" />
-      </div>
-    </div>
-
-    <div class="auto-hero-top">
+  <div class="afb-hero-grid">
+    <div class="afb-hero-bar">
       <a class="afb-home" href="/" aria-label={hero.homeLabel}>
         <HeroLogo class="auto-hero-logo" />
       </a>
+      <a class="auto-jump afb-jump" href="#contact" data-track="afb_jump_contact"><span>{hero.jump}</span></a>
     </div>
 
-    <a class="auto-jump afb-jump" href="#contact" data-track="afb_jump_contact"><span>{hero.jump}</span></a>
-
-    <div class="auto-hero-foot">
-      <div class="auto-hero-copy">
-        <h1 id="afb-hero-title" class="auto-hero-heading">
-          <span class="headline-display auto-title-hero auto-hero-statement afb-hero-statement">
-            {hero.statementLines.map((line, index) => (
+    <h1 id="afb-hero-title" class="headline-display afb-hero-title">
+      {hero.statementLines.map((line, index) => (
+        <>
+          <span class="afb-title-line">
+            {line.split(" ").map((word, position) => (
               <>
-                <span class="auto-line" data-afb-cut-in style={`--i:${index}`}>{line}</span>
-                {index < hero.statementLines.length - 1 && " "}
+                {position > 0 && " "}
+                {CUT.has(word) ? <Cut word={word} /> : word}
               </>
             ))}
           </span>
-        </h1>
-        <div class="auto-hero-intro afb-hero-intro auto-open" style="--i:2">
-          <p><Tight text={lead} /></p>
-        </div>
-      </div>
-    </div>
+          {index < hero.statementLines.length - 1 && " "}
+        </>
+      ))}
+    </h1>
 
-    <div class="auto-hero-art">
+    <p class="afb-hero-intro"><Tight text={lead} /></p>
+
+    <div class="afb-hero-media">
       <div class="auto-frame afb-hero-film" data-media-slot="AFB_HERO" data-media-state="video" data-video-state="idle">
         <img
           src={set.src}
           srcset={set.srcset}
-          sizes="(min-width: 768px) 58vw, 100vw"
+          sizes="(min-width: 1024px) 46vw, (min-width: 768px) 55vw, 100vw"
           width={media.image.width}
           height={media.image.height}
           alt={hero.alt}
@@ -113,7 +104,6 @@ const [lead] = hero.intro;
           <span class="auto-video-icon" aria-hidden="true"><i></i><i></i></span>
         </button>
       </div>
-      <div class="auto-hero-veil" aria-hidden="true"></div>
     </div>
   </div>
 </section>

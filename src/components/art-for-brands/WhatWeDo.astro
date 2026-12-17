@@ -1,72 +1,42 @@
 ---
-import { whatWeDo, pictures } from "@/content/art-for-brands";
-import { requireAfbMedia } from "@/lib/art-for-brands-media";
-import AfbMedia from "./AfbMedia.astro";
+import { whatWeDo } from "@/content/art-for-brands";
+import Cut from "../home/Cut.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  The heading and the three offers as a ruled list, with two pictures of finished
-  work in two different fields: a painted facade (art that changes a space) and a
-  participatory artwork made with a brand's products (art with a product). On a
-  phone and a tablet the three offers come first, so a visitor reaches the
-  services without scrolling past pictures; from 1024 px the pictures are the
-  right-hand column, one under the other. A picture has a caption only when there
-  is something true to say about it (the facade has no recorded name or client).
-  On a screen the two drift against each other by a few pixels as the section
-  scrolls by (src/lib/art-for-brands-motion.ts). See `.afb-wwd` in
-  src/styles/art-for-brands.css.
+  The heading and its introduction share one line; under them the three offers as
+  editorial rows, each name set large in two lines beside its paragraph. No
+  picture, no icon, no number (the three are not a sequence) and nothing to open:
+  all three are read at a glance. The last word of the heading is cut like the
+  mark, and each name arrives through the slanted wipe. See `.afb-wwd` and
+  `.afb-offer` in src/styles/art-for-brands.css.
 */
-const [space, collaboration] = await Promise.all([requireAfbMedia("WWD_SPACE"), requireAfbMedia("WWD_COLLABORATION")]);
+const last = whatWeDo.headline.lastIndexOf(" ") + 1;
 ---
 
-<section class="auto-section auto-wwd afb-wwd" aria-labelledby="afb-wwd-title">
+<section class="auto-section afb-wwd" aria-labelledby="afb-wwd-title">
   <div class="auto-wrap">
-    <div class="auto-wwd-layout">
-      <h2 id="afb-wwd-title" class="headline-display auto-title-lg auto-wwd-head" data-afb-cut>
-        {whatWeDo.headline}
+    <div class="afb-wwd-head">
+      <h2 id="afb-wwd-title" class="headline-display afb-h2">
+        {whatWeDo.headline.slice(0, last)}<Cut word={whatWeDo.headline.slice(last)} />
       </h2>
-
-      <ul class="auto-wwd-list" role="list">
-        {whatWeDo.offers.map((offer) => (
-          <li class="auto-wwd-item" data-auto-reveal>
-            <h3 class="auto-wwd-name">{offer.title}</h3>
-            <div class="auto-wwd-copy">
-              <p class="auto-body"><Tight text={offer.body} /></p>
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      <div class="afb-wwd-pair">
-        <div class="afb-wwd-a" data-auto-reveal>
-          <div class="afb-wwd-move" data-afb-drift="a">
-            <div data-auto-scale>
-              <AfbMedia
-                media={space}
-                mediaSlot="WWD_SPACE"
-                alt={pictures.space.alt}
-                sizes="(min-width: 1024px) 40vw, (min-width: 768px) 56vw, 100vw"
-              />
-            </div>
-          </div>
-        </div>
-
-        <figure class="afb-wwd-b" data-auto-reveal>
-          <div class="afb-wwd-move" data-afb-drift="b">
-            <div data-auto-scale>
-              <AfbMedia
-                media={collaboration}
-                mediaSlot="WWD_COLLABORATION"
-                alt={pictures.collaboration.alt}
-                sizes="(min-width: 1024px) 34vw, (min-width: 768px) 40vw, 88vw"
-              />
-            </div>
-            <figcaption>
-              <p class="auto-label afb-wwd-cap">{pictures.collaboration.caption}</p>
-            </figcaption>
-          </div>
-        </figure>
-      </div>
+      <p class="auto-lead afb-wwd-intro" data-auto-reveal><Tight text={whatWeDo.intro} /></p>
     </div>
+
+    <ul class="afb-offers" role="list">
+      {whatWeDo.offers.map((offer) => (
+        <li class="afb-offer" data-auto-reveal>
+          <h3 class="headline-display afb-h3" data-afb-cut>
+            {offer.lines.map((line, index) => (
+              <>
+                <span class="afb-title-line">{line}</span>
+                {index < offer.lines.length - 1 && " "}
+              </>
+            ))}
+          </h3>
+          <p class="auto-body"><Tight text={offer.body} /></p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

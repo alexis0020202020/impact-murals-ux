@@ -1,29 +1,24 @@
 ---
 import { pricing } from "@/content/art-for-brands";
-import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  A compact note for a page that states no figure: the owner's words have no range
-  and no deposit percentage. Only the first sentence is set a step larger; the
-  rest is running text, the deposit closing the note under a ruled line with the
-  logo's signal tick. From 1024 px the heading stands at the left and the words
-  beside it, in two columns. No tiers, list, button, card or number. See
-  `.afb-pricing` in src/styles/art-for-brands.css.
+  "Scope & budget" (the component and its classes keep their earlier name): a
+  quiet reassurance, not a price section. No figure, no range, no percentage, no
+  card and no button. The principle reads first and a step larger, the budget
+  note follows, and the deposit closes under a ruled line with the logo's signal
+  tick. From 1024 px the heading stands at the left and the words in one column
+  beside it. See `.afb-pricing` in src/styles/art-for-brands.css.
 */
 ---
 
 <section class="auto-section afb-pricing" aria-labelledby="afb-pricing-title">
-  <ImpactFragment fragment="09" drift={48} driftX={28} rotate={9} class="afb-letter afb-letter--pricing-a" />
   <div class="auto-wrap">
     <div class="afb-pricing-layout">
-      <h2 id="afb-pricing-title" class="headline-display auto-title-lg afb-pricing-head" data-afb-cut>{pricing.headline}</h2>
+      <h2 id="afb-pricing-title" class="headline-display afb-h2 afb-pricing-head" data-afb-cut>{pricing.headline}</h2>
 
-      <p class="afb-pricing-lead" data-auto-reveal><Tight text={pricing.lead} /></p>
-
-      <p class="auto-body afb-pricing-scope" data-auto-reveal><Tight text={pricing.scope} /></p>
-
-      <div class="afb-pricing-notes" data-auto-reveal>
+      <div class="afb-pricing-copy" data-auto-reveal>
+        <p class="auto-lead"><Tight text={pricing.lead} /></p>
         <p class="auto-body"><Tight text={pricing.flexible} /></p>
         <p class="auto-invest-deposit"><Tight text={pricing.deposit} /></p>
       </div>

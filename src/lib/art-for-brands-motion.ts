@@ -14,13 +14,11 @@ gsap.registerPlugin(ScrollTrigger);
  *   - `[data-auto-scale]`: a picture settles from a slight enlargement, once.
  *   - `[data-afb-cut]`: a heading is revealed by a slanted wipe, the angle of the
  *     logo's signal tick, once, just before it enters.
- *   - the opening: the film settles from a slight enlargement and the type rises a
- *     little as the opening scrolls away; the cut letters behind the type follow
- *     the pointer a few pixels, each at its own depth (fine pointers only).
- *   - "what we do": the two pictures drift against each other by a few pixels
- *     (screens only).
- *   - "how we work": each numeral fills with a slanted wipe as its step crosses
- *     the screen, led by a signal slash, and empties if the visitor scrolls back.
+ *   - `.hm-cut`: the homepage's cut word (lib/home-motion.ts, the same tween)
+ *     closes on its seam as it arrives; the words in the opening close by CSS.
+ *   - the opening is left alone: its film is never enlarged or cut by the scroll.
+ *   - "how we work": each step's rule and numeral fill as it crosses the screen,
+ *     led by a signal slash, and empty if the visitor scrolls back.
  *
  * Everything is transform, opacity or a clip, so nothing reflows. The page is
  * complete without this script: a heading, a numeral and the opening are fully
@@ -31,14 +29,11 @@ export function initAfbMotion(root: ParentNode = document) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const phone = !window.matchMedia("(min-width: 768px)").matches;
-  const screen = window.matchMedia("(min-width: 1024px)").matches;
-  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   reveals(root);
   cutHeadings(root);
+  cutWords(root);
   steps(root, phone);
-  if (!phone) opening(root, fine);
-  if (screen) launchPair(root);
 }
 
 /** Blocks rise and pictures settle as they reach the screen. Nothing fades, so content is never dimmed however fast the scroll. */
@@ -81,15 +76,29 @@ function cutHeadings(root: ParentNode) {
   });
 }
 
-/** The numerals of "how we work" fill as their step crosses the screen. */
+/** The homepage's cut word, outside the opening (whose words close on load). */
+function cutWords(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>(".auto-section .hm-cut").forEach((cut) => {
+    gsap.fromTo(
+      cut,
+      { "--shift": 1 },
+      {
+        "--shift": 0,
+        duration: 1.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: cut, start: "top 86%", once: true }
+      }
+    );
+  });
+}
+
+/** Each step's rule and numeral of "how we work" fill as it crosses the screen. */
 function steps(root: ParentNode, phone: boolean) {
   root.querySelectorAll<HTMLElement>("[data-afb-step]").forEach((step, index) => {
-    const numeral = step.querySelector<HTMLElement>("[data-afb-numeral]");
-    if (!numeral) return;
-    // Side by side, the three would fill at once: each starts a little later than the one before it.
+    // Side by side, they would fill at once: each starts a little later than the one before it.
     const lag = phone ? 0 : index * 7;
     gsap.fromTo(
-      numeral,
+      step,
       { "--p": 0 },
       {
         "--p": 100,
@@ -98,84 +107,4 @@ function steps(root: ParentNode, phone: boolean) {
       }
     );
   });
-}
-
-/** Opening: the film settles slowly as the opening leaves, the type rises, the letters follow the pointer. */
-function opening(root: ParentNode, fine: boolean) {
-  const hero = root.querySelector<HTMLElement>(".afb-hero");
-  if (!hero) return;
-
-  const media = hero.querySelectorAll<HTMLElement>(".afb-hero-film img, .afb-hero-film video");
-  if (media.length) {
-    gsap.fromTo(
-      media,
-      { scale: 1 },
-      {
-        scale: 1.1,
-        transformOrigin: "60% 40%",
-        ease: "none",
-        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
-      }
-    );
-  }
-
-  const copy = hero.querySelector<HTMLElement>(".auto-hero-copy");
-  if (copy) {
-    gsap.to(copy, {
-      yPercent: -9,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
-    });
-  }
-
-  if (!fine) return;
-  const layers = Array.from(hero.querySelectorAll<HTMLElement>("[data-depth]"));
-  if (!layers.length) return;
-  const moves = layers.map((layer) => ({
-    depth: Number(layer.dataset.depth ?? 1),
-    x: gsap.quickTo(layer, "x", { duration: 1.1, ease: "power3.out" }),
-    y: gsap.quickTo(layer, "y", { duration: 1.1, ease: "power3.out" })
-  }));
-  const amplitude = 22;
-
-  hero.addEventListener(
-    "pointermove",
-    (event) => {
-      const box = hero.getBoundingClientRect();
-      const nx = (event.clientX - box.left) / box.width - 0.5;
-      const ny = (event.clientY - box.top) / box.height - 0.5;
-      for (const move of moves) {
-        move.x(-nx * amplitude * move.depth);
-        move.y(-ny * amplitude * move.depth);
-      }
-    },
-    { passive: true }
-  );
-  hero.addEventListener("pointerleave", () => {
-    for (const move of moves) {
-      move.x(0);
-      move.y(0);
-    }
-  });
-}
-
-/** The two pictures of "what we do" drift against each other, by a few pixels. */
-function launchPair(root: ParentNode) {
-  const drifts: Array<[string, number, number]> = [
-    ["[data-afb-drift='a']", 10, -10],
-    ["[data-afb-drift='b']", 18, -18]
-  ];
-  for (const [selector, from, to] of drifts) {
-    const element = root.querySelector<HTMLElement>(selector);
-    if (!element) continue;
-    gsap.fromTo(
-      element,
-      { y: from },
-      {
-        y: to,
-        ease: "none",
-        scrollTrigger: { trigger: element.closest("section") ?? element, start: "top bottom", end: "bottom top", scrub: 0.8 }
-      }
-    );
-  }
 }

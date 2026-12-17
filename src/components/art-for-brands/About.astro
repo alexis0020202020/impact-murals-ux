@@ -2,42 +2,46 @@
 import { about } from "@/content/art-for-brands";
 import { requireAfbMedia } from "@/lib/art-for-brands-media";
 import AfbMedia from "./AfbMedia.astro";
-import ImpactFragment from "../ImpactFragment.astro";
+import Cut from "../home/Cut.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  Who is behind the work, as on /automotive: the studio's own words and the
-  studio at work. The square film is cut for this page from the studio's clips: an
-  artist with a spray can at a launch, a vehicle being painted, a large wall being
-  painted and an artist explaining a project. It supports the words: it is not a
-  project and carries no caption, no name and no client. The first paragraph is
-  the lead, the two that follow are body text. From 1024 px the film stands at the
-  left and the words are centred on its height. It stands on the soft surface.
+  Who is behind the work, set differently from the two projects so it does not
+  read as a third one: calmer, the words first at the left and the studio at work
+  at the right. The square film is cut for this page from the studio's clips; it
+  supports the words and carries no caption, no name and no client. The first
+  paragraph (with the fifteen years) is the lead, the two that follow are body
+  text and the last is where the studio is, set off by the signal tick. It stands
+  on the soft surface. The title's last word is cut like the mark.
 */
 const media = await requireAfbMedia("STUDIO_AT_WORK");
 const [lead, ...rest] = about.body;
+const place = rest.pop() ?? "";
+const [first, ...second] = about.headline.split(" ");
 ---
 
-<section class="auto-section auto-about afb-about" aria-labelledby="afb-about-title">
-  <ImpactFragment fragment="06" drift={48} driftX={26} rotate={-9} class="afb-letter afb-letter--about-a" />
+<section class="auto-section afb-about" aria-labelledby="afb-about-title">
   <div class="auto-wrap">
-    <div class="auto-about-layout">
-      <h2 id="afb-about-title" class="headline-display auto-title-lg auto-about-head" data-afb-cut>{about.headline}</h2>
+    <div class="afb-about-layout">
+      <h2 id="afb-about-title" class="headline-display afb-h2 afb-about-head">
+        <span class="afb-title-line">{first}</span>{" "}<span class="afb-title-line"><Cut word={second.join(" ")} /></span>
+      </h2>
 
-      <div class="auto-about-media" data-auto-reveal>
+      <div class="afb-about-media" data-auto-reveal>
         <div data-auto-scale>
           <AfbMedia
             media={media}
             mediaSlot="STUDIO_AT_WORK"
             alt={about.alt}
-            sizes="(min-width: 1024px) 38vw, (min-width: 640px) 46vw, 90vw"
+            sizes="(min-width: 1024px) 38vw, (min-width: 768px) 40vw, 90vw"
           />
         </div>
       </div>
 
-      <div class="auto-about-copy" data-auto-reveal>
+      <div class="afb-about-copy" data-auto-reveal>
         <p class="auto-lead"><Tight text={lead} /></p>
         {rest.map((paragraph) => <p class="auto-body"><Tight text={paragraph} /></p>)}
+        <p class="afb-about-place"><Tight text={place} /></p>
       </div>
     </div>
   </div>

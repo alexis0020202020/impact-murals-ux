@@ -7,14 +7,14 @@
  * It is /events' sister, forked from it so the two stay independent (nothing
  * here imports from /events), on the same stylesheet and the same conventions
  * (src/styles/automotive.css, then src/styles/art-for-brands.css for what
- * differs). Order of the page (the owner's brief of 16 December 2026): the
- * opening with a film of the studio's work, the logo strip, what the studio does
- * (three offers, beside two pictures of its work), the BMW project, the Finance
- * House mural, the studio, how a project runs, pricing and how to reach the
- * studio. Surfaces: ink (opening, logos), paper (offers), ink (BMW, Finance
- * House), soft (studio), paper (process), soft (pricing), ink (contact). The copy
- * is kept in src/content/art-for-brands.ts (docs/ART-FOR-BRANDS-MEDIA.md for the
- * media).
+ * differs). Order of the page (the owner's copywriting of 17 December 2026): the
+ * opening with the homepage's "Art for Brands" film beside a large headline, the
+ * logo strip, what the studio does (an introduction and three offers), the BMW project, the Finance
+ * House mural, the studio, scope and budget, how a project runs and how to reach
+ * the studio. Surfaces: ink (opening, logos), paper (offers), ink (BMW, Finance
+ * House), soft (studio), paper (scope and budget), soft (process), ink
+ * (contact). The copy is kept in src/content/art-for-brands.ts
+ * (docs/ART-FOR-BRANDS-MEDIA.md for the media).
  *
  * ONLINE, UNLISTED (the owner's decision of 16 December 2026). The page is
  * deliberately not in the route registry (src/lib/routes.ts), so it is in no
@@ -74,8 +74,8 @@ const canonical = new URL("/art-for-brands/", global.domain).toString();
     <Bmw />
     <FinanceHouse />
     <About />
-    <Process />
     <Pricing />
+    <Process />
     <ContactCta />
   </div>
   {/* The site's own drift of the cut letters, unchanged: the fragments behind the sections move as they scroll by. */}

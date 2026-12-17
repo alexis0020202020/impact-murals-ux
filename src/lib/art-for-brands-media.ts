@@ -12,6 +12,8 @@ import { afbMedia, type AfbMediaSource, type AfbSlot } from "@/content/art-for-b
  *   still   src/assets/<folder>/<stem>.<jpg|jpeg|png|webp|avif>
  *           optimised at build time by astro:assets, like every /automotive still
  *   clip    public/videos/<folder>/<stem>.mp4   (muted loop)
+ *   file    a clip already elsewhere in public/, by its own address (the
+ *           homepage's film in the opening)
  *
  * The folder is `art-for-brands` for the files made for this page, and `events` or
  * `automotive` for the genuine pictures and clips it borrows (the same files,
@@ -44,13 +46,13 @@ function findStill(reference: string): ImageMetadata | undefined {
 }
 
 function clipFor(slot: AfbSlot, source: AfbMediaSource): { src: string } | undefined {
-  if (!source.clip) return undefined;
-  const file = `videos/${source.clip}.mp4`;
+  const address = source.clip ? `/videos/${source.clip}.mp4` : source.file;
+  if (!address) return undefined;
   // process.cwd(), not import.meta.url: a built chunk relocates under dist/.
-  if (!existsSync(join(process.cwd(), "public", file))) {
-    throw new Error(`/art-for-brands: the clip public/${file} is named by ${slot} and does not exist (see docs/ART-FOR-BRANDS-MEDIA.md).`);
+  if (!existsSync(join(process.cwd(), "public", address))) {
+    throw new Error(`/art-for-brands: the clip public${address} is named by ${slot} and does not exist (see docs/ART-FOR-BRANDS-MEDIA.md).`);
   }
-  return { src: `/${file}` };
+  return { src: address };
 }
 
 /** A slot's media. */
