@@ -2,28 +2,28 @@
 import { bmw } from "@/content/art-for-brands";
 import { requireAfbMedia } from "@/lib/art-for-brands-media";
 import AfbMedia from "./AfbMedia.astro";
+import ImpactFragment from "../ImpactFragment.astro";
 import Arrow from "./Arrow.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  The first project, laid out like a portfolio page: the title (the car first and
-  larger, the summit second) beside the words, then the two pictures across the
-  whole width at one height, the finished car (4:3, the result) and the car being
-  painted live (9:16, the process). Each takes its share of the row from its own
-  proportion, so neither is cut and no column is left empty. The two title lines,
-  joined with one space, read as the owner's one title. AGMC's article is the
-  page's ordinary secondary link, opening in a new tab. The clip and the
-  photograph are the ones /events shows, reused by address
-  (docs/ART-FOR-BRANDS-MEDIA.md). The layout is `.afb-project` in
-  src/styles/art-for-brands.css, shared with the second project.
+  The first project: the title (the car first and larger, the summit second) and
+  the words at the left, one film of the car being painted at the right, in its
+  own 9:16. Its poster is the photograph of the finished car against the Dubai
+  skyline, shown whole on the ink while the film is loading or cannot play. On a
+  phone the words come first and the film follows, narrower than the screen. The
+  two title lines, joined with one space, read as the owner's one title. AGMC's
+  article is the page's ordinary secondary link, opening in a new tab. The clip
+  and the photograph are /automotive's, reused by address
+  (docs/ART-FOR-BRANDS-MEDIA.md).
 */
-const [film, photo] = await Promise.all([requireAfbMedia("BMW_PROCESS"), requireAfbMedia("BMW_RESULT")]);
-const ratio = (media: typeof film) => Number((media.image.width / media.image.height).toFixed(4));
+const film = await requireAfbMedia("BMW_FILM");
 ---
 
 <section id="work" class="auto-section afb-bmw surface-dark" aria-labelledby="afb-bmw-title">
+  <ImpactFragment fragment="08" drift={52} driftX={24} rotate={-8} class="afb-letter afb-letter--bmw" />
   <div class="auto-wrap">
-    <div class="afb-project">
+    <div class="afb-project afb-project--bmw">
       <h2 id="afb-bmw-title" class="headline-display afb-h2 afb-project-title" data-afb-cut>
         {bmw.titleLines.map((line, index) => (
           <>
@@ -49,28 +49,14 @@ const ratio = (media: typeof film) => Number((media.image.width / media.image.he
         </p>
       </div>
 
-      <div class="afb-project-media afb-project-media--bmw" style={`--r-photo:${ratio(photo)};--r-film:${ratio(film)}`}>
-        <div class="afb-project-photo" data-auto-reveal>
-          <div data-auto-scale>
-            <AfbMedia
-              media={photo}
-              mediaSlot="BMW_RESULT"
-              alt={bmw.detailAlt}
-              sizes="(min-width: 768px) 68vw, 100vw"
-            />
-          </div>
-        </div>
-
-        <div class="afb-project-film" data-auto-reveal>
-          <div data-auto-scale>
-            <AfbMedia
-              media={film}
-              mediaSlot="BMW_PROCESS"
-              alt={bmw.alt}
-              sizes="(min-width: 768px) 30vw, 72vw"
-            />
-          </div>
-        </div>
+      <div class="afb-project-film" data-auto-reveal>
+        <AfbMedia
+          media={film}
+          mediaSlot="BMW_FILM"
+          alt={bmw.alt}
+          frame={9 / 16}
+          sizes="(min-width: 768px) 34vw, 80vw"
+        />
       </div>
     </div>
   </div>

@@ -2,14 +2,13 @@
 import { contact } from "@/content/art-for-brands";
 import { global } from "@/content/global";
 import Arrow from "./Arrow.astro";
-import Cut from "../home/Cut.astro";
 import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
   The close, where the small link at the top of the page lands, and the page's
   second large statement after the opening: the heading across the whole width
-  (its last word cut like the mark), then the invitation at the left and, at the
+  (it arrives through the slanted wipe), then the invitation at the left and, at the
   right, a label over two direct routes set as large ruled lines of type (the
   whole line is the tap target), then the secondary link to the studio's site and
   the location. The WhatsApp link, the email and
@@ -20,15 +19,13 @@ import Tight from "../automotive/Tight.astro";
   names are the integration point for whichever system is adopted.
 */
 const [invitation] = contact.body;
-const last = contact.headline.lastIndexOf(" ") + 1;
 ---
 
 <section id="contact" class="auto-section auto-contact afb-contact surface-dark" aria-labelledby="afb-contact-title">
   <ImpactFragment fragment="11" drift={72} driftX={-20} rotate={-7} class="afb-letter afb-letter--contact-a" />
+  <ImpactFragment fragment="09" drift={46} driftX={26} rotate={10} class="afb-letter afb-letter--contact-b" />
   <div class="auto-wrap">
-    <h2 id="afb-contact-title" class="headline-display afb-display">
-      {contact.headline.slice(0, last)}<Cut word={contact.headline.slice(last)} />
-    </h2>
+    <h2 id="afb-contact-title" class="headline-display afb-display" data-afb-cut>{contact.headline}</h2>
     <div class="auto-contact-layout">
       <div class="auto-contact-ask" data-auto-reveal>
         <p class="auto-lead"><Tight text={invitation} /></p>

@@ -28,6 +28,11 @@ interface Props {
    * metadata, canonical and structured data are unchanged.
    */
   minimal?: boolean;
+  /**
+   * Set by a page whose palette must not be repainted by a browser's automatic
+   * dark mode ("only light"). Omitted everywhere else, and then nothing is added.
+   */
+  colorScheme?: string;
 }
 
 const {
@@ -37,7 +42,8 @@ const {
   ogImage = seo.defaultOgImage,
   canonical,
   noindex = false,
-  minimal = false
+  minimal = false,
+  colorScheme
 } = Astro.props;
 
 const resolvedTitle = title
@@ -101,6 +107,7 @@ const websiteSchema = {
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={global.locale} />
     <meta name="twitter:card" content="summary_large_image" />
+    {colorScheme && <meta name="color-scheme" content={colorScheme} />}
 
     <link rel="icon" href="/assets/logo/impact-murals.svg" type="image/svg+xml" />
 

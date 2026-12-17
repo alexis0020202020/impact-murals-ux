@@ -21,6 +21,8 @@ import type { ResolvedAfbMedia } from "@/lib/art-for-brands-media";
 import type { AfbSlot } from "@/content/art-for-brands";
 
 interface Props {
+  /** The frame's width over height, when it is the clip's and not the poster's. */
+  frame?: number;
   media: ResolvedAfbMedia;
   /** The slot this frame shows (not `slot`: that name is reserved by Astro). */
   mediaSlot: AfbSlot;
@@ -35,7 +37,9 @@ interface Props {
 const { media, mediaSlot, alt = "", class: className = "", sizes } = Astro.props;
 
 const { image, video } = media;
-const ratio = Number((image.width / image.height).toFixed(4));
+const { frame } = Astro.props;
+// A clip keeps its own proportion when its poster has another (`frame`).
+const ratio = Number((frame ?? image.width / image.height).toFixed(4));
 const frameStyle = `--r:${ratio}`;
 const widths = imageWidths(image);
 

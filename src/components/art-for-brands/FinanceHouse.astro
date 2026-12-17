@@ -5,26 +5,21 @@ import AfbMedia from "./AfbMedia.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  The second project, in the BMW project's layout (`.afb-project`): the same dark
-  surface, title and words, then the pictures across the whole width at one
-  height. A ruled line with the signal tick sets it off. Its pictures give it its
-  own rhythm: a near-square photograph of the finished wall and a 16:9 film of
-  the same wall (context, painters at work, a close view), so neither is cut.
+  The second project, on the same ink: the title beside the words, then one film
+  of the wall across the whole width, in its own 16:9 (the context, painters at
+  work, a close view). Its poster is the finished mural. A ruled line with the
+  signal tick sets it off from the first.
 
-  Both are the car-park mural with the boy and the two yellow doors, which the
-  owner confirmed on 15 December 2026 is the Finance House project: the
-  photograph is the Events folder's gallery-car-park-boy, the film is cut from
-  the studio's own clip (docs/ART-FOR-BRANDS-MEDIA.md). Another project's mural is
-  never shown in its place. On a phone the words come first, then the two, edge
-  to edge.
+  It is the car-park mural with the boy and the two yellow doors, which the owner
+  confirmed on 15 December 2026 is the Finance House project. Another project's
+  mural is never shown in its place (docs/ART-FOR-BRANDS-MEDIA.md).
 */
-const [film, photo] = await Promise.all([requireAfbMedia("FINANCE_HOUSE_FILM"), requireAfbMedia("FINANCE_HOUSE_PHOTO")]);
-const ratio = (media: typeof film) => Number((media.image.width / media.image.height).toFixed(4));
+const film = await requireAfbMedia("FINANCE_HOUSE_FILM");
 ---
 
 <section class="auto-section afb-case surface-dark" aria-labelledby="afb-case-title">
   <div class="auto-wrap">
-    <div class="afb-project afb-project--ruled">
+    <div class="afb-project afb-project--wall afb-project--ruled">
       <h2 id="afb-case-title" class="headline-display afb-h2 afb-project-title" data-afb-cut>
         {financeHouse.titleLines.map((line, index) => (
           <>
@@ -39,28 +34,14 @@ const ratio = (media: typeof film) => Number((media.image.width / media.image.he
         <p class="auto-body"><Tight text={financeHouse.body[1]} /></p>
       </div>
 
-      <div class="afb-project-media afb-project-media--wall" style={`--r-photo:${ratio(photo)};--r-film:${ratio(film)}`}>
-        <div class="afb-project-photo" data-auto-reveal>
-          <div data-auto-scale>
-            <AfbMedia
-              media={photo}
-              mediaSlot="FINANCE_HOUSE_PHOTO"
-              alt={financeHouse.photoAlt}
-              sizes="(min-width: 768px) 36vw, 100vw"
-            />
-          </div>
-        </div>
-
-        <div class="afb-project-film" data-auto-reveal>
-          <div data-auto-scale>
-            <AfbMedia
-              media={film}
-              mediaSlot="FINANCE_HOUSE_FILM"
-              alt={financeHouse.filmAlt}
-              sizes="(min-width: 768px) 62vw, 100vw"
-            />
-          </div>
-        </div>
+      <div class="afb-project-film" data-auto-reveal>
+        <AfbMedia
+          media={film}
+          mediaSlot="FINANCE_HOUSE_FILM"
+          alt={financeHouse.alt}
+          frame={16 / 9}
+          sizes="(min-width: 768px) 90vw, 100vw"
+        />
       </div>
     </div>
   </div>

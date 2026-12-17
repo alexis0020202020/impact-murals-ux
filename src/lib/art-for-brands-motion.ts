@@ -8,15 +8,15 @@ gsap.registerPlugin(ScrollTrigger);
  * independent), on top of the site's letter fragments (`FragmentMotion.astro`: the
  * drift of the cut letters as a section scrolls by). /automotive's shared scroll
  * fade is not used here: it held sections almost invisible during a quick scroll.
- * What moves is small, short, starts before it is seen and never dims the content:
+ * What moves answers to the identity of the mark, as on /events:
  *
- *   - `[data-auto-reveal]`: a block rises a few pixels as it comes in (no fade).
+ *   - `[data-auto-reveal]`: a block rises a few pixels as it comes in (no fade),
+ *     and an offer's signal tick is drawn with it.
  *   - `[data-auto-scale]`: a picture settles from a slight enlargement, once.
- *   - `[data-afb-cut]`: a heading is revealed by a slanted wipe, the angle of the
- *     logo's signal tick, once, just before it enters.
- *   - `.hm-cut`: the homepage's cut word (lib/home-motion.ts, the same tween)
- *     closes on its seam as it arrives; the words in the opening close by CSS.
- *   - the opening is left alone: its film is never enlarged or cut by the scroll.
+ *   - `[data-afb-cut]`: a heading is revealed by the slanted wipe, once, as it
+ *     enters (the headline of the opening plays it on load, by CSS).
+ *   - the opening: the film settles from its size to a slight enlargement and the
+ *     cut letters follow the pointer a few pixels, each at its own depth.
  *   - "how we work": each step's rule and numeral fill as it crosses the screen,
  *     led by a signal slash, and empty if the visitor scrolls back.
  *
@@ -32,8 +32,8 @@ export function initAfbMotion(root: ParentNode = document) {
 
   reveals(root);
   cutHeadings(root);
-  cutWords(root);
   steps(root, phone);
+  if (!phone) opening(root);
 }
 
 /** Blocks rise and pictures settle as they reach the screen. Nothing fades, so content is never dimmed however fast the scroll. */
@@ -45,6 +45,14 @@ function reveals(root: ParentNode) {
       ease: "power2.out",
       scrollTrigger: { trigger: element, start: "top bottom", once: true }
     });
+  });
+
+  root.querySelectorAll<HTMLElement>(".afb-offer").forEach((offer) => {
+    gsap.fromTo(
+      offer,
+      { "--tick": 0 },
+      { "--tick": 1, duration: 0.7, delay: 0.1, ease: "power3.out", scrollTrigger: { trigger: offer, start: "top 90%", once: true } }
+    );
   });
 
   root.querySelectorAll<HTMLElement>("[data-auto-scale]").forEach((element) => {
@@ -68,27 +76,60 @@ function cutHeadings(root: ParentNode) {
       {
         "--cut": 1,
         x: 0,
-        duration: 0.4,
+        duration: 0.9,
         ease: "power3.out",
-        scrollTrigger: { trigger: heading, start: "top bottom+=80", once: true }
+        scrollTrigger: { trigger: heading, start: "top 92%", once: true }
       }
     );
   });
 }
 
-/** The homepage's cut word, outside the opening (whose words close on load). */
-function cutWords(root: ParentNode) {
-  root.querySelectorAll<HTMLElement>(".auto-section .hm-cut").forEach((cut) => {
+/** Opening: the film settles slowly as the opening leaves, and the letters follow a fine pointer. */
+function opening(root: ParentNode) {
+  const hero = root.querySelector<HTMLElement>(".afb-hero");
+  if (!hero) return;
+
+  const media = hero.querySelectorAll<HTMLElement>(".afb-hero-film img, .afb-hero-film video");
+  if (media.length) {
     gsap.fromTo(
-      cut,
-      { "--shift": 1 },
+      media,
+      { scale: 1 },
       {
-        "--shift": 0,
-        duration: 1.1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: cut, start: "top 86%", once: true }
+        scale: 1.08,
+        transformOrigin: "60% 40%",
+        ease: "none",
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
       }
     );
+  }
+
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const moves = Array.from(hero.querySelectorAll<HTMLElement>("[data-depth]")).map((layer) => ({
+    depth: Number(layer.dataset.depth ?? 1),
+    x: gsap.quickTo(layer, "x", { duration: 1.1, ease: "power3.out" }),
+    y: gsap.quickTo(layer, "y", { duration: 1.1, ease: "power3.out" })
+  }));
+  if (!moves.length) return;
+  const amplitude = 22;
+
+  hero.addEventListener(
+    "pointermove",
+    (event) => {
+      const box = hero.getBoundingClientRect();
+      const nx = (event.clientX - box.left) / box.width - 0.5;
+      const ny = (event.clientY - box.top) / box.height - 0.5;
+      for (const move of moves) {
+        move.x(-nx * amplitude * move.depth);
+        move.y(-ny * amplitude * move.depth);
+      }
+    },
+    { passive: true }
+  );
+  hero.addEventListener("pointerleave", () => {
+    for (const move of moves) {
+      move.x(0);
+      move.y(0);
+    }
   });
 }
 

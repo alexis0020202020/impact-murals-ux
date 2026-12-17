@@ -33,24 +33,23 @@ export interface AfbMediaSource {
 
 export const afbMedia = {
   /**
-   * The opening: the very film of the homepage's "Art for Brands" section, by its
-   * address. Its poster is the same frame as the homepage's small poster (2.5 s
-   * in), taken at the film's full size so it stays sharp on a large panel.
+   * The opening: the homepage's "Art for Brands" film, same cut and same length,
+   * in a lighter copy made for this page (H.264, 900 x 1200, no sound, index
+   * first; the homepage file is untouched). Its poster is a frame of that film
+   * with an artwork to read: the lettering being painted on the BMW (13.45 s).
    */
-  AFB_HERO: { still: "art-for-brands/hero", file: "/videos/impact-murals-art-for-brands.mp4" },
-  /** The link preview (share picture): the finished BMW art car, cropped to 1200 x 630. */
-  SHARE_PREVIEW: { still: "events/bmw-result" },
-  /** The BMW project: /automotive's own clip and poster, and the finished car (a photograph of the Events folder), by address, never copied. */
-  BMW_PROCESS: { still: "automotive/bmw-binance-main", clip: "automotive/bmw-binance-main" },
-  BMW_RESULT: { still: "events/bmw-result" },
+  AFB_HERO: { still: "art-for-brands/hero", clip: "art-for-brands/hero-film" },
+  /** The link preview (share picture): the painted BMW with the Dubai skyline, /automotive's photograph. */
+  SHARE_PREVIEW: { still: "automotive/bmw-binance-detail" },
+  /** The BMW project: /automotive's clip, over /automotive's photograph of the finished car, both by address. */
+  BMW_FILM: { still: "automotive/bmw-binance-detail", clip: "automotive/bmw-binance-main" },
   /**
    * The Finance House mural: the underground car-park wall with a boy running
    * between two open yellow doors. The owner confirmed on 15 December 2026 that
    * this is the Finance House project. The film is cut from the studio's own clip
-   * of that wall; the photograph is the one the Events folder already holds.
+   * of that wall; its poster is a 16:9 cut of the photograph of the finished wall.
    */
-  FINANCE_HOUSE_FILM: { still: "art-for-brands/finance-house-film", clip: "art-for-brands/finance-house-film" },
-  FINANCE_HOUSE_PHOTO: { still: "events/gallery-car-park-boy" },
+  FINANCE_HOUSE_FILM: { still: "art-for-brands/finance-house-poster", clip: "art-for-brands/finance-house-film" },
   /** "ARTIST-LED. PROJECT-DRIVEN.": artists at work on different jobs, cut from the studio's own clips. */
   STUDIO_AT_WORK: { still: "art-for-brands/studio", clip: "art-for-brands/studio" }
 } as const satisfies Record<string, AfbMediaSource>;
@@ -69,13 +68,13 @@ export const hero = {
   /** The owner's title in three lines, so it breaks the same way at every width. Joined with one space it is "ART FOR BRANDS & CAMPAIGNS." */
   statementLines: ["ART FOR", "BRANDS &", "CAMPAIGNS."],
   intro: [
-    "We work with agencies and creative teams to bring an artistic perspective to campaigns, product launches, branded spaces and experiences. We develop ideas, explore artistic techniques and take care of production with our team of artists."
+    "We work with agencies and creative teams to develop artistic ideas for campaigns, products, spaces and experiences, taking care of production with our team of artists."
   ],
   /** The small navigation at the top right: the jump to the contact block (a functional label, as on /events). */
   jump: "CONTACT",
   /** Accessible name of the logo, which leads to the studio's main page. */
   homeLabel: "Impact Murals home",
-  alt: "A hand spraying paint from a can onto a curved panel in blue and pink light, from the studio's film of its work for brands",
+  alt: "An artist hand-painting blue lettering along the side of a BMW, from the studio's film of its work for brands",
   /** The accessible names of the film's pause and play button. */
   pauseLabel: "Pause video",
   playLabel: "Play video"
@@ -140,8 +139,7 @@ export const bmw = {
     label: "FEATURED BY AGMC",
     href: "https://www.agmc.com/en/news/agmc-supported-the-future-of-blockchain-with-binance-blockchain-week-2025"
   },
-  alt: "A BMW painted live during Binance Blockchain Week: an artist at work on the hood, then close views of the finished livery",
-  detailAlt: "The finished BMW M5 Touring seen from behind, hand-painted in blue, yellow and red, parked at sunset with a surfboard on its roof"
+  alt: "The hand-painted BMW M5 Touring at Binance Blockchain Week, with the Dubai skyline behind"
 } as const;
 
 /**
@@ -154,8 +152,7 @@ export const financeHouse = {
     "A large-scale mural transforming a car park wall into an imagined opening onto a garden.",
     "Through figurative painting and perspective, the artwork plays with the architecture of the space, creating the impression of a scene extending beyond the wall."
   ],
-  filmAlt: "The Finance House mural in the car park: a visitor photographs the finished wall, painters work from a ladder and on the boy's face, then a close view of the figure",
-  photoAlt: "The Finance House mural in Abu Dhabi: a smiling boy in a hat runs between two open yellow doors into a garden, hand-painted on a car park wall"
+  alt: "The Finance House mural in Abu Dhabi: a smiling boy in a hat runs between two open yellow doors into a garden, hand-painted on a car park wall"
 } as const;
 
 /** 06. About the studio, in the owner's words. */

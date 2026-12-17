@@ -2,45 +2,46 @@
 import { hero } from "@/content/art-for-brands";
 import { requireAfbMedia } from "@/lib/art-for-brands-media";
 import { responsiveSet } from "@/lib/automotive-media";
-import Cut from "../home/Cut.astro";
+import ImpactFragment from "../ImpactFragment.astro";
 import HeroLogo from "../HeroLogo.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
-  The opening. A large headline carries the type and the film stands beside it
-  with a hard edge: nothing is blurred into anything, nothing runs over the film,
-  and the film is never cut (it keeps its own 3:4 at every width).
+  The opening, built with the vocabulary of /events: the site's cut letters drift
+  on the ink behind the type and follow the pointer, the three lines of the
+  headline arrive through the slanted wipe (the angle of the logo's signal tick),
+  and the film settles as the opening scrolls away. The film stands with a hard,
+  slanted edge and a signal stroke along it: nothing is blurred and nothing runs
+  over it.
 
     - Phone: the mark and the link, the headline, the paragraph, then the film
-      edge to edge, so the offer is read before anything has to play.
+      edge to edge, its top cut at the slant of the page's seams.
     - Tablet: the headline across the width, then the paragraph beside the film.
     - Screen: the headline and the paragraph at the left, resting on the foot of
-      the film; the film at the right, flush with the top, the right edge and the
-      logo strip.
+      the screen; the film at the right, its left edge cut like the mark.
 
-  The film is the one of the homepage's "Art for Brands" section, used as it is
-  (AFB_HERO in src/content/art-for-brands.ts, docs/ART-FOR-BRANDS-MEDIA.md).
-
-  The identity of the mark: its animated logo and the homepage's cut word (the
-  same component and seam) on the two words that carry the offer. The cut closes once, on load, and
-  the words are readable throughout (art-for-brands.css). Under reduced motion
-  nothing moves.
-
-  Only the poster (the frame the homepage shows as its poster, an eager
-  responsive image) and the text are on the critical path. The film itself is attached after the page has
-  loaded (src/lib/art-for-brands-hero-video.ts), never under reduced motion or
+  The film is the one of the homepage's "Art for Brands" section, in a lighter
+  copy made for this page (docs/ART-FOR-BRANDS-MEDIA.md). Only the poster and the
+  text are on the critical path: the film is attached as soon as the poster has
+  arrived (src/lib/art-for-brands-hero-video.ts), never under reduced motion or
   data saving, and has a pause button.
 */
 const media = await requireAfbMedia("AFB_HERO");
 const set = await responsiveSet(media.image);
 const [lead] = hero.intro;
-
-/* The words cut like the mark; every other word is plain type. */
-const CUT = new Set(["BRANDS", "CAMPAIGNS."]);
 ---
 
 <section class="auto-hero afb-hero surface-dark" aria-labelledby="afb-hero-title">
   <div class="afb-hero-grid">
+    <div class="afb-hero-letters" aria-hidden="true">
+      <div data-depth="1">
+        <ImpactFragment fragment="09" drift={46} driftX={22} rotate={9} class="afb-letter afb-letter--hero-a" />
+      </div>
+      <div data-depth="2.2">
+        <ImpactFragment fragment="11" drift={34} driftX={-14} rotate={-6} class="afb-letter afb-letter--hero-b" />
+      </div>
+    </div>
+
     <div class="afb-hero-bar">
       <a class="afb-home" href="/" aria-label={hero.homeLabel}>
         <HeroLogo class="auto-hero-logo" />
@@ -51,14 +52,7 @@ const CUT = new Set(["BRANDS", "CAMPAIGNS."]);
     <h1 id="afb-hero-title" class="headline-display afb-hero-title">
       {hero.statementLines.map((line, index) => (
         <>
-          <span class="afb-title-line">
-            {line.split(" ").map((word, position) => (
-              <>
-                {position > 0 && " "}
-                {CUT.has(word) ? <Cut word={word} /> : word}
-              </>
-            ))}
-          </span>
+          <span class="afb-title-line" data-afb-cut-in style={`--i:${index}`}>{line}</span>
           {index < hero.statementLines.length - 1 && " "}
         </>
       ))}

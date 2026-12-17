@@ -1,32 +1,30 @@
 ---
 import { whatWeDo } from "@/content/art-for-brands";
-import Cut from "../home/Cut.astro";
+import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
   The heading and its introduction share one line; under them the three offers as
   editorial rows, each name set large in two lines beside its paragraph. No
-  picture, no icon, no number (the three are not a sequence) and nothing to open:
-  all three are read at a glance. The last word of the heading is cut like the
-  mark, and each name arrives through the slanted wipe. See `.afb-wwd` and
-  `.afb-offer` in src/styles/art-for-brands.css.
+  picture, no icon, no number (the three are not a sequence) and nothing to open.
+  The heading arrives through the slanted wipe, each row's signal tick is drawn as
+  it comes in, and one cut letter drifts behind. See `.afb-wwd` and `.afb-offer`
+  in src/styles/art-for-brands.css.
 */
-const last = whatWeDo.headline.lastIndexOf(" ") + 1;
 ---
 
 <section class="auto-section afb-wwd" aria-labelledby="afb-wwd-title">
+  <ImpactFragment fragment="10" drift={54} driftX={-18} rotate={9} class="afb-letter afb-letter--wwd" />
   <div class="auto-wrap">
     <div class="afb-wwd-head">
-      <h2 id="afb-wwd-title" class="headline-display afb-h2">
-        {whatWeDo.headline.slice(0, last)}<Cut word={whatWeDo.headline.slice(last)} />
-      </h2>
+      <h2 id="afb-wwd-title" class="headline-display afb-h2" data-afb-cut>{whatWeDo.headline}</h2>
       <p class="auto-lead afb-wwd-intro" data-auto-reveal><Tight text={whatWeDo.intro} /></p>
     </div>
 
     <ul class="afb-offers" role="list">
       {whatWeDo.offers.map((offer) => (
         <li class="afb-offer" data-auto-reveal>
-          <h3 class="headline-display afb-h3" data-afb-cut>
+          <h3 class="headline-display afb-h3">
             {offer.lines.map((line, index) => (
               <>
                 <span class="afb-title-line">{line}</span>

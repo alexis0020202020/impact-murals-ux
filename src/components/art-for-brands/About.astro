@@ -2,7 +2,7 @@
 import { about } from "@/content/art-for-brands";
 import { requireAfbMedia } from "@/lib/art-for-brands-media";
 import AfbMedia from "./AfbMedia.astro";
-import Cut from "../home/Cut.astro";
+import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 
 /*
@@ -12,7 +12,7 @@ import Tight from "../automotive/Tight.astro";
   supports the words and carries no caption, no name and no client. The first
   paragraph (with the fifteen years) is the lead, the two that follow are body
   text and the last is where the studio is, set off by the signal tick. It stands
-  on the soft surface. The title's last word is cut like the mark.
+  on the soft surface. The title arrives through the slanted wipe.
 */
 const media = await requireAfbMedia("STUDIO_AT_WORK");
 const [lead, ...rest] = about.body;
@@ -21,10 +21,11 @@ const [first, ...second] = about.headline.split(" ");
 ---
 
 <section class="auto-section afb-about" aria-labelledby="afb-about-title">
+  <ImpactFragment fragment="06" drift={48} driftX={26} rotate={-9} class="afb-letter afb-letter--about" />
   <div class="auto-wrap">
     <div class="afb-about-layout">
-      <h2 id="afb-about-title" class="headline-display afb-h2 afb-about-head">
-        <span class="afb-title-line">{first}</span>{" "}<span class="afb-title-line"><Cut word={second.join(" ")} /></span>
+      <h2 id="afb-about-title" class="headline-display afb-h2 afb-about-head" data-afb-cut>
+        <span class="afb-title-line">{first}</span>{" "}<span class="afb-title-line">{second.join(" ")}</span>
       </h2>
 
       <div class="afb-about-media" data-auto-reveal>

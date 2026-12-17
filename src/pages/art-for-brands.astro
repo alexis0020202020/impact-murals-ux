@@ -49,8 +49,8 @@ import { requireAfbMedia } from "@/lib/art-for-brands-media";
 const share = await requireAfbMedia("SHARE_PREVIEW");
 const preview = await getImage({
   src: share.image,
-  width: 1200,
-  height: 630,
+  width: 780,
+  height: 410,
   fit: "cover",
   position: "center",
   format: "jpeg",
@@ -66,6 +66,7 @@ const canonical = new URL("/art-for-brands/", global.domain).toString();
   ogImage={preview.src}
   noindex
   minimal
+  colorScheme="only light"
 >
   <div class="auto-page afb-page">
     <Hero />
