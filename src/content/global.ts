@@ -27,7 +27,7 @@ export const global = {
    * this is empty, which is deliberate: personal data must not be collected
    * without a published notice. Set this to the real page before going live.
    */
-  privacyUrl: "",
+  privacyUrl: "/privacy",
 
   enquiry: {
     /**
@@ -36,7 +36,7 @@ export const global = {
      * exists. The module independently blocks live sending if either is
      * missing, so this flag alone cannot create a false confirmation.
      */
-    mode: "preview" as "preview" | "netlify"
+    mode: "netlify" as "preview" | "netlify"
   },
 
   /** Empty until real, permitted social accounts are confirmed. */

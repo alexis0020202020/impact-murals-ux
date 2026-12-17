@@ -1,0 +1,59 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { breadcrumbsFor } from "@/lib/routes";
+import { global } from "@/content/global";
+
+const trail = await breadcrumbsFor("/privacy");
+
+const sections = [
+  {
+    heading: "What we collect",
+    body: "When you send a project enquiry we receive what you type into the form: your name, email address, phone number and company if you give them, and the details of your project such as the brief, location, timing and budget. We also receive the address of the page you sent it from. If you email or message us directly, we receive what you send."
+  },
+  {
+    heading: "Why we use it",
+    body: "We use these details to reply to you and to prepare and follow up on your project. We do not sell them and we do not add you to a mailing list."
+  },
+  {
+    heading: "Who handles it",
+    body: "The website and its enquiry form are hosted by Netlify, which receives and stores submissions for us and may process them outside the United Arab Emirates. Enquiries also reach us through our email provider. Artists or specialists working on a project may be told what they need to know to deliver it."
+  },
+  {
+    heading: "How long we keep it",
+    body: "We keep enquiries for as long as we need them to reply and to follow up on the project, or longer where the law requires it."
+  },
+  {
+    heading: "Cookies",
+    body: "This website does not use advertising or analytics cookies."
+  }
+];
+---
+
+<BaseLayout
+  title="Privacy notice"
+  description="How Impact Murals uses the details you send through the project enquiry form, by email or by message."
+>
+  <Breadcrumbs trail={trail} hideOnMobile />
+
+  <article class="px-[var(--gutter)] pb-28 pt-10 md:pb-40 md:pt-14">
+    <div class="max-w-2xl">
+      <h1 class="headline-display text-[8vw] sm:text-[6vw] md:text-[3.5vw]">Privacy notice</h1>
+
+      {sections.map((section) => (
+        <section class="mt-10">
+          <h2 class="body-copy-strong">{section.heading}</h2>
+          <p class="body-copy mt-3">{section.body}</p>
+        </section>
+      ))}
+
+      <section class="mt-10">
+        <h2 class="body-copy-strong">Your choices</h2>
+        <p class="body-copy mt-3">
+          You can ask us to show, correct or delete the details we hold about you. Write to{" "}
+          <a class="underline underline-offset-4" href={`mailto:${global.contact.email}`}>{global.contact.email}</a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

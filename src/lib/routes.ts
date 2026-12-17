@@ -66,7 +66,8 @@ const staticRoutes: Array<Omit<RouteEntry, "group" | "noIndex" | "inSitemap">> =
   { path: "/what-we-do", label: "What We Do", parent: "/" },
   { path: "/studio", label: "Studio", parent: "/" },
   { path: "/discuss-a-project", label: "Discuss a Project", parent: "/" },
-  { path: "/automotive", label: "Automotive", parent: "/", canonicalUrl: AUTOMOTIVE_CANONICAL }
+  { path: "/automotive", label: "Automotive", parent: "/", canonicalUrl: AUTOMOTIVE_CANONICAL },
+  { path: "/privacy", label: "Privacy notice", parent: "/" }
 ];
 
 /** `/insights`, then `/insights/page/2`. Page one keeps the bare URL. */
