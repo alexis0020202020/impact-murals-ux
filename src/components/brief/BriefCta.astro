@@ -1,0 +1,28 @@
+---
+/**
+ * A call to action that opens the project brief with a service already chosen.
+ *
+ *   <BriefCta service="murals" class="murals-cta" data-track="murals_cta_primary">
+ *     Discuss a mural project
+ *   </BriefCta>
+ *
+ * `service` is an id from src/content/brief.ts, or a capability path such as
+ * "art-for-places/murals". It is a real link to /discuss-a-project?service=...,
+ * so it still works with no script, in a new tab and for crawlers; with script
+ * it opens the brief over the current page instead. A name that matches no
+ * service stops the build, so a typo can never ship as a silent fallback.
+ */
+import { briefHref, resolveService } from "@/lib/brief/engine";
+
+interface Props {
+  service?: string;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { service = "", class: className, ...rest } = Astro.props;
+const id = resolveService(service);
+if (service && !id) throw new Error(`[BriefCta] Unknown brief service "${service}". See src/content/brief.ts.`);
+---
+
+<a href={briefHref(id)} data-brief-service={id} class={className} {...rest}><slot /></a>

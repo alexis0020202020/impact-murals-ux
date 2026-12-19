@@ -17,10 +17,17 @@
 import { global } from "@/content/global";
 import type { OfferKey } from "@/content/offers";
 import { whatsappPath } from "@/content/contact-icons";
+import { briefHref, resolveService } from "@/lib/brief/engine";
 
 interface Props {
   variant?: "full" | "compact";
   offerKey?: OfferKey;
+  /**
+   * A brief service (src/content/brief.ts). When set, the primary CTA opens the
+   * project brief over this page with that service already chosen, and is a
+   * plain link to it otherwise. Wins over `offerKey`.
+   */
+  service?: string;
   /** Hide the primary CTA even in the full variant (e.g. the questionnaire itself). */
   showPrimary?: boolean;
   /** Short, honest note under the primary CTA. Only ever shown alongside it. */
@@ -32,13 +39,16 @@ interface Props {
 const {
   variant = "full",
   offerKey,
+  service,
   showPrimary = true,
   hint = variant === "full",
   primaryLabel = "START A PROJECT",
   class: className = ""
 } = Astro.props;
 
-const enquiryHref = offerKey ? `/discuss-a-project?offer=${offerKey}` : "/discuss-a-project";
+const serviceId = resolveService(service);
+if (service && !serviceId) throw new Error(`[Contact] Unknown brief service "${service}". See src/content/brief.ts.`);
+const enquiryHref = serviceId ? briefHref(serviceId) : offerKey ? `/discuss-a-project?offer=${offerKey}` : "/discuss-a-project";
 const showPrimaryCta = variant === "full" && showPrimary;
 
 ---
@@ -48,7 +58,7 @@ const showPrimaryCta = variant === "full" && showPrimary;
     <div class="contact-buttons-wrap">
       <div class="contact-buttons">
         {showPrimaryCta && (
-          <a href={enquiryHref} class="contact-btn contact-btn-primary">{primaryLabel}</a>
+          <a href={enquiryHref} data-brief-service={serviceId || undefined} class="contact-btn contact-btn-primary">{primaryLabel}</a>
         )}
         <a href={`mailto:${global.contact.email}`} class="contact-btn contact-btn-secondary">
           <svg viewBox="0 0 20 20" aria-hidden="true" class="contact-btn-icon" fill="none">

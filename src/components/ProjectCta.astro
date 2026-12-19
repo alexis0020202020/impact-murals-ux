@@ -7,6 +7,8 @@ interface Props {
   body?: string;
   /** When set, the CTA carries this offer through to the enquiry flow's first step. */
   offerKey?: "art-for-brands" | "art-for-places" | "public-art";
+  /** A brief service (src/content/brief.ts): the CTA opens the brief with it already chosen. */
+  service?: string;
   /** Passed through to Contact. Defaults to Contact's own default (shown). */
   hint?: boolean;
   /** Passed through to Contact. Defaults to Contact's own default ("START A PROJECT"). */
@@ -17,6 +19,7 @@ const {
   heading = "HAVE A PROJECT IN MIND?",
   body = "Bring a location, a brief, an approved direction, or simply an early idea. A finished brief is not required to start the conversation.",
   offerKey,
+  service,
   hint,
   primaryLabel
 } = Astro.props;
@@ -33,7 +36,7 @@ const {
     <div class="md:col-span-5">
       <p data-reveal class="font-body text-[15px] leading-relaxed text-paper/70">{body}</p>
       <div data-reveal>
-        <Contact class="mt-8" offerKey={offerKey} hint={hint} primaryLabel={primaryLabel} />
+        <Contact class="mt-8" offerKey={offerKey} service={service} hint={hint} primaryLabel={primaryLabel} />
       </div>
     </div>
   </div>

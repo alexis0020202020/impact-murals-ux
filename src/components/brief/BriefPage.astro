@@ -1,0 +1,35 @@
+---
+/**
+ * The brief, set into /discuss-a-project. Same system as the sheet that opens
+ * over other pages: src/content/brief.ts for the questions, src/lib/brief/ for
+ * the behaviour. `?service=` (or the older `?offer=`) preselects a service.
+ */
+import { global } from "@/content/global";
+import BriefRegistration from "./BriefRegistration.astro";
+---
+
+<div data-brief-page class="brief-page-root">
+  <p data-nosnippet class="font-body text-[15px] text-stone">Loading the brief…</p>
+</div>
+
+<noscript>
+  <p class="font-body text-[16px] leading-relaxed text-paper-dim">
+    The project brief needs JavaScript. You can reach the studio directly at
+    <a class="cta-secondary text-[11px]" href={`mailto:${global.contact.email}`}>{global.contact.email}</a>
+    or on
+    <a class="cta-secondary text-[11px]" href={global.contact.whatsapp} rel="noopener noreferrer" target="_blank">WhatsApp</a>.
+  </p>
+</noscript>
+
+<BriefRegistration />
+
+<script>
+  import { mountBriefPage } from "@/lib/brief/app";
+  import { serviceFromSearch } from "@/lib/brief/engine";
+
+  const root = document.querySelector<HTMLElement>("[data-brief-page]");
+  if (root) {
+    root.replaceChildren();
+    mountBriefPage(root, serviceFromSearch(window.location.search));
+  }
+</script>

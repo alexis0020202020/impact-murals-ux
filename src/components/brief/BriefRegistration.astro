@@ -1,0 +1,20 @@
+---
+/**
+ * The static form Netlify reads at build time. Netlify only registers forms
+ * that exist in the built HTML, so this must stay in the markup even though the
+ * visitor never sees it: the brief itself is drawn by script and posts to this
+ * form's name. Its fields come from the same list the sender uses, so the two
+ * cannot drift apart. It appears on /discuss-a-project only; Netlify treats a
+ * form as site-wide by name, so a brief opened over any other page is received
+ * by the same form.
+ */
+import { FORM_NAME, NETLIFY_FIELDS, NETLIFY_FILE_FIELDS } from "@/lib/brief/engine";
+
+const longFields = new Set(["brief", "summary"]);
+---
+
+<form id="brief-netlify-registration" name={FORM_NAME} method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website" hidden>
+  <input type="hidden" name="form-name" value={FORM_NAME} />
+  {NETLIFY_FIELDS.map((name) => (longFields.has(name) ? <textarea name={name}></textarea> : <input name={name} />))}
+  {NETLIFY_FILE_FIELDS.map((name) => <input type="file" name={name} />)}
+</form>

@@ -1,0 +1,11 @@
+---
+/**
+ * Loaded once by BaseLayout, so any page can open the brief with a link that
+ * carries `data-brief-service` (use <BriefCta>). It adds a click listener and
+ * nothing visible; the brief itself loads on demand.
+ */
+---
+
+<script>
+  import "@/lib/brief/launcher";
+</script>

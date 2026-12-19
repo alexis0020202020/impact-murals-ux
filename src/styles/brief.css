@@ -1,0 +1,998 @@
+/*
+  The project brief, drawn in the site's own vocabulary: cream paper, ink, the
+  display face set tight and capitalised for the question, mono for notations,
+  hairline rules between choices and the signal tick cut at the angle of the
+  logo's fracture (skewX -22deg) as the one accent.
+
+  One stylesheet for both ways of showing it: the full-screen sheet over a page
+  (`dialog.brief--overlay`) and the sheet set into /discuss-a-project
+  (`.brief--page`). Everything is scoped under `.brief`. The sheet keeps its
+  palette under a phone's automatic dark mode.
+
+  Breakpoints (min-width): 600, 768, 1024.
+*/
+
+html.brief-lock {
+  overflow: hidden;
+  padding-right: var(--brief-sbw, 0px);
+}
+
+.brief {
+  --brief-gutter: 1.25rem;
+  --brief-line: var(--color-stone-line);
+  --brief-ease: cubic-bezier(0.32, 0, 0.2, 1);
+  box-sizing: border-box;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: only light;
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brief *,
+.brief *::before,
+.brief *::after {
+  box-sizing: border-box;
+}
+
+@media (min-width: 600px) {
+  .brief { --brief-gutter: 2rem; }
+}
+@media (min-width: 768px) {
+  .brief { --brief-gutter: 2.75rem; }
+}
+@media (min-width: 1024px) {
+  .brief { --brief-gutter: 4rem; }
+}
+
+/* ------------------------------------------------------------------ frame */
+
+dialog.brief {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--brief-vh, 100dvh);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+dialog.brief:not([open]) {
+  display: none;
+}
+
+dialog.brief::backdrop {
+  background: var(--color-paper);
+}
+
+.brief-shell {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.brief--page .brief-shell {
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: clamp(30rem, 72svh, 44rem);
+}
+
+.brief-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5rem;
+  padding-inline: var(--brief-gutter);
+}
+
+@media (min-width: 768px) {
+  .brief-bar { height: 4rem; }
+}
+
+.brief-logo {
+  display: block;
+  width: auto;
+  height: 17px;
+}
+
+.brief-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-right: -0.4rem;
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-family: var(--font-notation);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.brief-cross {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition: transform 0.3s var(--brief-ease);
+}
+
+.brief-close:hover .brief-cross {
+  transform: rotate(90deg);
+}
+
+/* The progress line: ink, with the signal tick cut at the logo's angle at its head. */
+.brief-progress {
+  position: relative;
+  height: 2px;
+  /* The tick leans past the line at the end; it must not widen the page. */
+  overflow-x: clip;
+  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+.brief-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform 0.65s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.brief-progress-tick {
+  position: absolute;
+  top: -6px;
+  left: calc(var(--p, 0) * 100%);
+  width: 3px;
+  height: 14px;
+  background: var(--color-signal);
+  opacity: calc(var(--p, 0) * 40);
+  transform: translateX(-100%) skewX(-22deg);
+  transition:
+    left 0.65s cubic-bezier(0.65, 0, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.brief-main {
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-stone-line) transparent;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.brief--page .brief-main {
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------------- grid */
+
+.brief-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: 100%;
+  padding: 1.5rem var(--brief-gutter) 2.25rem;
+  row-gap: 1.35rem;
+}
+
+.brief-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+}
+
+.brief-count {
+  font-family: var(--font-notation);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-ink);
+}
+
+.brief-count-total {
+  color: var(--color-stone);
+}
+
+.brief-topic {
+  margin: 0;
+  font-family: var(--font-notation);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+.brief-service {
+  display: flex;
+  align-items: baseline;
+  flex-basis: 100%;
+  gap: 0.9rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.brief-service::before {
+  content: "";
+  align-self: center;
+  flex: none;
+  width: 3px;
+  height: 0.95em;
+  background: var(--color-signal);
+  transform: skewX(-22deg);
+}
+
+.brief-step {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .brief-form {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    column-gap: 3rem;
+    padding-block: 3.5rem;
+  }
+
+  .brief--page .brief-form {
+    padding-block: 3rem;
+  }
+
+  .brief-meta {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    align-self: start;
+  }
+
+  .brief-count {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 6.4vw, 6.25rem);
+    font-weight: 560;
+    letter-spacing: -0.055em;
+    line-height: 0.85;
+  }
+
+  .brief-count-total {
+    font-family: var(--font-notation);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .brief-service {
+    flex-basis: auto;
+    margin-top: 1.25rem;
+  }
+
+  .brief-step {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    max-width: 46rem;
+  }
+}
+
+/* --------------------------------------------------------------- the step */
+
+.brief-title {
+  max-width: 17ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 8.6vw, 2.75rem);
+  font-weight: 610;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .brief-title {
+    max-width: 19ch;
+    font-size: clamp(2.5rem, 4.2vw, 3.9rem);
+  }
+}
+
+.brief-hint {
+  max-width: 46ch;
+  margin: 0.95rem 0 0;
+  color: var(--color-paper-dim);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.brief-fields {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.6rem;
+}
+
+@media (min-width: 768px) {
+  .brief-fields { margin-top: 2.1rem; }
+}
+
+.brief-field {
+  min-width: 0;
+}
+
+/* The quiet "add details" link of the first screen: location, date, budget, references. */
+.brief-more {
+  min-width: 0;
+}
+
+.brief-more-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.brief-more-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.brief-more-toggle:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+.brief-more-plus {
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--color-ink);
+}
+
+.brief-more-plus::before,
+.brief-more-plus::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0.4rem auto;
+  height: 1px;
+  background: var(--color-ink);
+  transition: transform 0.2s ease;
+}
+
+.brief-more-plus::after {
+  transform: rotate(90deg);
+}
+
+.brief-more[open] .brief-more-plus::after {
+  transform: rotate(0deg);
+}
+
+@media (hover: hover) {
+  .brief-more-toggle:hover .brief-more-plus {
+    background: var(--color-ink);
+  }
+
+  .brief-more-toggle:hover .brief-more-plus::before,
+  .brief-more-toggle:hover .brief-more-plus::after {
+    background: var(--color-paper);
+  }
+}
+
+.brief-more-fields {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .brief-more-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .brief-more-fields .brief-files {
+    grid-column: 1 / -1;
+  }
+
+  .brief-step[data-step="contact"] .brief-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+.brief-label {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-notation);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+.brief-optional {
+  opacity: 0.75;
+}
+
+.brief-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- choices */
+
+.brief-pick,
+.brief-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brief-options {
+  border-bottom: 1px solid var(--brief-line);
+}
+
+.brief-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr) 0.75rem;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.6rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--brief-line);
+  cursor: pointer;
+  transition:
+    padding 0.28s var(--brief-ease),
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.brief-option:hover {
+  border-top-color: var(--color-ink);
+  padding-left: 0.6rem;
+}
+
+.brief-option:has(.brief-pick:checked) {
+  padding-inline: 0.9rem;
+  border-top-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper-bright);
+}
+
+.brief-option:has(.brief-pick:focus-visible),
+.brief-chip:has(.brief-pick:focus-visible),
+.brief-drop:has(.brief-file-input:focus-visible) {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+.brief-key {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--brief-line);
+  color: var(--color-stone);
+  font-family: var(--font-notation);
+  font-size: 11px;
+  transition:
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.brief-option:has(.brief-pick:checked) .brief-key {
+  border-color: color-mix(in srgb, var(--color-paper-bright) 55%, transparent);
+  color: var(--color-paper-bright);
+}
+
+.brief-option-body {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.brief-option-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4.6vw, 1.4rem);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.brief-option-hint {
+  color: var(--color-stone);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  transition: color 0.22s ease;
+}
+
+.brief-option:has(.brief-pick:checked) .brief-option-hint {
+  color: color-mix(in srgb, var(--color-paper-bright) 72%, transparent);
+}
+
+.brief-mark {
+  width: 3px;
+  height: 1.1rem;
+  background: var(--color-signal);
+  opacity: 0;
+  transform: skewX(-22deg) scaleY(0.4);
+  transition:
+    opacity 0.22s ease,
+    transform 0.3s var(--brief-ease);
+}
+
+.brief-option:has(.brief-pick:checked) .brief-mark {
+  opacity: 1;
+  transform: skewX(-22deg) scaleY(1);
+}
+
+.brief-follow {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0 1.1rem 2.7rem;
+  border-top: 1px solid var(--brief-line);
+}
+
+.brief-follow[hidden] {
+  display: none;
+}
+
+.brief-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.brief-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--brief-line);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.brief-chip:hover span {
+  border-color: var(--color-ink);
+}
+
+.brief-chip .brief-pick:checked + span {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper-bright);
+}
+
+/* ------------------------------------------------------------------ input */
+
+.brief-input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--brief-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.brief-input::placeholder {
+  color: color-mix(in srgb, var(--color-stone) 70%, transparent);
+}
+
+.brief-input:focus {
+  border-bottom-color: var(--color-ink);
+  box-shadow: 0 1px 0 0 var(--color-ink);
+}
+
+.brief-input--lone {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 5.6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.brief-input--long {
+  min-height: 9.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--brief-line);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.brief-input--long:focus {
+  border-color: var(--color-ink);
+  box-shadow: none;
+}
+
+.brief-input[aria-invalid="true"] {
+  border-color: #a8341a;
+}
+
+/* ------------------------------------------------------------------ files */
+
+.brief-drop {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--brief-line);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.brief-drop:hover,
+.brief-drop.is-over {
+  border-color: var(--color-ink);
+  background: var(--color-paper-bright);
+}
+
+.brief-drop-plus {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.brief-drop-text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.brief-drop-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.brief-drop-note {
+  color: var(--color-stone);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.brief-file-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brief-file-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--brief-line);
+  font-size: 0.875rem;
+}
+
+.brief-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brief-file-size {
+  color: var(--color-stone);
+  font-family: var(--font-notation);
+  font-size: 11px;
+}
+
+/* ------------------------------------------------------- messages, actions */
+
+.brief-error {
+  margin: 0.55rem 0 0;
+  color: #a8341a;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.brief-error:empty {
+  display: none;
+}
+
+.brief-banner {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--color-signal);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.brief-privacy {
+  max-width: 44ch;
+  margin: 1.4rem 0 0;
+  color: var(--color-stone);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.brief-privacy a,
+.brief-direct a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.brief-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.9rem;
+}
+
+.brief-actions--end {
+  flex-wrap: wrap;
+}
+
+.brief-back,
+.brief-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-family: var(--font-notation);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.brief-link {
+  min-height: 0;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.brief-back .brief-arrow {
+  transition: transform 0.25s var(--brief-ease);
+}
+
+.brief-back:hover .brief-arrow {
+  transform: translateX(-3px);
+}
+
+.brief-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0 1.4rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper-bright);
+  font-family: var(--font-notation);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.brief-next .brief-arrow {
+  color: var(--color-signal);
+  transition: transform 0.25s var(--brief-ease);
+}
+
+.brief-next:hover {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.brief-next:hover .brief-arrow {
+  transform: translateX(3px);
+}
+
+.brief-next:disabled,
+.brief-back:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.brief-back:focus-visible,
+.brief-next:focus-visible,
+.brief-close:focus-visible,
+.brief-link:focus-visible,
+.brief-input:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* A field already shows focus with its heavier underline; a box around it would only double it. */
+.brief-input:focus-visible {
+  outline: none;
+}
+
+.brief-input--long:focus {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+.brief-arrow {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brief-enter {
+  display: none;
+  color: var(--color-stone);
+  font-family: var(--font-notation);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brief-enter { display: inline; }
+}
+
+.brief-recap {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.brief-recap-value {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+/* -------------------------------------------------------- direct contacts */
+
+.brief-direct {
+  grid-column: 1;
+  align-self: end;
+  margin: 1.5rem 0 0;
+  color: var(--color-stone);
+  font-family: var(--font-notation);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .brief-direct {
+    grid-row: 2;
+    margin: 0;
+  }
+}
+
+.brief-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------- phone: reachable actions */
+
+@media (max-width: 767px) {
+  .brief-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 1.5rem calc(var(--brief-gutter) * -1) 0;
+    padding: 0.9rem var(--brief-gutter) calc(0.9rem + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--color-paper) 72%, color-mix(in srgb, var(--color-paper) 0%, transparent));
+  }
+
+  .brief-actions .brief-next {
+    flex: 1;
+  }
+
+  .brief-actions--end .brief-next {
+    flex: none;
+  }
+}
+
+/* ----------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .brief *,
+  .brief *::before,
+  .brief *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* No keyboard on a touch screen: the option letters are only noise there. */
+@media (hover: none) {
+  .brief-option {
+    grid-template-columns: minmax(0, 1fr) 0.75rem;
+  }
+
+  .brief-key {
+    display: none;
+  }
+
+  .brief-follow {
+    padding-left: 0;
+  }
+}
+
+/* A long list (the service picker, or seven choices and more): two columns on a wide screen keep it in one view. */
+@media (min-width: 1024px) {
+  .brief-step:has(.brief-options--grid) {
+    max-width: 58rem;
+  }
+
+  .brief-options--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .brief-options--grid .brief-follow {
+    grid-column: 1 / -1;
+  }
+}
+
+.brief-more-fields .brief-input {
+  font-size: 1rem;
+}

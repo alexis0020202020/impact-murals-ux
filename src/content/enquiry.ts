@@ -1,12 +1,11 @@
 /**
  * Page-level copy for /discuss-a-project.
  *
- * The questionnaire itself (its steps, options, validation and payload) now
- * lives in the standalone module at `src/lib/enquiry/`. Only the surrounding
- * page wording is editable here.
+ * The brief itself (its services, questions and wording) lives in
+ * src/content/brief.ts. Only the wording around it is kept here.
  */
 export const enquiryCopy = {
   eyebrow: "DISCUSS A PROJECT",
-  heading: "TELL US ABOUT YOUR PROJECT.",
-  lead: "Choose the starting point closest to your project and share what you know so far. Three short steps are enough to begin the conversation."
+  heading: "DISCUSS A PROJECT.",
+  lead: "Tell us what you have in mind. A few lines are enough to start, and the details can follow in conversation."
 } as const;

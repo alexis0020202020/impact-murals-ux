@@ -10,6 +10,7 @@ import { capabilities } from "@/content/capabilities";
 import { getOfferByKey } from "@/content/offers";
 import { global } from "@/content/global";
 import { breadcrumbsFor, LANDING_SEGMENT } from "@/lib/routes";
+import { serviceForCapability } from "@/lib/brief/engine";
 import { loadContentRecords } from "@/lib/content-source";
 import { renderMarkdown } from "@/lib/content-source/markdown";
 import { filterPublic } from "@/lib/publishing";
@@ -24,6 +25,8 @@ export function getStaticPaths() {
 
 const { capability } = Astro.props;
 const offer = getOfferByKey(capability.offerKey)!;
+/* The brief opens with this page's service already chosen (src/content/brief.ts, capabilityServices). */
+const briefService = serviceForCapability(capability.offerKey, capability.slug);
 if (!offer.image.video) {
   throw new Error(
     `[capability] Missing master video for "${capability.offerKey}". Refusing to build a sales/SEO page without its pillar video.`
@@ -108,7 +111,7 @@ const contextLinks: EditorialGraphLink[] = [
       </div>
       <div class="md:col-span-3">
         <p class="body-copy">{capability.intro}</p>
-        <Contact class="mt-7" offerKey={capability.offerKey} primaryLabel="DISCUSS A PROJECT" />
+        <Contact class="mt-7" offerKey={capability.offerKey} service={briefService} primaryLabel="DISCUSS A PROJECT" />
       </div>
     </div>
   </header>
@@ -160,6 +163,7 @@ const contextLinks: EditorialGraphLink[] = [
     heading={capability.closingHeading}
     body={capability.closingBody}
     offerKey={capability.offerKey}
+    service={briefService}
     primaryLabel="DISCUSS A PROJECT"
   />
 
