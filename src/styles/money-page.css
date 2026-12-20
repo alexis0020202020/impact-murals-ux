@@ -786,6 +786,41 @@
   animation-delay: calc(var(--i, 0) * 110ms + 80ms);
 }
 
+/*
+  A word cut like the mark: the slanted seam of "IMPACT", through one word of a
+  heading (the homepage's cut words, same geometry). At rest the two parts meet with
+  a hairline between them; a word below the fold starts shifted and closes once as it
+  arrives (src/lib/money-page-motion.ts). Where `content` takes no alternative text
+  the word is drawn whole.
+*/
+.mp-cut-word {
+  --shift: 0;
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mp-cut-word-top {
+  display: inline-block;
+}
+
+@supports (content: "a" / "") {
+  .mp-cut-word-top {
+    clip-path: polygon(-8% -30%, 108% -30%, 108% 57%, -8% 39%);
+    transform: translateX(calc(var(--shift) * -0.12em));
+  }
+
+  .mp-cut-word::after {
+    content: attr(data-cut) / "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    clip-path: polygon(-8% 42%, 108% 60%, 108% 140%, -8% 140%);
+    transform: translateX(calc(var(--shift) * 0.12em));
+    pointer-events: none;
+  }
+}
+
 /* ------------------------------------------------------------------ seams */
 
 /*

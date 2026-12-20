@@ -219,6 +219,40 @@
   }
 }
 
+/*
+  The mark: the studio's animated logo, small enough to stay a signature, in the
+  paper colour, at the right of the words' block. It stands where the scrim is
+  darkest, so it is legible on every frame of the film without darkening the top of
+  the picture (at the top right it vanished on the pale frames). On a phone it sits
+  at the right of the headline's last line; from 768 px, on the line of the promise,
+  whose width is trimmed so the two never meet. It is not at the top left because
+  the header's own mark is there, just above. A soft shadow of the page's ink keeps
+  its thin strokes legible.
+*/
+.murals-hero-stage {
+  /* Its height (0.43 of its width) stays inside the headline's last line, so it never touches the line above. */
+  --murals-mark-w: clamp(3.5rem, 17vw, 5rem);
+}
+
+@media (min-width: 768px) {
+  .murals-hero-stage {
+    --murals-mark-w: clamp(6.25rem, 8.5vw, 9.5rem);
+  }
+}
+
+.murals-hero .hero-logo {
+  color: var(--color-paper-bright);
+  filter: drop-shadow(0 1px 10px color-mix(in srgb, var(--color-ink) 50%, transparent));
+}
+
+.murals-hero-logo {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  width: var(--murals-mark-w);
+}
+
 .murals-hero-overlay {
   position: absolute;
   inset: 0;
@@ -235,6 +269,7 @@
 }
 
 .murals-page .murals-hero-title {
+  grid-area: 1 / 1;
   margin: 0;
   font-size: clamp(2rem, calc((100vw - 2 * var(--gutter)) / 9.6), 5rem);
   line-height: 0.92;
@@ -250,6 +285,7 @@
 }
 
 .murals-hero-sub {
+  grid-area: 2 / 1;
   position: relative;
   max-width: 24em;
   margin: 0;
@@ -281,8 +317,12 @@
   }
 
   .murals-hero-sub {
-    max-width: 27em;
+    max-width: min(27em, calc(100% - var(--murals-mark-w) - 1.5rem));
     font-size: clamp(1.3125rem, 1.9vw, 1.75rem);
+  }
+
+  .murals-hero-logo {
+    grid-row: 2;
   }
 }
 

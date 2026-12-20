@@ -3,6 +3,8 @@ import { hero } from "@/content/murals";
 import { requireMuralsMedia } from "@/lib/murals-media";
 import { responsiveSet } from "@/lib/automotive-media";
 import Tight from "../automotive/Tight.astro";
+import HeroLogo from "../HeroLogo.astro";
+import CutText from "../money-page/CutText.astro";
 
 /*
   The opening: the studio's film across the whole width, at a controlled height (it
@@ -15,6 +17,15 @@ import Tight from "../automotive/Tight.astro";
       curtain, a pale blue wall); the contrast was measured on the rendered page.
     - Phone: the same composition, taller in proportion (the film is cropped to the
       middle of its width), the words at the foot.
+    - The mark: the studio's animated logo (the same break and reassembly as the
+      homepage's, HeroLogo.astro), small and in the paper colour, at the right of
+      the words' block: on the line of the promise from 768 px, at the right of the
+      headline's last line on a phone. It sits where the scrim is darkest, so it is
+      legible on every frame of the film without darkening the top of the picture
+      (measured: at the top right it vanished on the pale frames). It is decoration
+      (the site header holds the link home), so it is hidden from assistive
+      technology and links nowhere.
+    - One word of the headline is cut like the mark (a hairline along the slant).
     - The poster is the film's own opening frame, the only thing on the critical
       path; the film itself is attached once the poster has arrived and never for a
       visitor who prefers reduced motion or asks to save data
@@ -75,12 +86,13 @@ const label = "Studio film";
         <h1 id="murals-title" class="headline-display murals-hero-title">
           {hero.h1Lines.map((line, index) => (
             <>
-              <span class="mp-title-line" data-mp-cut-in style={`--i:${index}`}>{line}</span>
+              <span class="mp-title-line" data-mp-cut-in style={`--i:${index}`}><CutText text={line} word={hero.cut} /></span>
               {index < hero.h1Lines.length - 1 && " "}
             </>
           ))}
         </h1>
         <p class="murals-hero-sub"><Tight text={hero.sub} /></p>
+        <HeroLogo class="murals-hero-logo" />
       </div>
     </div>
   </div>

@@ -1,0 +1,21 @@
+---
+/*
+  A text with one word cut like the mark: the slanted seam that runs through
+  "IMPACT", drawn through that word, the same geometry as the homepage's cut words.
+
+  The real word is the inner span (clipped to its upper part); the lower part is
+  drawn by CSS from `data-cut`, with empty alternative text, so a heading is read
+  once and its words are in the page once (src/styles/money-page.css, `.mp-cut-word`).
+  A word that is not in the text leaves the text as it is.
+*/
+interface Props {
+  text: string;
+  word: string;
+}
+
+const { text, word } = Astro.props;
+const at = text.indexOf(word);
+const before = at < 0 ? text : text.slice(0, at);
+const after = at < 0 ? "" : text.slice(at + word.length);
+---
+{before}{at >= 0 && <span class="mp-cut-word" data-cut={word}><span class="mp-cut-word-top">{word}</span></span>}{after}

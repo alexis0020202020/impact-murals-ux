@@ -2,6 +2,7 @@
 import { contact, CTA_PRIMARY, muralsSeo } from "@/content/murals";
 import { global } from "@/content/global";
 import Arrow from "../money-page/Arrow.astro";
+import CutText from "../money-page/CutText.astro";
 import ImpactFragment from "../ImpactFragment.astro";
 import Tight from "../automotive/Tight.astro";
 import BriefCta from "../brief/BriefCta.astro";
@@ -20,7 +21,7 @@ import BriefCta from "../brief/BriefCta.astro";
   <ImpactFragment fragment="11" drift={72} driftX={-20} rotate={-7} class="mp-letter mp-letter--contact-a" />
   <ImpactFragment fragment="09" drift={46} driftX={26} rotate={10} class="mp-letter mp-letter--contact-b" />
   <div class="auto-wrap">
-    <h2 id="murals-contact-title" class="headline-display mp-display murals-contact-title" data-mp-cut>{contact.headline}</h2>
+    <h2 id="murals-contact-title" class="headline-display mp-display murals-contact-title" data-mp-cut><CutText text={contact.headline} word={contact.cut} /></h2>
     <div class="auto-contact-layout">
       <div class="auto-contact-ask" data-auto-reveal>
         <p class="auto-lead"><Tight text={contact.lead} /></p>

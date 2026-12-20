@@ -12,7 +12,8 @@ gsap.registerPlugin(ScrollTrigger);
  *     and an offer's signal tick is drawn with it.
  *   - `[data-auto-scale]`: a picture settles from a slight enlargement, once.
  *   - `[data-mp-cut]`: a heading is revealed by the slanted wipe, once, as it
- *     enters (the headline of the opening plays it on load, by CSS).
+ *     enters (the headline of the opening plays it on load, by CSS); the one word
+ *     of it that is cut like the mark (`.mp-cut-word`) closes on its seam.
  *   - the opening: the film settles from its size to a slight enlargement and the
  *     cut letters follow the pointer a few pixels, each at its own depth.
  *   - a sequence of steps: each step's rule and numeral fill as it crosses the
@@ -30,6 +31,7 @@ export function initMoneyPageMotion(root: ParentNode = document) {
 
   reveals(root);
   cutHeadings(root);
+  cutWords(root);
   steps(root, phone);
   if (!phone) opening(root);
 }
@@ -77,6 +79,27 @@ function cutHeadings(root: ParentNode) {
         duration: 0.9,
         ease: "power3.out",
         scrollTrigger: { trigger: heading, start: "top 92%", once: true }
+      }
+    );
+  });
+}
+
+/**
+ * The cut word of a heading closes on its seam as it arrives, once (the homepage's
+ * gesture). The words of the opening headline are left as they are: their line has
+ * its own entrance on load.
+ */
+function cutWords(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>(".mp-cut-word").forEach((word) => {
+    if (word.closest("[data-mp-cut-in]")) return;
+    gsap.fromTo(
+      word,
+      { "--shift": 1 },
+      {
+        "--shift": 0,
+        duration: 1.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: word, start: "top 88%", once: true }
       }
     );
   });

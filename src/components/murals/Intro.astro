@@ -4,23 +4,25 @@ import ImpactFragment from "../ImpactFragment.astro";
 import Arrow from "../money-page/Arrow.astro";
 import Tight from "../automotive/Tight.astro";
 import BriefCta from "../brief/BriefCta.astro";
+import CutText from "../money-page/CutText.astro";
 
 /*
-  The studio and its way of designing, on paper, directly under the selected work.
+  The studio and its way of designing, on paper, directly under the opening.
 
   First a statement: the studio's introduction set large, its first sentence (who
   and where) in full ink and the rest in a softer tone, and the line that says it
   can start from a brief or from an approved design at its side, with the primary
-  call to action. Then "Mural design": the title at the left, the three paragraphs
-  at the right, the first of them as the lead. The legacy ids of the previous page
-  stay on the passages that now say the same thing (docs/MURALS-MEDIA.md, murals.ts).
-  No picture: the opening and the film have shown the wall, and a stock image here
-  would only fill space.
+  call to action. Then "Creative direction & mural design": the title at the left
+  ("direction" cut like the mark), the four paragraphs at the right, the first of
+  them (the invitation to come in early) as the lead. The legacy ids of the previous
+  page stay on the passages that now say the same thing (docs/MURALS-MEDIA.md,
+  murals.ts). No picture: the opening and the film have shown the wall, and a stock
+  image here would only fill space.
 */
 const cut = statement.lead.indexOf(". ") + 1;
 const name = statement.lead.slice(0, cut);
 const rest = statement.lead.slice(cut + 1);
-const [lead, composition, closing] = design.body;
+const [lead, wall, composition, closing] = design.body;
 ---
 
 <section class="auto-section murals-intro" aria-labelledby="murals-design-title" data-from="ink">
@@ -37,9 +39,10 @@ const [lead, composition, closing] = design.body;
     </div>
 
     <div id={legacyAnchors.intro} class="murals-design">
-      <h2 id="murals-design-title" class="headline-display mp-h2 murals-design-head" data-mp-cut>{design.headline}</h2>
+      <h2 id="murals-design-title" class="headline-display mp-h2 murals-design-head" data-mp-cut><CutText text={design.headline} word={design.cut} /></h2>
       <div class="murals-design-copy" data-auto-reveal>
         <p class="auto-lead"><Tight text={lead} /></p>
+        <p class="auto-body"><Tight text={wall} /></p>
         <p id={legacyAnchors.composition} class="auto-body"><Tight text={composition} /></p>
         <p class="auto-body"><Tight text={closing} /></p>
       </div>

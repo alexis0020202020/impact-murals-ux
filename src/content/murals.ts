@@ -89,7 +89,9 @@ export const brands = {
 /** Hero. The H1 is set in three lines (joined with one space it is the owner's H1). */
 export const hero = {
   h1Lines: ["Custom murals", "for commercial", "spaces"],
-  sub: "Artist-led mural design and production, based in Dubai and working across the UAE and the wider GCC.",
+  /** The one word of the headline cut like the mark (a hairline along the slant, no change to the text). */
+  cut: "murals",
+  sub: "Creative direction, mural design and hand-painted artwork for brands, commercial spaces and developments across the UAE and the wider GCC.",
   alt: "A hand in a thin glove spraying green paint from a can onto a blue wall, the black outline of a mural already drawn beside it"
 } as const;
 
@@ -99,11 +101,17 @@ export const statement = {
   line: "We can develop a mural from your initial brief or work with an approved design from your own creative team."
 } as const;
 
-/** Mural design. */
+/**
+ * Creative direction and mural design. The first paragraph is the owner's (20 December 2026);
+ * the second is the earlier opening paragraph, lightly reworded so it does not repeat it
+ * ("we design murals for the wall" became "each mural is conceived for its wall").
+ */
 export const design = {
-  headline: "Mural design",
+  headline: "Creative direction & mural design",
+  cut: "direction",
   body: [
-    "We design murals for the specific wall, taking into account the layout of the space, the lighting, the materials and how people will see the painting.",
+    "Bring us in early, while the creative direction is still open. We work with brands, architects, interior designers and creative agencies to develop the artistic concept, design the artwork and produce it on site.",
+    "Each mural is conceived for its specific wall, taking into account the layout of the space, the lighting, the materials and how people will see the painting.",
     "On a long corridor, we can develop a composition that changes as people move through the space. For a reception, we consider the view from the entrance and where to position the main subject. In restaurants, seating and lighting affect how much of the painting will be visible.",
     "These details help us decide on the composition, colours, focal points and level of detail before painting."
   ]
@@ -112,6 +120,7 @@ export const design = {
 /** Where we paint: six sectors. The title is set in two lines (joined with one space it is the owner's H3). */
 export const sectors = {
   headline: "Where we paint",
+  cut: "paint",
   items: [
     {
       lines: ["Office and", "workplace murals"],
@@ -401,6 +410,7 @@ export const faq = {
 export const contact = {
   id: "contact",
   headline: "Let's discuss your mural project",
+  cut: "project",
   lead: "Tell us about the space and what you have in mind. We can discuss an initial idea or work from a design your team has already approved.",
   listIntro: "To help us assess the commission, please include:",
   list: [

@@ -2,6 +2,7 @@
 import { sectors, legacyAnchors } from "@/content/murals";
 import { requireMuralsMedia } from "@/lib/murals-media";
 import MoneyMedia from "../money-page/MoneyMedia.astro";
+import CutText from "../money-page/CutText.astro";
 import Rich from "./Rich.astro";
 import Tight from "../automotive/Tight.astro";
 
@@ -32,7 +33,7 @@ const eyes = await requireMuralsMedia("BAND");
     </div>
     <div class="murals-sectors-scrim" aria-hidden="true"></div>
     <div class="auto-wrap">
-      <h2 id="murals-sectors-title" class="headline-display mp-h2 murals-sectors-head" data-mp-cut>{sectors.headline}</h2>
+      <h2 id="murals-sectors-title" class="headline-display mp-h2 murals-sectors-head" data-mp-cut><CutText text={sectors.headline} word={sectors.cut} /></h2>
     </div>
   </div>
 
