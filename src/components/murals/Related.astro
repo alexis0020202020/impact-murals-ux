@@ -13,13 +13,15 @@ interface Props {
   intro: string;
   items: Array<{ title: string; href: string }>;
   heading: string;
+  /** The surface above (the money pages' sections vary; the Murals page's is paper). */
+  from?: string;
 }
 
-const { intro, items, heading } = Astro.props;
+const { intro, items, heading, from = "paper" } = Astro.props;
 ---
 
 {items.length > 0 && (
-  <section class="auto-section murals-related" aria-labelledby="murals-related-title" data-from="paper">
+  <section class="auto-section murals-related" aria-labelledby="murals-related-title" data-from={from === "soft" ? undefined : from}>
     <div class="auto-wrap">
       <div class="murals-related-layout">
         <div class="murals-related-head">

@@ -1,0 +1,25 @@
+---
+import type { Section } from "@/lib/money-page-parse";
+import Blocks from "./Blocks.astro";
+import SectionHead from "./SectionHead.astro";
+
+/* A section of plain paragraphs (or a list or table): the title at the left, the words at the right, the first as the lead. */
+interface Props {
+  section: Section;
+  tone: string;
+  from?: string;
+  cut?: string;
+}
+const { section, tone, from, cut } = Astro.props;
+---
+
+<section id={section.id} class:list={["auto-section mpx-prose", tone]} aria-labelledby={`${section.id}-title`} data-from={from}>
+  <div class="auto-wrap">
+    <div class="murals-design mpx-prose-layout">
+      <SectionHead id={section.id} title={section.title} cut={cut} class="murals-design-head" />
+      <div class="murals-design-copy" data-auto-reveal>
+        <Blocks blocks={section.blocks} lead />
+      </div>
+    </div>
+  </div>
+</section>

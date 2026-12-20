@@ -1,4 +1,5 @@
 ---
+import { moneyCapabilityKeys } from "@/content/money-pages";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import Contact from "@/components/Contact.astro";
@@ -16,9 +17,13 @@ import { renderMarkdown } from "@/lib/content-source/markdown";
 import type { EditorialGraphLink } from "@/lib/relations";
 
 export function getStaticPaths() {
-  /* The murals page has its own template (src/pages/what-we-do/art-for-places/murals.astro): same address, richer page. */
+  /*
+    The murals page has its own template (src/pages/what-we-do/art-for-places/murals.astro) and five more
+    capabilities are money pages (src/pages/[...money].astro): same address, richer page, one page each.
+  */
   return capabilities
     .filter((capability) => !(capability.offerKey === "art-for-places" && capability.slug === "murals"))
+    .filter((capability) => !moneyCapabilityKeys.has(`${capability.offerKey}/${capability.slug}`))
     .map((capability) => ({
     params: { offer: capability.offerKey, capability: capability.slug },
     props: { capability }

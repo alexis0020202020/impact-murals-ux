@@ -1,5 +1,6 @@
 ---
-import { contact, CTA_PRIMARY, muralsSeo } from "@/content/murals";
+import { contact as muralsContact, CTA_PRIMARY, muralsSeo } from "@/content/murals";
+import Rich from "./Rich.astro";
 import { global } from "@/content/global";
 import Arrow from "../money-page/Arrow.astro";
 import CutText from "../money-page/CutText.astro";
@@ -15,9 +16,34 @@ import BriefCta from "../brief/BriefCta.astro";
   ruled lines of type. Email and WhatsApp are read from src/content/global.ts, never
   written here.
 */
+
+/*
+  Shared by the money pages: `data` is the contact copy (a list and its introduction are
+  optional, `more` are further paragraphs, drawn with their links), `service` the brief
+  service the button opens, `track` the prefix of the click names, `from` the surface above.
+  The defaults are this page's own.
+*/
+interface ContactData {
+  readonly id: string;
+  readonly headline: string;
+  readonly cut: string;
+  readonly lead: string;
+  readonly listIntro?: string;
+  readonly list?: readonly string[];
+  readonly more?: readonly string[];
+  readonly email: string;
+  readonly whatsapp: string;
+}
+interface Props {
+  data?: ContactData;
+  service?: string;
+  track?: string;
+  from?: string;
+}
+const { data: contact = muralsContact as ContactData, service = muralsSeo.service, track = "murals", from = "soft" } = Astro.props;
 ---
 
-<section id={contact.id} class="auto-section auto-contact mp-contact murals-contact surface-dark" aria-labelledby="murals-contact-title" data-from="soft">
+<section id={contact.id} class="auto-section auto-contact mp-contact murals-contact surface-dark" aria-labelledby="murals-contact-title" data-from={from === "ink" ? undefined : from}>
   <ImpactFragment fragment="11" drift={72} driftX={-20} rotate={-7} class="mp-letter mp-letter--contact-a" />
   <ImpactFragment fragment="09" drift={46} driftX={26} rotate={10} class="mp-letter mp-letter--contact-b" />
   <div class="auto-wrap">
@@ -25,28 +51,31 @@ import BriefCta from "../brief/BriefCta.astro";
     <div class="auto-contact-layout">
       <div class="auto-contact-ask" data-auto-reveal>
         <p class="auto-lead"><Tight text={contact.lead} /></p>
-        <p class="auto-body murals-contact-intro"><Tight text={contact.listIntro} /></p>
-        <ul class="murals-checklist" role="list">
-          {contact.list.map((entry) => <li><Tight text={entry} /></li>)}
-        </ul>
+        {contact.listIntro && <p class="auto-body murals-contact-intro"><Tight text={contact.listIntro} /></p>}
+        {contact.list && contact.list.length > 0 && (
+          <ul class="murals-checklist" role="list">
+            {contact.list.map((entry) => <li><Tight text={entry} /></li>)}
+          </ul>
+        )}
+        {contact.more?.map((paragraph) => <p class="auto-body murals-contact-intro"><Rich text={paragraph} /></p>)}
       </div>
 
       <div class="auto-contact-routes">
         <p class="murals-contact-primary" data-auto-reveal>
-          <BriefCta service={muralsSeo.service} class="mp-btn mp-btn--lg mp-btn--accent" data-track="murals_cta_final">
+          <BriefCta service={service} class="mp-btn mp-btn--lg mp-btn--accent" data-track={`${track}_cta_final`}>
             <span>{CTA_PRIMARY}</span><span class="mp-btn-arrow" aria-hidden="true"><Arrow /></span>
           </BriefCta>
         </p>
         <ul class="auto-contact-list" role="list" data-auto-reveal>
           <li>
-            <a href={`mailto:${global.contact.email}`} class="auto-contact-row" data-track="murals_email_click">
+            <a href={`mailto:${global.contact.email}`} class="auto-contact-row" data-track={`${track}_email_click`}>
               <span class="auto-contact-label">{contact.email}</span>{" "}
               <span class="auto-contact-value">{global.contact.email}</span>
               <span class="auto-contact-arrow" aria-hidden="true"><Arrow direction="out" /></span>
             </a>
           </li>
           <li>
-            <a href={global.contact.whatsapp} target="_blank" rel="noopener noreferrer" class="auto-contact-row" data-track="murals_whatsapp_click">
+            <a href={global.contact.whatsapp} target="_blank" rel="noopener noreferrer" class="auto-contact-row" data-track={`${track}_whatsapp_click`}>
               <span class="auto-contact-label">{contact.whatsapp}</span>{" "}
               <span class="auto-contact-value">{global.contact.phoneDisplay}</span>
               <span class="auto-contact-arrow" aria-hidden="true"><Arrow direction="out" /></span>

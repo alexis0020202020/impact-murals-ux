@@ -1,7 +1,9 @@
 ---
-import { process } from "@/content/murals";
+import { process as muralsProcess } from "@/content/murals";
 import ImpactFragment from "../ImpactFragment.astro";
-import Tight from "../automotive/Tight.astro";
+import Rich from "./Rich.astro";
+import BriefCta from "../brief/BriefCta.astro";
+import Arrow from "../money-page/Arrow.astro";
 
 /*
   "Our process": the owner's four steps, set high on the page, right after the work
@@ -24,10 +26,23 @@ import Tight from "../automotive/Tight.astro";
   sentences. With it each name becomes a real button (aria-expanded, aria-controls)
   and the sentence a labelled region, so a screen reader and the keyboard get the
   usual accordion. The text is always in the HTML.
+
+  Shared by the money pages: a step's `body` is a sentence (this page) or a list of
+  paragraphs (the first two show, the rest sit under "More detail", a native disclosure,
+  so a long step does not swell the row); `from` is the surface above and `cta` an optional
+  button under the steps. The defaults are this page's own.
 */
+interface Props {
+  data?: { readonly headline: string; readonly steps: ReadonlyArray<{ readonly title: string; readonly body: string | readonly string[] }> };
+  from?: string;
+  service?: string;
+  cta?: string;
+}
+const { data: process = muralsProcess, from = "paper", service, cta } = Astro.props;
+const paragraphsOf = (body: string | readonly string[]): readonly string[] => (typeof body === "string" ? [body] : body);
 ---
 
-<section class="auto-section murals-process surface-dark" aria-labelledby="murals-process-title" data-from="paper">
+<section class="auto-section murals-process surface-dark" aria-labelledby="murals-process-title" data-from={from === "ink" ? undefined : from}>
   <ImpactFragment fragment="08" drift={56} driftX={-24} rotate={8} class="mp-letter mp-letter--process-a" />
   <div class="auto-wrap">
     <h2 id="murals-process-title" class="headline-display mp-h2 murals-process-head" data-mp-cut>{process.headline}</h2>
@@ -45,12 +60,27 @@ import Tight from "../automotive/Tight.astro";
             </h3>
             <div class="murals-step-panel" data-mp-step-panel>
               <div class="murals-step-panel-inner">
-                <p class="auto-body"><Tight text={step.body} /></p>
+                {paragraphsOf(step.body).slice(0, 2).map((paragraph, at) => (
+                  <p class:list={["auto-body", at > 0 && "murals-more"]}><Rich text={paragraph} /></p>
+                ))}
+                {paragraphsOf(step.body).length > 2 && (
+                  <details class="mp-more">
+                    <summary>More detail</summary>
+                    {paragraphsOf(step.body).slice(2).map((paragraph) => <p class="auto-body murals-more"><Rich text={paragraph} /></p>)}
+                  </details>
+                )}
               </div>
             </div>
           </li>
         );
       })}
     </ol>
+    {cta && (
+      <p class="murals-process-cta" data-auto-reveal>
+        <BriefCta service={service} class="mp-btn" data-track="process_cta">
+          <span>{cta}</span><span class="mp-btn-arrow" aria-hidden="true"><Arrow /></span>
+        </BriefCta>
+      </p>
+    )}
   </div>
 </section>

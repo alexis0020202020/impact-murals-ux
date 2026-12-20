@@ -1,0 +1,67 @@
+---
+import type { Block } from "@/lib/money-page-parse";
+import Rich from "./Rich.astro";
+
+/*
+  A run of a money page's copy blocks, drawn in the page's own type: paragraphs (a bold-only
+  line is a caption), bullet and numbered lists (an item may open with a bold label) and
+  tables. A table is a real <table> with a caption-less header row, read in full by crawlers
+  and assistive technology; under 768 px each row stacks, its cells labelled by their column
+  (`data-label`, drawn from CSS), so nothing scrolls sideways. A call to action block is
+  drawn by the page's own buttons, never here.
+*/
+interface Props {
+  blocks: readonly Block[];
+  /** The first paragraph is set as the lead (larger, in full tone). */
+  lead?: boolean;
+  /** A class for every paragraph (the section's own). */
+  paragraph?: string;
+}
+const { blocks, lead = false, paragraph = "" } = Astro.props;
+let first = true;
+---
+{blocks.map((block) => {
+  if (block.t === "p") {
+    const isLead = lead && first && !block.strong;
+    first = false;
+    return block.strong ? (
+      <p class="mpx-caption"><Rich text={block.text} /></p>
+    ) : (
+      <p class:list={[isLead ? "auto-lead" : "auto-body", paragraph]}><Rich text={block.text} /></p>
+    );
+  }
+  first = false;
+  if (block.t === "ul" || block.t === "ol") {
+    const Tag = block.t;
+    return (
+      <Tag class="mpx-list" role="list">
+        {block.items.map((item) => (
+          <li>
+            {item.label && <strong>{item.label}</strong>}
+            {item.label && " "}
+            <span><Rich text={item.text} /></span>
+          </li>
+        ))}
+      </Tag>
+    );
+  }
+  if (block.t === "table") {
+    return (
+      <div class="mpx-table-wrap">
+        <table class="mpx-table">
+          <thead>
+            <tr>{block.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr>
+                {row.map((cell, at) => (at === 0 ? <th scope="row" data-label={block.head[0]}>{cell}</th> : <td data-label={block.head[at]}>{cell}</td>))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  return null;
+})}

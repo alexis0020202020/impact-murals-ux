@@ -1,0 +1,37 @@
+---
+import type { Section } from "@/lib/money-page-parse";
+import Blocks from "./Blocks.astro";
+import SectionHead from "./SectionHead.astro";
+
+/*
+  A section of short entries, open on the page: the entries as ruled columns (the "ways to be
+  brought in" pattern of the Murals page): a title over its words on a hairline with the
+  logo's signal tick, the first paragraph of the section as its lead. An entry that holds a
+  table takes the full width. Nothing is hidden: it is all in the HTML and on the page.
+*/
+interface Props {
+  section: Section;
+  tone: string;
+  from?: string;
+  cut?: string;
+}
+const { section, tone, from, cut } = Astro.props;
+const count = section.items.length;
+---
+
+<section id={section.id} class:list={["auto-section mpx-cols", `mpx-cols--${Math.min(count, 4)}`, tone]} aria-labelledby={`${section.id}-title`} data-from={from}>
+  <div class="auto-wrap">
+    <div class="mpx-cols-head">
+      <SectionHead id={section.id} title={section.title} cut={cut} />
+      {section.blocks.length > 0 && <div class="mpx-cols-lead" data-auto-reveal><Blocks blocks={section.blocks} lead /></div>}
+    </div>
+    <ul class="mpx-cols-list" role="list">
+      {section.items.map((item) => (
+        <li class:list={["mpx-col", item.blocks.some((block) => block.t === "table") && "mpx-col--wide"]} data-auto-reveal>
+          <h3 class="auto-step-name">{item.title}</h3>
+          <div class="mpx-col-body"><Blocks blocks={item.blocks} /></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

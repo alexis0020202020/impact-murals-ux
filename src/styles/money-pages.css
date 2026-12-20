@@ -1,0 +1,741 @@
+/*
+  The SEO money pages that share one template (src/components/money-page/MoneyPage.astro).
+
+  Imported by that component only, after src/styles/automotive.css, src/styles/money-page.css
+  and src/styles/murals.css, whose tokens, type scale, cut letters, seams, buttons, rows that
+  open, process stepper and section styles it reuses: a money page is the Murals page with
+  its own words, so the sections that exist there keep their classes (`murals-*`) and are
+  not restyled here. This file holds only what the template adds:
+
+    - the three surfaces as classes (ink is the site's `surface-dark`);
+    - two more openings (an upright film at the right of the stage, and a typographic one);
+    - the sections the Murals page does not have (columns, cards, selected work, plain
+      lists and tables, the pricing without a list, the list of related pages);
+    - the small additions to shared sections (the caption of the strip of marks, the
+      button under the process, the detail that opens under a long step).
+
+  It adds no colour, font or motion of its own. Breakpoints: 768 and 1024 px, min-width only.
+  Nothing here is needed to read a page: without script and under reduced motion every word
+  and picture is simply there.
+*/
+
+/* ---------------------------------------------------------------- surfaces */
+
+/* An id kept from the page's previous version, on the section that answers it now: no box, no height. */
+.mpx-anchor {
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+
+.money-page .mp-soft {
+  background: var(--surface-soft);
+}
+
+.money-page .mp-paper {
+  background: var(--color-paper);
+}
+
+/* A section that stands on a surface keeps its own padding; the quiet and paper ones set above win over a section's default. */
+.mpx-rows,
+.mpx-cols,
+.mpx-cards,
+.mpx-work,
+.mpx-pricing,
+.mpx-prose {
+  padding-block: calc(var(--pad) * 0.9);
+}
+
+.money-page .mpx-head {
+  margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+}
+
+.mpx-preamble {
+  display: grid;
+  gap: 1rem;
+  max-width: 62ch;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.money-page .mpx-preamble .auto-lead {
+  color: inherit;
+}
+
+/* Over rows that open, the introduction stands in the column the rows' words use, not alone in a narrow left strip. */
+@media (min-width: 768px) {
+  .mpx-rows .mpx-preamble,
+  .money-page .murals-sectors .mpx-preamble {
+    max-width: none;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  .mpx-rows .mpx-preamble > *,
+  .money-page .murals-sectors .mpx-preamble > * {
+    grid-column: 7 / span 5;
+    max-width: none;
+  }
+}
+
+/* --------------------------------------------------------------- the opening */
+
+.money-page .murals-hero .murals-hero-film[style*="--hero-position"] > :is(img, video) {
+  object-position: var(--hero-position);
+}
+
+/*
+  Portrait: the film (most of the studio's films are upright) takes the right two thirds of
+  the stage, flush with the edge of the screen, and melts into the ink on its left, so the
+  words lie over its soft edge like Murals' own opening. The panel is never a narrow strip.
+  On a phone it fills the stage like any film.
+*/
+@media (min-width: 768px) {
+  .murals-hero--portrait .murals-hero-stage {
+    --stage-h: clamp(34rem, 68svh, 44rem);
+    --film-w: 68vw;
+    height: var(--stage-h);
+  }
+
+  .murals-hero--portrait .murals-hero-film {
+    inset: 0 0 0 auto;
+    width: var(--film-w);
+  }
+
+  /* The film melts into the ink on its left edge and at its foot; the strip below is the same ink. */
+  .murals-hero--portrait .murals-hero-scrim {
+    inset: 0 0 0 auto;
+    width: calc(var(--film-w) + 2px); /* two pixels past the film's edge: no hairline where the picture starts */
+    background:
+      linear-gradient(to top, var(--color-ink) 0%, color-mix(in srgb, var(--color-ink) 70%, transparent) 14%, transparent 42%),
+      linear-gradient(
+        to right,
+        var(--color-ink) 0%,
+        color-mix(in srgb, var(--color-ink) 82%, transparent) 14%,
+        color-mix(in srgb, var(--color-ink) 45%, transparent) 34%,
+        color-mix(in srgb, var(--color-ink) 12%, transparent) 54%,
+        transparent 70%
+      );
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .murals-hero--portrait .murals-hero-overlay .auto-wrap {
+    padding-right: calc(var(--gutter) * 1.5);
+  }
+
+  .murals-hero--portrait .murals-hero-sub {
+    max-width: min(27em, calc(100% - var(--murals-mark-w) - 1.5rem));
+  }
+
+  .murals-hero--portrait .auto-video-icon {
+    right: var(--gutter);
+  }
+}
+
+@media (min-width: 1440px) {
+  .murals-hero--portrait .murals-hero-stage {
+    --stage-h: clamp(36rem, 72svh, 47.5rem);
+  }
+}
+
+/* The headline of a narrower column is set a step smaller, so a long title never meets the film. */
+@media (min-width: 768px) {
+  .money-page .murals-hero--portrait .murals-hero-title {
+    font-size: clamp(2.75rem, min(5.2vw, 9svh), 4.75rem);
+  }
+}
+
+/*
+  Typographic: no picture. The animated mark and the headline on the ink, the promise
+  under it; the stage takes the height of its words.
+*/
+.murals-hero--type .murals-hero-stage {
+  height: auto;
+  --murals-mark-w: clamp(5rem, 22vw, 7.5rem);
+}
+
+@media (min-width: 768px) {
+  .murals-hero--type .murals-hero-stage {
+    --murals-mark-w: clamp(9rem, 15vw, 15rem);
+  }
+}
+
+.murals-hero--type .murals-hero-overlay {
+  position: relative;
+  min-height: clamp(22rem, 50svh, 30rem);
+  padding-top: clamp(5.5rem, 13svh, 8.5rem);
+  padding-bottom: clamp(2rem, 6svh, 4rem);
+}
+
+/* The typographic opening on a phone: the mark stands alone above the headline, so no line of the headline has to make room for it. */
+@media (max-width: 767px) {
+  .murals-hero--type .murals-hero-logo {
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-self: start;
+    width: clamp(5rem, 24vw, 6.5rem);
+  }
+
+  .murals-hero--type .murals-hero-title {
+    grid-area: 2 / 1;
+  }
+
+  .murals-hero--type .murals-hero-sub {
+    grid-area: 3 / 1;
+  }
+}
+
+/* ...and its headline is set so that its longest line fits the width. */
+@media (max-width: 767px) {
+  .money-page .murals-hero--type .murals-hero-title[style*="--longest"] {
+    font-size: min(
+      clamp(2rem, calc((100vw - 2 * var(--gutter)) / 9.6), 5rem),
+      calc((100vw - 2 * var(--gutter)) / (var(--longest) * 0.68))
+    );
+  }
+}
+
+/* On a phone the animated mark stands at the right of the headline's last line: the headline is set so that line leaves it room. */
+@media (max-width: 767px) {
+  .money-page .murals-hero:not(.murals-hero--type) .murals-hero-title[style*="--last"] {
+    font-size: min(
+      clamp(2rem, calc((100vw - 2 * var(--gutter)) / 9.6), 5rem),
+      calc((100vw - 2 * var(--gutter) - var(--murals-mark-w) - 0.75rem) / (var(--last) * 0.58))
+    );
+  }
+}
+
+/* ------------------------------------------------- additions to shared parts */
+
+.murals-brands-caption {
+  margin: 0 0 clamp(0.75rem, 1.6vw, 1.25rem);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-paper-bright) 62%, transparent);
+}
+
+.murals-process-cta {
+  margin: clamp(1.5rem, 3.5vw, 2.5rem) 0 0;
+}
+
+/* The rest of a long step, kept in the page and opened on demand. */
+.mp-more {
+  margin-top: 0.25rem;
+}
+
+.mp-more > summary {
+  display: inline-block;
+  cursor: pointer;
+  padding-block: 0.375rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.mp-more > summary:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+.mp-more[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+.mp-more > .auto-body + .auto-body {
+  margin-top: 0.625rem;
+}
+
+/* The questions and the contact answer on a quiet or paper surface exactly as on the Murals page. */
+.money-page .murals-faq.mp-soft {
+  background: var(--surface-soft);
+}
+
+/* ------------------------------------------------------ captions and lists */
+
+.mpx-caption {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+.mpx-list {
+  display: grid;
+  gap: 0.625rem;
+  max-width: 62ch;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: mpx;
+}
+
+.mpx-list li {
+  position: relative;
+  padding-left: 2rem;
+  font-family: var(--font-body);
+  font-size: var(--mp-body);
+  line-height: 1.5;
+  counter-increment: mpx;
+}
+
+.mpx-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 1.1rem;
+  height: 3px;
+  background: var(--color-signal);
+  transform: skewX(-22deg);
+}
+
+ol.mpx-list li::before {
+  content: none;
+}
+
+ol.mpx-list li::after {
+  content: counter(mpx, decimal-leading-zero);
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-signal);
+}
+
+.mpx-list strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ----------------------------------------------------------------- tables */
+
+.mpx-table-wrap {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.mpx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: var(--mp-body);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.mpx-table th,
+.mpx-table td {
+  padding: 0.875rem 1.25rem 0.875rem 0;
+  border-top: 1px solid var(--hair);
+  vertical-align: top;
+  text-align: left;
+}
+
+.mpx-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.66;
+}
+
+.mpx-table tbody th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mpx-table tbody tr:last-child th,
+.mpx-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--hair);
+}
+
+/* Phone: each row is a small card, every cell labelled by its column. */
+@media (max-width: 767px) {
+  .mpx-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .mpx-table,
+  .mpx-table tbody,
+  .mpx-table tr,
+  .mpx-table th,
+  .mpx-table td {
+    display: block;
+  }
+
+  .mpx-table tr {
+    padding-block: 1rem;
+    border-top: 1px solid var(--hair);
+  }
+
+  .mpx-table th,
+  .mpx-table td {
+    padding: 0.25rem 0;
+    border: 0;
+  }
+
+  .mpx-table tbody tr:last-child th,
+  .mpx-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .mpx-table tbody tr:last-child {
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .mpx-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+}
+
+@media (min-width: 768px) {
+  .mpx-table-wrap {
+    max-width: 62rem;
+  }
+}
+
+/* ------------------------------------------------------------------- rows */
+
+.mpx-row-static {
+  padding-block: clamp(1.375rem, 2.2vw, 2rem);
+}
+
+.mpx-row-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.625rem;
+}
+
+@media (min-width: 768px) {
+  .mpx-row-head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  .mpx-row-head > .murals-sector-title {
+    grid-column: 1 / span 6;
+  }
+
+  .mpx-row-head > .murals-sector-lead {
+    grid-column: 7 / span 5;
+    padding-top: 0.3rem;
+    font-size: var(--mp-body);
+  }
+}
+
+/* ---------------------------------------------------------------- columns */
+
+.mpx-cols-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1rem;
+}
+
+.mpx-cols-lead {
+  display: grid;
+  gap: 0.875rem;
+  align-content: start;
+  max-width: 46ch;
+}
+
+.mpx-cols-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(1.75rem, 4vw, 3.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mpx-col {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding-block: 1.5rem 1.75rem;
+  border-top: 1px solid var(--hair);
+}
+
+.mpx-col::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 3.5rem;
+  height: 3px;
+  background: var(--color-signal);
+  transform: skewX(-22deg);
+  transform-origin: 0 50%;
+}
+
+.mpx-col .auto-step-name {
+  grid-column: auto;
+}
+
+.mpx-col-body {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.money-page .mpx-col .auto-body {
+  max-width: 48ch;
+}
+
+.money-page .mpx-col--wide .auto-body {
+  max-width: 64ch;
+}
+
+.money-page .surface-dark .mpx-col .auto-step-name,
+.money-page .surface-dark .mpx-card-title {
+  color: var(--color-paper-bright);
+}
+
+@media (min-width: 768px) {
+  .mpx-cols-head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: end;
+  }
+
+  .mpx-cols-head > h2 {
+    grid-column: 1 / span 7;
+  }
+
+  .mpx-cols-head > .mpx-cols-lead {
+    grid-column: 8 / -1;
+  }
+
+  .mpx-cols-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  .mpx-cols--3 .mpx-cols-list,
+  .mpx-cols--5 .mpx-cols-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mpx-col--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .mpx-cols--4 .mpx-cols-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------------ cards */
+
+.mpx-cards-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+  margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mpx-card {
+  position: relative;
+  display: grid;
+  gap: 0.875rem;
+  align-content: start;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  padding-top: clamp(1.5rem, 2.8vw, 2.25rem);
+  background: var(--color-paper);
+  border-top: 1px solid var(--hair);
+}
+
+.mpx-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 3.5rem;
+  height: 3px;
+  background: var(--color-signal);
+  transform: skewX(-22deg);
+  transform-origin: 0 50%;
+}
+
+.mp-paper .mpx-card {
+  background: var(--surface-soft);
+}
+
+.surface-dark .mpx-card {
+  background: color-mix(in srgb, var(--color-paper) 6%, var(--color-ink));
+}
+
+.mpx-card-title {
+  margin: 0;
+}
+
+.mpx-card-body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.money-page .mpx-card .auto-body {
+  max-width: 50ch;
+}
+
+@media (min-width: 768px) {
+  .mpx-cards-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ----------------------------------------------------------- selected work */
+
+.mpx-work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3rem) var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mpx-figure {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.mpx-figure-media {
+  width: min(100%, 26rem);
+}
+
+/* One picture under a caption and nothing else: wide, in landscape, instead of a narrow upright frame in an empty row. */
+.mpx-work-grid--solo .mpx-figure-media {
+  width: min(100%, 58rem);
+}
+
+.mpx-figure-media--pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.mpx-figure-copy {
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
+}
+
+.mpx-figure-copy .auto-step-name {
+  grid-column: auto;
+}
+
+.money-page .mpx-figure-copy .auto-body {
+  max-width: 44ch;
+}
+
+.money-page .mpx-work .mpx-preamble .mpx-caption {
+  max-width: 60ch;
+}
+
+@media (min-width: 768px) {
+  .mpx-work-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mpx-work-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mpx-work-grid--3 .mpx-figure-media,
+  .mpx-work-grid--2 .mpx-figure-media {
+    width: 100%;
+  }
+
+  /* One entry: the picture and its words side by side. */
+  .mpx-work-grid--1 .mpx-figure {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+  }
+
+  .mpx-work-grid--1 .mpx-figure-media {
+    grid-column: 1 / span 5;
+    width: 100%;
+  }
+
+  .mpx-work-grid--1 .mpx-figure-copy {
+    grid-column: 7 / -1;
+  }
+}
+
+/* ---------------------------------------------------------------- pricing */
+
+.mpx-cost--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .mpx-cost--single .murals-cost-copy {
+    grid-column: 1 / span 8;
+  }
+}
+
+/* --------------------------------------------------------- related pages */
+
+.murals-related.mp-paper {
+  background: var(--color-paper);
+}
+
+.mpx-links-body {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+/* The links stand in the wide column at the right, beside the headline, like the Murals page's list (an unplaced grid item fell into one narrow track). */
+@media (min-width: 768px) {
+  .mpx-links-body {
+    grid-column: 6 / -1;
+  }
+}
+
+.mpx-links-body .murals-related-list + .mpx-links-after,
+.mpx-links-after {
+  max-width: 58ch;
+  margin-top: 0.5rem;
+}
+
+.mpx-links-note {
+  padding-block: 0.75rem;
+}
+
+/* --------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-more > summary {
+    transition: none;
+  }
+}

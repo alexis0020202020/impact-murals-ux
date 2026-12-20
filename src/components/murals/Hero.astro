@@ -1,6 +1,7 @@
 ---
-import { hero } from "@/content/murals";
+import { hero as muralsHero } from "@/content/murals";
 import { requireMuralsMedia } from "@/lib/murals-media";
+import type { ResolvedMoneyMedia } from "@/lib/money-page-media";
 import { responsiveSet } from "@/lib/automotive-media";
 import Tight from "../automotive/Tight.astro";
 import HeroLogo from "../HeroLogo.astro";
@@ -35,18 +36,39 @@ import CutText from "../money-page/CutText.astro";
   film, the headline and the button. The site's header stays above: this page is part
   of the site's navigation and breadcrumbs, unlike the outreach pages.
 */
-const media = await requireMuralsMedia("HERO");
-const set = await responsiveSet(media.image!);
-const label = "Studio film";
+/*
+  Shared by the money pages (src/components/money-page/MoneyPage.astro): the props default
+  to this page's own opening, so the Murals page renders exactly what it always did.
+    - variant "portrait": an upright film (most of the studio's films are 3:4 or 9:16) stands
+      at the right of the stage from 768 px and fills it on a phone, where an upright film fits;
+    - variant "type": no picture, the animated mark and the headline on the ink.
+*/
+interface Props {
+  data?: { readonly h1Lines: readonly string[]; readonly cut: string; readonly sub: string; readonly alt: string };
+  media?: ResolvedMoneyMedia;
+  variant?: "stage" | "portrait" | "type";
+  /** CSS object-position of the picture inside its frame. */
+  position?: string;
+  /** The name of the film in the pause button. */
+  label?: string;
+}
+const { data: hero = muralsHero, variant = "stage", position, label = "Studio film" } = Astro.props;
+const media = variant === "type" ? undefined : (Astro.props.media ?? (await requireMuralsMedia("HERO")));
+const set = media?.image ? await responsiveSet(media.image) : undefined;
+/* A money page sets its headline by its last line (the mark stands at the right of it on a phone): the length is written for the stylesheet. */
+const last = Astro.props.data ? hero.h1Lines[hero.h1Lines.length - 1].length : undefined;
+/* The typographic opening has no mark beside the headline: its longest line sets the size instead. */
+const longest = Astro.props.data ? Math.max(...hero.h1Lines.map((line) => line.length)) : undefined;
 ---
 
-<section class="murals-hero surface-dark" aria-labelledby="murals-title">
+<section class:list={["murals-hero surface-dark", variant !== "stage" && `murals-hero--${variant}`]} aria-labelledby="murals-title">
   <div class="murals-hero-stage">
-    <div class="auto-frame murals-hero-film" data-media-slot="HERO" data-media-state="video" data-video-state="idle">
+    {media && set && (
+    <div class="auto-frame murals-hero-film" data-media-slot="HERO" data-media-state={media.video ? "video" : "image"} data-video-state={media.video ? "idle" : undefined} style={position ? `--hero-position:${position}` : undefined}>
       <img
         src={set.src}
         srcset={set.srcset}
-        sizes="100vw"
+        sizes={variant === "portrait" ? "(min-width: 768px) 68vw, 100vw" : "100vw"}
         width={media.image!.width}
         height={media.image!.height}
         alt={hero.alt}
@@ -54,6 +76,7 @@ const label = "Studio film";
         fetchpriority="high"
         decoding="async"
       />
+      {media.video && (<>
       <video
         class="auto-video"
         muted
@@ -78,12 +101,14 @@ const label = "Studio film";
       >
         <span class="auto-video-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
+      </>)}
     </div>
     <div class="murals-hero-scrim" aria-hidden="true"></div>
+    )}
 
     <div class="murals-hero-overlay">
       <div class="auto-wrap">
-        <h1 id="murals-title" class="headline-display murals-hero-title">
+        <h1 id="murals-title" class="headline-display murals-hero-title" style={last ? `--last:${last};--longest:${longest}` : undefined}>
           {hero.h1Lines.map((line, index) => (
             <>
               <span class="mp-title-line" data-mp-cut-in style={`--i:${index}`}><CutText text={line} word={hero.cut} /></span>

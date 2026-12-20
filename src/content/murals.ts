@@ -305,7 +305,7 @@ export const region = {
   alt: "A painter on a scaffold at a large black and white mural in a showroom, a winged figure beside a vintage car and the number 77",
   body: [
     "Based in Dubai, we work across the UAE, including Abu Dhabi. We also consider projects in Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and Europe. For each commission outside Dubai, we agree the travel, artist availability and local production arrangements.",
-    "If the project includes several locations, we can develop a shared design direction and coordinate the work at each site."
+    "If the project includes several locations, we can develop a shared design direction and coordinate the work at each site. Our [GCC overview](/gcc) explains how we plan commissions across several markets, and our page on [commercial murals in Saudi Arabia](/saudi-arabia/murals) covers the Kingdom."
   ]
 } as const;
 

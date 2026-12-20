@@ -1,31 +1,9 @@
 ---
-import { tightRuns } from "@/lib/automotive-text";
+import Rich from "../money-page/Rich.astro";
 
-/*
-  A paragraph's text, with its inline links. The copy writes a link as
-  `[label](/path)`; here it becomes a real, crawlable `<a>`. The text around it
-  keeps every hyphenated word whole across line breaks, as <Tight> does. It draws
-  the content only, no wrapper: put it inside the paragraph that carries the class.
-*/
+/* The links-in-a-paragraph renderer is shared by every money page (src/components/money-page/Rich.astro); this page's name for it. */
 interface Props {
   text: string;
 }
-
-const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
-const parts: Array<{ kind: "text"; text: string } | { kind: "link"; label: string; href: string }> = [];
-let last = 0;
-for (const match of Astro.props.text.matchAll(pattern)) {
-  const at = match.index ?? 0;
-  if (at > last) parts.push({ kind: "text", text: Astro.props.text.slice(last, at) });
-  parts.push({ kind: "link", label: match[1], href: match[2] });
-  last = at + match[0].length;
-}
-if (last < Astro.props.text.length) parts.push({ kind: "text", text: Astro.props.text.slice(last) });
 ---
-{parts.map((part) =>
-  part.kind === "link" ? (
-    <a class="mp-link" href={part.href}>{part.label}</a>
-  ) : (
-    tightRuns(part.text).map((run) => (run.tight ? <span class="auto-tight">{run.text}</span> : run.text))
-  )
-)}
+<Rich text={Astro.props.text} />

@@ -1,0 +1,36 @@
+---
+import { tightRuns } from "@/lib/automotive-text";
+
+/*
+  A paragraph's text with its `[label](href)` links drawn as real, crawlable anchors
+  (`mp-link`) and every hyphenated word kept whole across line breaks. An address that
+  leaves the site opens in a new tab with `rel="noopener noreferrer"`. It draws the text
+  only, no wrapper: put it inside the element that carries the class.
+*/
+interface Props {
+  text: string;
+}
+
+const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const parts: Array<{ kind: "text"; text: string } | { kind: "link"; label: string; href: string }> = [];
+let last = 0;
+for (const match of Astro.props.text.matchAll(pattern)) {
+  const at = match.index ?? 0;
+  if (at > last) parts.push({ kind: "text", text: Astro.props.text.slice(last, at) });
+  parts.push({ kind: "link", label: match[1], href: match[2] });
+  last = at + match[0].length;
+}
+if (last < Astro.props.text.length) parts.push({ kind: "text", text: Astro.props.text.slice(last) });
+const external = (href: string) => /^https?:\/\//i.test(href);
+---
+{parts.map((part) =>
+  part.kind === "link" ? (
+    external(part.href) ? (
+      <a class="mp-link" href={part.href} target="_blank" rel="noopener noreferrer">{part.label}</a>
+    ) : (
+      <a class="mp-link" href={part.href}>{part.label}</a>
+    )
+  ) : (
+    tightRuns(part.text).map((run) => (run.tight ? <span class="auto-tight">{run.text}</span> : run.text))
+  )
+)}

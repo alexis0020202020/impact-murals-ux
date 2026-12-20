@@ -1,0 +1,31 @@
+---
+import type { Section } from "@/lib/money-page-parse";
+import Blocks from "./Blocks.astro";
+import SectionHead from "./SectionHead.astro";
+
+/* A section of a few parallel entries drawn as cards (the regional page's markets): a rule with the signal tick, a title and its words. */
+interface Props {
+  section: Section;
+  tone: string;
+  from?: string;
+  cut?: string;
+}
+const { section, tone, from, cut } = Astro.props;
+---
+
+<section id={section.id} class:list={["auto-section mpx-cards", tone]} aria-labelledby={`${section.id}-title`} data-from={from}>
+  <div class="auto-wrap">
+    <div class="mpx-cols-head">
+      <SectionHead id={section.id} title={section.title} cut={cut} />
+      {section.blocks.length > 0 && <div class="mpx-cols-lead" data-auto-reveal><Blocks blocks={section.blocks} lead /></div>}
+    </div>
+    <ul class="mpx-cards-list" role="list">
+      {section.items.map((item) => (
+        <li class="mpx-card" data-auto-reveal>
+          <h3 class="headline-display mp-h3 mpx-card-title">{item.title}</h3>
+          <div class="mpx-card-body"><Blocks blocks={item.blocks} /></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

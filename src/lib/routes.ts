@@ -67,6 +67,12 @@ const staticRoutes: Array<Omit<RouteEntry, "group" | "noIndex" | "inSitemap">> =
   { path: "/studio", label: "Studio", parent: "/" },
   { path: "/discuss-a-project", label: "Discuss a Project", parent: "/" },
   { path: "/automotive", label: "Automotive", parent: "/", canonicalUrl: AUTOMOTIVE_CANONICAL },
+  /* The regional money pages (src/pages/[...money].astro): the GCC hub, then one page per market under it. */
+  { path: "/gcc", label: "GCC", parent: "/" },
+  { path: "/saudi-arabia/murals", label: "Saudi Arabia: Murals", parent: "/gcc" },
+  { path: "/saudi-arabia/live-painting", label: "Saudi Arabia: Live Painting", parent: "/gcc" },
+  { path: "/qatar", label: "Qatar", parent: "/gcc" },
+  { path: "/kuwait", label: "Kuwait", parent: "/gcc" },
   { path: "/privacy", label: "Privacy notice", parent: "/" }
 ];
 

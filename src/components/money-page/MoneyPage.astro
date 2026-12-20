@@ -1,0 +1,213 @@
+---
+/**
+ * One money page: the template the ten SEO pages share (docs/MONEY-PAGES-CONTENT.md).
+ *
+ * It composes the Murals page's own sections (src/components/murals/, parametrised, with
+ * the Murals copy as their defaults so that page is unchanged) with a few generic sections
+ * (src/components/money-page/) for what a page's copy needs: rows that open, ruled columns,
+ * plain prose, cards, the selected work, pricing, the list of related pages. Which one a
+ * section takes is decided from the copy's own shape (src/lib/money-page-plan.ts) unless the
+ * page's entry in src/content/money-pages.ts says otherwise; the surfaces alternate between
+ * ink, paper and the quiet grey, with the slanted seam between two that differ.
+ *
+ * Order, as the copy has it: the opening (the film and the headline), the first call to
+ * action and the strip of marks, the introduction, the sections, the questions, the related
+ * guides (the five pages that existed already keep the guides the site computes for them,
+ * src/lib/capability-related.ts), the close with the brief and the direct routes. The visible
+ * breadcrumb stands at the foot, like the Murals page's, with its BreadcrumbList data.
+ */
+import "@/styles/automotive.css";
+import "@/styles/money-page.css";
+import "@/styles/murals.css";
+import "@/styles/money-pages.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import FragmentMotion from "@/components/FragmentMotion.astro";
+import Hero from "@/components/murals/Hero.astro";
+import Cta from "@/components/murals/Cta.astro";
+import Brands from "@/components/murals/Brands.astro";
+import Process from "@/components/murals/Process.astro";
+import Faq from "@/components/murals/Faq.astro";
+import Related from "@/components/murals/Related.astro";
+import ContactCta from "@/components/murals/ContactCta.astro";
+import Statement from "./Statement.astro";
+import Rows from "./Rows.astro";
+import Columns from "./Columns.astro";
+import Prose from "./Prose.astro";
+import Cards from "./Cards.astro";
+import Work from "./Work.astro";
+import PricingSection from "./PricingSection.astro";
+import Links from "./Links.astro";
+import { capabilities } from "@/content/capabilities";
+import { global } from "@/content/global";
+import { related } from "@/content/murals";
+import { seo } from "@/content/seo";
+import { moneyPageById } from "@/content/money-pages";
+import { moneyPageContent, planSections, splitTitle, toneClass } from "@/lib/money-page-plan";
+import { resolveMoneyMedia } from "@/lib/money-page-media";
+import { slugify, type Block } from "@/lib/money-page-parse";
+import { breadcrumbsFor } from "@/lib/routes";
+import { relatedForCapability } from "@/lib/capability-related";
+import { toJsonLd } from "@/lib/json-ld";
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const config = moneyPageById(id);
+const content = moneyPageContent(id);
+const track = id.replace(/-/g, "_");
+const NOTES = "docs/MONEY-PAGES-MEDIA.md";
+
+const mediaOf = (key: string) => {
+  const entry = config.media[key];
+  if (!entry) throw new Error(`[money-pages/${id}] The media entry "${key}" is not defined in src/content/money-pages.ts.`);
+  return { media: resolveMoneyMedia(`[money-pages/${id}]`, NOTES, key, entry), slot: key, alt: entry.alt };
+};
+
+const canonical = `${global.domain}${config.path}`;
+const trail = await breadcrumbsFor(config.path);
+const capability = config.capability
+  ? capabilities.find((entry) => entry.offerKey === config.capability!.offerKey && entry.slug === config.capability!.slug)
+  : undefined;
+if (config.capability && !capability) throw new Error(`[money-pages/${id}] The capability record ${config.capability.offerKey}/${config.capability.slug} is missing.`);
+const guides = capability ? await relatedForCapability(capability) : [];
+
+/* The opening: the headline in lines, the first paragraph of the copy as the promise under it. */
+const [promise, ...introRest] = content.intro;
+if (!promise || promise.t !== "p") throw new Error(`[money-pages/${id}] The copy must open with a paragraph under its title.`);
+const introText = introRest.filter((block): block is Extract<Block, { t: "p" }> => block.t === "p").map((block) => block.text);
+const [lead, ...aside] = introText;
+const heroMedia = config.hero.variant === "type" || !config.hero.media ? undefined : mediaOf(config.hero.media);
+const heroData = { h1Lines: splitTitle(content.h1), cut: config.hero.cut, sub: promise.text, alt: heroMedia?.alt ?? "" };
+
+const planned = planSections(content, config, { relatedBeforeContact: Boolean(config.capability) });
+const merged = planned[0]?.merged ? planned[0] : undefined;
+const sections = merged ? planned.slice(1) : planned;
+
+/* "Explore selected work" goes to the section that shows the work: a "work" section, or the one the page names. */
+const workTarget = sections.find((entry) => entry.kind === "work")?.section.id ?? (config.workAnchor ? slugify(config.workAnchor) : undefined);
+const secondary = content.cta?.secondary && workTarget ? { label: content.cta.secondary, href: `#${workTarget}` } : undefined;
+
+/* The previous version's ids, by the title of the section that answers them now. */
+const anchorsFor = (title: string): string[] => Object.entries(config.legacyAnchors ?? {}).filter(([, to]) => to === title).map(([old]) => old);
+for (const to of new Set(Object.values(config.legacyAnchors ?? {}))) {
+  if (!content.sections.some((entry) => entry.title === to)) throw new Error(`[money-pages/${id}] The legacy anchor target "${to}" is not a section of the copy.`);
+}
+
+const stepsOf = (blocks: readonly Block[]) => blocks.filter((block): block is Extract<Block, { t: "p" }> => block.t === "p").map((block) => block.text);
+
+/* The close: the first paragraph asks, a list says what to send, the other paragraphs follow. */
+const contactSection = sections.find((entry) => entry.kind === "contact")!;
+const contactBlocks = contactSection.section.blocks;
+const contactParagraphs = contactBlocks.filter((block): block is Extract<Block, { t: "p" }> => block.t === "p");
+const contactList = contactBlocks.find((block) => block.t === "ul" || block.t === "ol");
+const listIntroAt = contactList ? contactBlocks.indexOf(contactList) - 1 : -1;
+const listIntro = listIntroAt > 0 && contactBlocks[listIntroAt].t === "p" ? (contactBlocks[listIntroAt] as Extract<Block, { t: "p" }>).text : undefined;
+const contactData = {
+  id: "contact",
+  headline: contactSection.section.title,
+  cut: config.contactCut,
+  lead: contactParagraphs[0]?.text ?? "",
+  listIntro,
+  list: contactList && (contactList.t === "ul" || contactList.t === "ol") ? contactList.items.map((item) => (item.label ? `${item.label}: ${item.text}` : item.text)) : undefined,
+  more: contactParagraphs.slice(1).map((block) => block.text).filter((text) => text !== listIntro),
+  email: "Email",
+  whatsapp: "WhatsApp"
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: config.schema.name,
+  serviceType: config.schema.serviceType,
+  description: content.description,
+  url: canonical,
+  provider: { "@type": "Organization", name: seo.organization.name, url: seo.canonicalBase },
+  areaServed: config.schema.areas.map((entry) => ({ "@type": entry.type, name: entry.name }))
+};
+---
+
+<BaseLayout title={content.title} useTemplate={false} description={content.description} canonical={canonical} colorScheme="only light">
+  <div class={`auto-page mp-page murals-page money-page money-page--${id}`}>
+    <Hero data={heroData} media={heroMedia?.media} variant={config.hero.variant} position={config.hero.position} label={heroMedia ? "Studio film" : undefined} />
+    <Cta service={config.service} track={track} secondary={secondary} />
+    <Brands caption={config.brands.caption} />
+    {merged && anchorsFor(merged.section.title).map((anchor) => <span id={anchor} class="mpx-anchor"></span>)}
+    <Statement lead={lead ?? promise.text} aside={aside} service={config.service} track={track} prose={merged?.section} cut={merged ? config.sections?.[merged.section.title]?.cut : undefined} />
+
+    {sections.map((entry) => {
+      const { section, kind, tone, setting } = entry;
+      const common = { section, tone: toneClass(tone), from: entry.from, cut: setting.cut };
+      const anchors = anchorsFor(section.title).map((anchor) => <span id={anchor} class="mpx-anchor"></span>);
+      const view = (() => { switch (kind) {
+        case "process":
+          return (
+            <Process
+              data={{ headline: section.title, steps: section.items.map((item) => ({ title: item.title.replace(/^\d+\.\s*/, ""), body: stepsOf(item.blocks) })) }}
+              from={entry.from ?? tone}
+              service={config.service}
+              cta={section.items.some((item) => item.blocks.some((block) => block.t === "cta")) ? content.cta?.primary : undefined}
+            />
+          );
+        case "rows":
+          return <Rows {...common} band={setting.band ? mediaOf(setting.band) : undefined} />;
+        case "columns":
+          return <Columns {...common} />;
+        case "cards":
+          return <Cards {...common} />;
+        case "work":
+          return (
+            <Work
+              {...common}
+              frames={setting.media ? [[mediaOf(setting.media)]] : (setting.workMedia ?? []).map((group) => group.map(mediaOf))}
+            />
+          );
+        case "pricing":
+          return <PricingSection {...common} service={config.service} track={track} />;
+        case "links":
+          return <Links section={section} tone={common.tone} from={entry.from} />;
+        case "faq":
+          return (
+            <Faq
+              data={{ headline: section.title, items: section.items.map((item) => ({ q: item.title, a: stepsOf(item.blocks).join(" ") })) }}
+              from={entry.from ?? tone}
+              soft={tone === "soft"}
+            />
+          );
+        case "contact":
+          return (
+            <>
+              {guides.length > 0 && capability && (
+                <Related heading={related.heading} intro={capability.relatedIntro} items={guides} from={entry.from ?? "paper"} />
+              )}
+              <ContactCta data={contactData} service={config.service} track={track} from={guides.length > 0 ? "soft" : (entry.from ?? "paper")} />
+            </>
+          );
+        default:
+          return <Prose {...common} />;
+      } })();
+      return <>{anchors}{view}</>;
+    })}
+  </div>
+
+  <div class="murals-crumbs">
+    <Breadcrumbs trail={trail} currentLabel={config.crumb} />
+  </div>
+
+  <script type="application/ld+json" set:html={toJsonLd(serviceSchema)} is:inline />
+  <FragmentMotion />
+</BaseLayout>
+
+<script>
+  import { initAutomotiveVideo } from "@/lib/automotive-video";
+  import { initMoneyPageMotion } from "@/lib/money-page-motion";
+  import { initMoneyHeroVideo } from "@/lib/money-page-hero-video";
+  import { initCtaGrow } from "@/lib/money-page-cta-grow";
+  import { initMoneyStepper } from "@/lib/money-page-stepper";
+  initAutomotiveVideo(document);
+  initMoneyHeroVideo(document);
+  initMoneyPageMotion(document);
+  initCtaGrow(document);
+  initMoneyStepper(document);
+</script>

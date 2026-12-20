@@ -1,0 +1,77 @@
+---
+import type { Block, Section } from "@/lib/money-page-parse";
+import BriefCta from "../brief/BriefCta.astro";
+import Arrow from "./Arrow.astro";
+import Blocks from "./Blocks.astro";
+import SectionHead from "./SectionHead.astro";
+import Rich from "./Rich.astro";
+import { CTA_PRIMARY } from "@/content/murals";
+
+/*
+  A page's pricing and timing: the page's three questions in the order a buyer asks them,
+  as the Murals page draws them. The first block of words (the section's own paragraphs or
+  its first entry) is the explanation, with the list that names what decides the cost set as
+  a ruled panel beside it; any further entry is a short note beside the others. No figure,
+  range, rate or threshold is drawn here: the copy gives none and none is added. The call to
+  action closes the section.
+*/
+interface Props {
+  section: Section;
+  tone: string;
+  from?: string;
+  cut?: string;
+  service: string;
+  track: string;
+}
+const { section, tone, from, cut, service, track } = Astro.props;
+const [first, ...notes] = section.items.length ? section.items : [{ title: undefined, blocks: section.blocks }];
+const leading: Block[] = section.items.length ? section.blocks : [];
+const listAt = first.blocks.findIndex((block) => block.t === "ul" || block.t === "ol");
+const panel = listAt >= 0 ? first.blocks[listAt] : undefined;
+const copy = first.blocks.filter((_, at) => at < listAt || listAt < 0);
+const after = listAt >= 0 ? first.blocks.slice(listAt + 1) : [];
+---
+
+<section id={section.id} class:list={["auto-section mpx-pricing", tone]} aria-labelledby={`${section.id}-title`} data-from={from}>
+  <div class="auto-wrap">
+    <SectionHead id={section.id} title={section.title} cut={cut} class="murals-pricing-head" />
+    {leading.length > 0 && <div class="mpx-preamble"><Blocks blocks={leading} lead /></div>}
+
+    <div class:list={["murals-cost", !panel && "mpx-cost--single"]} data-auto-reveal>
+      <div class="murals-cost-copy">
+        {first.title && <h3 class="murals-q">{first.title}</h3>}
+        <Blocks blocks={copy} lead={!leading.length} />
+        {after.length > 0 && <Blocks blocks={after} />}
+      </div>
+      {panel && (panel.t === "ul" || panel.t === "ol") && (
+        <div class="murals-cost-factors">
+          <ul class="murals-factors" role="list">
+            {panel.items.map((item) => (
+              <li>
+                {item.label && <strong>{item.label}</strong>}
+                <span><Rich text={item.text} /></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+
+    {notes.length > 0 && (
+      <div class="murals-notes">
+        {notes.map((note, index) => (
+          <section class="murals-note" aria-labelledby={`${section.id}-note-${index}`} data-auto-reveal>
+            <h3 id={`${section.id}-note-${index}`} class="murals-q">{note.title}</h3>
+            <Blocks blocks={note.blocks} />
+          </section>
+        ))}
+      </div>
+    )}
+
+    <p class="murals-pricing-cta" data-auto-reveal>
+      <BriefCta service={service} class="mp-btn mp-btn--ink" data-track={`${track}_cta_pricing`}>
+        <span>{CTA_PRIMARY}</span><span class="mp-btn-arrow" aria-hidden="true"><Arrow /></span>
+      </BriefCta>
+    </p>
+  </div>
+</section>

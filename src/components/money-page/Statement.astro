@@ -1,0 +1,55 @@
+---
+import ImpactFragment from "../ImpactFragment.astro";
+import Arrow from "./Arrow.astro";
+import Tight from "../automotive/Tight.astro";
+import BriefCta from "../brief/BriefCta.astro";
+import Blocks from "./Blocks.astro";
+import CutText from "./CutText.astro";
+import { CTA_PRIMARY } from "@/content/murals";
+import type { Section } from "@/lib/money-page-parse";
+
+/*
+  The studio's introduction under the opening, on paper: the first paragraph of the page's
+  copy set large (its first sentence in full ink, the rest in a softer tone) and, at its
+  side, the rest of the introduction with the primary call to action (the same layout as
+  the Murals page's statement). When the copy's first section is plain prose (the page's
+  "why us" or "design" passage) it stands directly under, as the Murals page's mural design
+  does: the title at the left, the words at the right, the first paragraph as the lead.
+*/
+interface Props {
+  lead: string;
+  aside: readonly string[];
+  service: string;
+  track: string;
+  prose?: Section;
+  cut?: string;
+}
+const { lead, aside, service, track, prose, cut } = Astro.props;
+const stop = lead.indexOf(". ") + 1;
+const name = stop > 0 ? lead.slice(0, stop) : lead;
+const rest = stop > 0 ? lead.slice(stop + 1) : "";
+---
+
+<section class="auto-section murals-intro" aria-labelledby={prose ? `${prose.id}-title` : undefined} aria-label={prose ? undefined : "Introduction"} data-from="ink">
+  <ImpactFragment fragment="10" drift={54} driftX={-18} rotate={9} class="mp-letter mp-letter--wwd" />
+  <div class="auto-wrap">
+    <div class="murals-statement">
+      <p class="murals-statement-lead" data-auto-reveal><span class="murals-statement-name"><Tight text={name} /></span>{rest && " "}{rest && <Tight text={rest} />}</p>
+      <div class="murals-statement-aside" data-auto-reveal>
+        {aside.map((paragraph) => <p class="auto-body"><Tight text={paragraph} /></p>)}
+        <BriefCta service={service} class="auto-link" data-track={`${track}_cta_statement`}>
+          {CTA_PRIMARY}&nbsp;<span class="auto-link-arrow" aria-hidden="true"><Arrow /></span>
+        </BriefCta>
+      </div>
+    </div>
+
+    {prose && (
+      <div id={prose.id} class="murals-design">
+        <h2 id={`${prose.id}-title`} class="headline-display mp-h2 murals-design-head" data-mp-cut>{cut ? <CutText text={prose.title} word={cut} /> : prose.title}</h2>
+        <div class="murals-design-copy" data-auto-reveal>
+          <Blocks blocks={prose.blocks} lead />
+        </div>
+      </div>
+    )}
+  </div>
+</section>

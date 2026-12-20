@@ -1,0 +1,25 @@
+---
+/**
+ * The ten SEO money pages, one template (src/components/money-page/MoneyPage.astro):
+ *
+ *   the five capability pages that already existed (Large-Scale Murals, Live Painting,
+ *   Creative Workshops, Product Customisation, Brand Activations), at their own addresses, and
+ *   the regional pages /gcc, /saudi-arabia/murals, /saudi-arabia/live-painting, /qatar, /kuwait.
+ *
+ * Their words are src/content/money-pages/<id>.md; their media, brief service and the few
+ * presentation choices are src/content/money-pages.ts. The generic capability template
+ * (src/pages/what-we-do/[offer]/[capability].astro) leaves the five existing ones out of its
+ * paths, so each address has exactly one page. Every one is INDEXED with its own canonical;
+ * the route registry (src/lib/routes.ts) gives them their breadcrumb and their sitemap entry.
+ */
+import MoneyPage from "@/components/money-page/MoneyPage.astro";
+import { moneyPages } from "@/content/money-pages";
+
+export function getStaticPaths() {
+  return moneyPages.map((page) => ({ params: { money: page.path.replace(/^\//, "") }, props: { id: page.id } }));
+}
+
+const { id } = Astro.props;
+---
+
+<MoneyPage id={id} />

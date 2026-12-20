@@ -4,6 +4,7 @@ import { requireMuralsMedia } from "@/lib/murals-media";
 import ImpactFragment from "../ImpactFragment.astro";
 import MoneyMedia from "../money-page/MoneyMedia.astro";
 import Tight from "../automotive/Tight.astro";
+import Rich from "./Rich.astro";
 
 /*
   "Dubai, Abu Dhabi and the wider GCC": where the studio works, on the ink, in two
@@ -25,7 +26,7 @@ const media = await requireMuralsMedia("REGION");
       <h2 id="murals-region-title" class="headline-display mp-h2 murals-region-head" data-mp-cut>{region.headline}</h2>
       <div class="murals-region-copy" data-auto-reveal>
         <p class="auto-lead"><Tight text={base} /></p>
-        <p class="auto-body"><Tight text={several} /></p>
+        <p class="auto-body"><Rich text={several} /></p>
       </div>
       <div class="murals-region-media" data-auto-reveal>
         <div data-auto-scale>

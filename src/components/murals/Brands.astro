@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from "astro";
-import { brands } from "@/content/murals";
+import { brands as muralsBrands } from "@/content/murals";
 import bmwGroup from "@/assets/automotive-brands/bmw-group.webp";
 import louisVuitton from "@/assets/automotive-brands/louis-vuitton.webp";
 import jetour from "@/assets/automotive-brands/jetour.webp";
@@ -18,7 +18,13 @@ import financeHouse from "@/assets/events-brands/finance-house.webp";
   page. Nothing here says what a brand commissioned. Majid Al Futtaim and Carrefour
   are never shown (docs/ART-FOR-BRANDS-MEDIA.md).
 */
-const logos: Record<(typeof brands.items)[number]["id"], ImageMetadata> = {
+/* Shared by the money pages; the props default to this page's own strip. `caption` says what the strip covers (the UAE, on a page about another country). */
+interface Props {
+  data?: { readonly ariaLabel: string; readonly items: ReadonlyArray<{ readonly id: string; readonly alt: string }> };
+  caption?: string;
+}
+const { data: brands = muralsBrands, caption } = Astro.props;
+const logos: Record<string, ImageMetadata> = {
   "bmw-group": bmwGroup,
   "louis-vuitton": louisVuitton,
   "finance-house": financeHouse,
@@ -30,6 +36,7 @@ const logos: Record<(typeof brands.items)[number]["id"], ImageMetadata> = {
 
 <section class="murals-brands surface-dark" aria-label={brands.ariaLabel}>
   <div class="auto-wrap">
+    {caption && <p class="murals-brands-caption">{caption}</p>}
     <ul class="murals-brands-list" role="list">
       {brands.items.map((brand) => {
         const logo = logos[brand.id];

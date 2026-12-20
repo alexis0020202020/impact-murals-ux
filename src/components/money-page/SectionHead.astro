@@ -1,0 +1,13 @@
+---
+import CutText from "./CutText.astro";
+
+/* The title of a money page section: the display face, one word optionally cut like the mark. */
+interface Props {
+  id: string;
+  title: string;
+  cut?: string;
+  class?: string;
+}
+const { id, title, cut, class: className = "" } = Astro.props;
+---
+<h2 id={`${id}-title`} class:list={["headline-display mp-h2", className]} data-mp-cut>{cut ? <CutText text={title} word={cut} /> : title}</h2>

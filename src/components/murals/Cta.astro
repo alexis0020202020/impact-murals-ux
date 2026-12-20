@@ -12,20 +12,31 @@ import BriefCta from "../brief/BriefCta.astro";
   the existing brief opens over it (src/lib/money-page-cta-grow.ts); it is a plain link to
   /discuss-a-project without script, with a modifier key, or under reduced motion.
   The address and the WhatsApp number are read from src/content/global.ts, never written here.
+
+  Shared by the money pages: `service` is the brief service the button opens, `track` the
+  prefix of the click names, `secondary` an in-page link (to the page's selected work)
+  placed before the two routes. The defaults are this page's own.
 */
+interface Props {
+  service?: string;
+  track?: string;
+  secondary?: { label: string; href: string };
+}
+const { service = muralsSeo.service, track = "murals", secondary } = Astro.props;
 ---
 
 <section class="murals-cta surface-dark" aria-label="Contact the studio">
   <div class="auto-wrap">
     <p class="murals-cta-main">
-      <BriefCta service={muralsSeo.service} class="mp-btn mp-btn--accent mp-btn--lg" data-cta-grow data-track="murals_cta_primary">
+      <BriefCta service={service} class="mp-btn mp-btn--accent mp-btn--lg" data-cta-grow data-track={`${track}_cta_primary`}>
         <span>{CTA_PRIMARY}</span><span class="mp-btn-arrow" aria-hidden="true"><Arrow /></span>
       </BriefCta>
     </p>
     <p class="murals-cta-alt">
-      <a class="murals-cta-link" href={`mailto:${global.contact.email}`} data-track="murals_cta_email">{CTA_EMAIL}</a>
+      {secondary && (<><a class="murals-cta-link" href={secondary.href} data-track={`${track}_cta_work`}>{secondary.label}</a><span class="murals-cta-sep" aria-hidden="true"></span></>)}
+      <a class="murals-cta-link" href={`mailto:${global.contact.email}`} data-track={`${track}_cta_email`}>{CTA_EMAIL}</a>
       <span class="murals-cta-sep" aria-hidden="true"></span>
-      <a class="murals-cta-link" href={global.contact.whatsapp} target="_blank" rel="noopener noreferrer" data-track="murals_cta_whatsapp">{CTA_WHATSAPP}</a>
+      <a class="murals-cta-link" href={global.contact.whatsapp} target="_blank" rel="noopener noreferrer" data-track={`${track}_cta_whatsapp`}>{CTA_WHATSAPP}</a>
     </p>
   </div>
 </section>

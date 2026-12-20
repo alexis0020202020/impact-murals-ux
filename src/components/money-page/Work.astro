@@ -1,0 +1,58 @@
+---
+import type { Section } from "@/lib/money-page-parse";
+import type { ResolvedMoneyMedia } from "@/lib/money-page-media";
+import Blocks from "./Blocks.astro";
+import MoneyMedia from "./MoneyMedia.astro";
+import SectionHead from "./SectionHead.astro";
+
+/*
+  A page's selected work, set as a row of figures (the studio's own films and pictures, each
+  described by what it shows and never as a claim about a client or a place). Each entry of
+  the copy is one figure: its picture or pictures, then its title and words. A section made
+  of a caption only (no entries) is one picture under the caption. The frames share a
+  proportion, so the row stays aligned whatever the pictures are; a clip plays only while it
+  is on screen and never for a visitor who prefers reduced motion (the poster stays).
+*/
+type Frame = { media: ResolvedMoneyMedia; slot: string; alt: string };
+interface Props {
+  section: Section;
+  tone: string;
+  from?: string;
+  cut?: string;
+  /** The pictures of each entry, by position (a caption-only section has one group). */
+  frames: Frame[][];
+}
+const { section, tone, from, cut, frames } = Astro.props;
+const figures = section.items.length
+  ? section.items.map((item, at) => ({ title: item.title, blocks: item.blocks, frames: frames[at] ?? [] }))
+  : [{ title: undefined, blocks: [], frames: frames[0] ?? [] }];
+/* A caption and one picture, nothing else: the picture is wide. */
+const solo = !section.items.length && figures[0].frames.length === 1;
+const RATIO = solo ? 1.6 : 0.8;
+---
+
+<section id={section.id} class:list={["auto-section mpx-work", tone]} aria-labelledby={`${section.id}-title`} data-from={from}>
+  <div class="auto-wrap">
+    <SectionHead id={section.id} title={section.title} cut={cut} class="mpx-head" />
+    {section.blocks.length > 0 && <div class="mpx-preamble" data-auto-reveal><Blocks blocks={section.blocks} /></div>}
+    <ul class:list={["mpx-work-grid", `mpx-work-grid--${figures.length}`, solo && "mpx-work-grid--solo"]} role="list">
+      {figures.map((figure) => (
+        <li class="mpx-figure" data-auto-reveal>
+          {figure.frames.length > 0 && (
+            <div class:list={["mpx-figure-media", figure.frames.length > 1 && "mpx-figure-media--pair"]}>
+              {figure.frames.map((frame) => (
+                <MoneyMedia media={frame.media} mediaSlot={frame.slot} alt={frame.alt} frame={RATIO} sizes="(min-width: 1024px) 28vw, (min-width: 768px) 44vw, 80vw" />
+              ))}
+            </div>
+          )}
+          {(figure.title || figure.blocks.length > 0) && (
+            <div class="mpx-figure-copy">
+              {figure.title && <h3 class="auto-step-name">{figure.title}</h3>}
+              <Blocks blocks={figure.blocks} />
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

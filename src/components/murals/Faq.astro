@@ -1,5 +1,5 @@
 ---
-import { faq } from "@/content/murals";
+import { faq as muralsFaq } from "@/content/murals";
 import Rich from "./Rich.astro";
 
 /*
@@ -10,10 +10,19 @@ import Rich from "./Rich.astro";
   concept, supplied designs, time, working in an open venue, materials, wall
   preparation, care, climate, panels, repeats, usage rights and reach. A link inside
   an answer (the large-scale service) is a real anchor.
+
+  Shared by the money pages (`data`, `from`: the surface above, `soft`: the section stands
+  on the quiet surface); the defaults are this page's own.
 */
+interface Props {
+  data?: { readonly headline: string; readonly items: ReadonlyArray<{ readonly q: string; readonly a: string }> };
+  from?: string;
+  soft?: boolean;
+}
+const { data: faq = muralsFaq, from = "soft", soft = false } = Astro.props;
 ---
 
-<section class="auto-section murals-faq" aria-labelledby="murals-faq-title" data-from="soft">
+<section class:list={["auto-section murals-faq", soft && "mp-soft"]} aria-labelledby="murals-faq-title" data-from={from === (soft ? "soft" : "paper") ? undefined : from}>
   <div class="auto-wrap">
     <div class="murals-faq-layout">
       <h2 id="murals-faq-title" class="headline-display mp-h2 murals-faq-head" data-mp-cut>{faq.headline}</h2>

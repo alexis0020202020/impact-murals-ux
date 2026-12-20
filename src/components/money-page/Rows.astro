@@ -1,0 +1,73 @@
+---
+import type { Section } from "@/lib/money-page-parse";
+import type { ResolvedMoneyMedia } from "@/lib/money-page-media";
+import Blocks from "./Blocks.astro";
+import MoneyMedia from "./MoneyMedia.astro";
+import SectionHead from "./SectionHead.astro";
+import Tight from "../automotive/Tight.astro";
+import Rich from "./Rich.astro";
+
+/*
+  A section of long entries as rows that open (the "Where we paint" pattern of the Murals
+  page): the entry's title large, its first paragraph beside it, the rest of its words
+  under it on demand. They are native disclosures: no script, keyboard and screen reader
+  support for free, one open at a time where the browser supports `name`, and every word
+  is in the HTML whether or not it is open. The first row starts open so the pattern is
+  seen. An entry whose first paragraph holds a link keeps all its words in the body (a link
+  inside a summary would fight the toggle); an entry with nothing more to say is a plain row.
+  An optional picture runs behind the title across the top of the section (a band).
+*/
+interface Props {
+  section: Section;
+  tone: string;
+  from?: string;
+  band?: { media: ResolvedMoneyMedia; slot: string; alt: string };
+  cut?: string;
+}
+const { section, tone, from, band, cut } = Astro.props;
+const rows = section.items.map((item) => {
+  const head = item.blocks[0];
+  const useLead = head?.t === "p" && !head.strong && !head.text.includes("](");
+  return { title: item.title, lead: useLead ? head.text : undefined, body: useLead ? item.blocks.slice(1) : item.blocks };
+});
+---
+
+<section id={section.id} class:list={["auto-section", band ? "murals-sectors" : "mpx-rows", tone]} aria-labelledby={`${section.id}-title`} data-from={from}>
+  {band ? (
+    <div class="murals-sectors-top">
+      <div class="murals-sectors-eyes"><MoneyMedia media={band.media} mediaSlot={band.slot} alt={band.alt} sizes="100vw" /></div>
+      <div class="murals-sectors-scrim" aria-hidden="true"></div>
+      <div class="auto-wrap"><SectionHead id={section.id} title={section.title} cut={cut} class="murals-sectors-head" /></div>
+    </div>
+  ) : (
+    <div class="auto-wrap"><SectionHead id={section.id} title={section.title} cut={cut} class="mpx-head" /></div>
+  )}
+
+  <div class="auto-wrap">
+    {section.blocks.length > 0 && <div class="mpx-preamble"><Blocks blocks={section.blocks} lead /></div>}
+    <div class="mp-disclosures murals-sector-list">
+      {rows.map((row, index) => {
+        const heading = (
+          <h3 class="headline-display mp-h3 murals-sector-title">{row.title}</h3>
+        );
+        return row.body.length > 0 ? (
+          <details class="mp-disclosure murals-sector" name={`${section.id}-rows`} open={index === 0} data-auto-reveal>
+            <summary>
+              {heading}
+              {row.lead && <span class="murals-sector-lead"><Tight text={row.lead} /></span>}
+              <span class="mp-disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="murals-sector-body"><Blocks blocks={row.body} /></div>
+          </details>
+        ) : (
+          <div class="mp-disclosure murals-sector mpx-row-static" data-auto-reveal>
+            <div class="mpx-row-head">
+              {heading}
+              {row.lead && <span class="murals-sector-lead"><Rich text={row.lead} /></span>}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
