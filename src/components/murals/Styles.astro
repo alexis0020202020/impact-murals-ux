@@ -1,0 +1,49 @@
+---
+import { styles, legacyAnchors } from "@/content/murals";
+import { requireMuralsMedia } from "@/lib/murals-media";
+import MoneyMedia from "../money-page/MoneyMedia.astro";
+import ImpactFragment from "../ImpactFragment.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  "Mural styles and painting techniques": who leads the work and the four artistic
+  directions. At the left the title and the studio's Art for Brands film (a tall,
+  portrait frame that stays in view while the four directions are read: artists with
+  a spray can, lettering on a staircase and on a car door). It replaces the two small
+  photographs this block had: the film shows the hand at work, which two small plates
+  could not. At the right the sentence on Alexis's practice, the four directions as
+  ruled rows (a name and its two sentences), then the line on textured finishes.
+  No card, no icon. On a phone the order is the title, the film, then the words.
+  The film plays only while it is on screen and never for a visitor who prefers
+  reduced motion (the poster, its own first frame, stays); it has a pause button.
+*/
+const film = await requireMuralsMedia("STYLES");
+---
+
+<section id={legacyAnchors.directions} class="auto-section murals-styles" aria-labelledby="murals-styles-title" data-from="soft">
+  <ImpactFragment fragment="06" drift={48} driftX={26} rotate={-9} class="mp-letter mp-letter--about" />
+  <div class="auto-wrap">
+    <div class="murals-styles-layout">
+      <h2 id="murals-styles-title" class="headline-display mp-h2 murals-styles-head" data-mp-cut>{styles.headline}</h2>
+
+      <div class="murals-styles-media" data-auto-reveal>
+        <div class="murals-styles-film" data-auto-scale>
+          <MoneyMedia media={film} mediaSlot="STYLES" alt={styles.film.alt} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 44vw, 78vw" />
+        </div>
+      </div>
+
+      <div class="murals-styles-copy">
+        <p class="auto-lead" data-auto-reveal><Tight text={styles.lead} /></p>
+        <ul class="murals-styles-list" role="list">
+          {styles.items.map((item) => (
+            <li class="mp-offer murals-style" data-auto-reveal>
+              <h3 class="auto-step-name">{item.title}</h3>
+              <p class="auto-body"><Tight text={item.body} /></p>
+            </li>
+          ))}
+        </ul>
+        <p class="auto-body murals-styles-closing" data-auto-reveal><Tight text={styles.closing} /></p>
+      </div>
+    </div>
+  </div>
+</section>

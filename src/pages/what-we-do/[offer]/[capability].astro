@@ -9,15 +9,17 @@ import FragmentMotion from "@/components/FragmentMotion.astro";
 import { capabilities } from "@/content/capabilities";
 import { getOfferByKey } from "@/content/offers";
 import { global } from "@/content/global";
-import { breadcrumbsFor, LANDING_SEGMENT } from "@/lib/routes";
+import { breadcrumbsFor } from "@/lib/routes";
 import { serviceForCapability } from "@/lib/brief/engine";
-import { loadContentRecords } from "@/lib/content-source";
+import { relatedForCapability } from "@/lib/capability-related";
 import { renderMarkdown } from "@/lib/content-source/markdown";
-import { filterPublic } from "@/lib/publishing";
 import type { EditorialGraphLink } from "@/lib/relations";
 
 export function getStaticPaths() {
-  return capabilities.map((capability) => ({
+  /* The murals page has its own template (src/pages/what-we-do/art-for-places/murals.astro): same address, richer page. */
+  return capabilities
+    .filter((capability) => !(capability.offerKey === "art-for-places" && capability.slug === "murals"))
+    .map((capability) => ({
     params: { offer: capability.offerKey, capability: capability.slug },
     props: { capability }
   }));
@@ -38,47 +40,7 @@ const canonical = `${global.domain}${path}`;
 const trail = await breadcrumbsFor(path);
 const body = renderMarkdown(capability.body);
 
-const publishedEditorial = filterPublic(await loadContentRecords());
-const publicByPath = new Map(
-  publishedEditorial.map((record) => [
-    record.type === "guide"
-      ? `/${LANDING_SEGMENT}/${record.slug}`
-      : `/insights/${record.slug}`,
-    record
-  ])
-);
-
-const relatedPath = (href: string): string => {
-  try {
-    return new URL(href, global.domain).pathname.replace(/\/$/, "") || "/";
-  } catch {
-    return href.replace(global.domain, "").replace(/\/$/, "");
-  }
-};
-
-const curatedPublic = capability.relatedGuides
-  .map((item) => ({ ...item, href: relatedPath(item.href) }))
-  .filter((item) => publicByPath.has(item.href));
-
-const curatedPaths = new Set(curatedPublic.map((item) => item.href));
-const fallbackRelated = publishedEditorial
-  .filter((record) => record.offer === capability.offerKey)
-  .map((record) => ({
-    title: record.title,
-    href:
-      record.type === "guide"
-        ? `/${LANDING_SEGMENT}/${record.slug}`
-        : `/insights/${record.slug}`,
-    rank: record.globalRank ?? Number.MAX_SAFE_INTEGER
-  }))
-  .filter((item) => !curatedPaths.has(item.href))
-  .sort((a, b) => a.rank - b.rank);
-
-const visibleRelatedGuides = [
-  ...(capability.relatedPages ?? []),
-  ...curatedPublic,
-  ...fallbackRelated
-].slice(0, 6);
+const visibleRelatedGuides = await relatedForCapability(capability);
 
 const contextLinks: EditorialGraphLink[] = [
   {

@@ -1,0 +1,108 @@
+---
+/**
+ * One media frame of a money page: a still, or a muted looping clip laid over its
+ * poster. It is the markup of src/components/automotive/AutoMedia.astro (same
+ * classes, same data attributes, so the same stylesheet and the same playback
+ * script, src/lib/automotive-video.ts, drive it), typed with the page's own slot name
+ * and able to take a poster that lives in public/.
+ *
+ * Every frame takes the aspect ratio of its own picture, written as `--r`, so the
+ * space is reserved before anything loads. A clip is never in the markup as a
+ * source: `data-src` carries its URL and the script attaches it when the frame
+ * nears the viewport, plays it only while it is on screen and never starts it for
+ * a visitor who prefers reduced motion, so the poster is all that downloads in
+ * that case. The clip is hidden from assistive technology; the button laid over
+ * the frame is the pause / play control (WCAG 2.2.2).
+ */
+import { Image } from "astro:assets";
+import { imageWidths } from "@/lib/automotive-media";
+import type { ResolvedMoneyMedia } from "@/lib/money-page-media";
+
+interface Props {
+  media: ResolvedMoneyMedia;
+  /** The slot this frame shows (not `slot`: that name is reserved by Astro). */
+  mediaSlot: string;
+  /** What the picture shows. */
+  alt: string;
+  /** The frame's width over height, when it is the clip's and not the poster's. */
+  frame?: number;
+  /** Width and height of a poster served from public/, to reserve its space. */
+  posterSize?: { width: number; height: number };
+  class?: string;
+  sizes: string;
+  /** The picture is on the first screen: load it at once. */
+  eager?: boolean;
+}
+
+const { media, mediaSlot, alt, class: className = "", sizes, eager = false, frame, posterSize } = Astro.props;
+const { image, poster, video } = media;
+
+const natural = image ? image.width / image.height : posterSize ? posterSize.width / posterSize.height : 1;
+const ratio = Number((frame ?? natural).toFixed(4));
+const frameStyle = `--r:${ratio}`;
+const widths = image ? imageWidths(image) : [];
+
+const subject = alt.split(/[:,]/)[0].trim();
+const pause = subject ? `Pause video: ${subject}` : "Pause video";
+const play = subject ? `Play video: ${subject}` : "Play video";
+---
+
+<div
+  class:list={["auto-frame", video && "auto-frame--video", className]}
+  style={frameStyle}
+  data-media-slot={mediaSlot}
+  data-media-state={video ? "video" : "image"}
+  data-video-state={video ? "idle" : undefined}
+>
+  {image ? (
+    <Image
+      class={video ? "auto-poster" : undefined}
+      src={image}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      format="webp"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+      decoding="async"
+    />
+  ) : (
+    <img
+      class={video ? "auto-poster" : undefined}
+      src={poster?.src}
+      width={posterSize?.width}
+      height={posterSize?.height}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  )}
+  {video && (
+    <>
+      <video
+        class="auto-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        disablepictureinpicture
+        disableRemotePlayback
+        tabindex="-1"
+        aria-hidden="true"
+        data-auto-video
+        data-src={video.src}
+      ></video>
+      <button
+        type="button"
+        class="auto-video-toggle"
+        hidden
+        aria-label={pause}
+        data-video-toggle
+        data-label-pause={pause}
+        data-label-play={play}
+      >
+        <span class="auto-video-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </>
+  )}
+</div>

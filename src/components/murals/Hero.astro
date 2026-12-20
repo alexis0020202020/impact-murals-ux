@@ -1,0 +1,87 @@
+---
+import { hero } from "@/content/murals";
+import { requireMuralsMedia } from "@/lib/murals-media";
+import { responsiveSet } from "@/lib/automotive-media";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  The opening: the studio's film across the whole width, at a controlled height (it
+  never takes the whole screen: the button below it is on the first screen), with the
+  headline and the promise laid over its lower left, and a soft fade into the ink of
+  the next block.
+
+    - Legibility: the type sits on a scrim (ink, darkest at the foot and at the left,
+      clear at the right) strong enough for the brightest frames of the film (a white
+      curtain, a pale blue wall); the contrast was measured on the rendered page.
+    - Phone: the same composition, taller in proportion (the film is cropped to the
+      middle of its width), the words at the foot.
+    - The poster is the film's own opening frame, the only thing on the critical
+      path; the film itself is attached once the poster has arrived and never for a
+      visitor who prefers reduced motion or asks to save data
+      (src/lib/money-page-hero-video.ts). It pauses off screen and has a pause button.
+
+  The primary call to action is the next block (Cta.astro), so the first screen is the
+  film, the headline and the button. The site's header stays above: this page is part
+  of the site's navigation and breadcrumbs, unlike the outreach pages.
+*/
+const media = await requireMuralsMedia("HERO");
+const set = await responsiveSet(media.image!);
+const label = "Studio film";
+---
+
+<section class="murals-hero surface-dark" aria-labelledby="murals-title">
+  <div class="murals-hero-stage">
+    <div class="auto-frame murals-hero-film" data-media-slot="HERO" data-media-state="video" data-video-state="idle">
+      <img
+        src={set.src}
+        srcset={set.srcset}
+        sizes="100vw"
+        width={media.image!.width}
+        height={media.image!.height}
+        alt={hero.alt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <video
+        class="auto-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        disablepictureinpicture
+        disableRemotePlayback
+        tabindex="-1"
+        aria-hidden="true"
+        data-hero-video
+        data-src={media.video?.src}
+      ></video>
+      <button
+        type="button"
+        class="auto-video-toggle"
+        hidden
+        aria-label={`Pause video: ${label}`}
+        data-video-toggle
+        data-label-pause={`Pause video: ${label}`}
+        data-label-play={`Play video: ${label}`}
+      >
+        <span class="auto-video-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="murals-hero-scrim" aria-hidden="true"></div>
+
+    <div class="murals-hero-overlay">
+      <div class="auto-wrap">
+        <h1 id="murals-title" class="headline-display murals-hero-title">
+          {hero.h1Lines.map((line, index) => (
+            <>
+              <span class="mp-title-line" data-mp-cut-in style={`--i:${index}`}>{line}</span>
+              {index < hero.h1Lines.length - 1 && " "}
+            </>
+          ))}
+        </h1>
+        <p class="murals-hero-sub"><Tight text={hero.sub} /></p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1106 @@
+/*
+  Money page base: the visual vocabulary shared by the studio's SEO "master pages"
+  (the commercial pages that carry a service's whole argument: copy, selected work,
+  process, cost, questions, contact). First used by /what-we-do/art-for-places/murals.
+
+  Imported after src/styles/automotive.css, which it depends on for the tokens, the
+  frames, the video controls, the ledger and the contact rows, and before the page's
+  own stylesheet (src/styles/murals.css), which composes these pieces. It adds no
+  colour or font of its own.
+
+  Classes use the neutral `mp-` prefix and data attributes `data-mp-*`; the motion
+  that drives them is src/lib/money-page-motion.ts. A page root carries `mp-page`.
+  Nothing here is specific to one page; the other pages keep their own stylesheets.
+
+  One type scale (the `--mp-*` sizes below):
+    display   the opening headline and the closing one
+    h2        every section title
+    h3        titled paragraphs and rows
+    step      a step's name
+    lead      the sentence that opens a section
+    body      running text
+  and one style of secondary link, /automotive's `.auto-link`.
+
+  The mark's vocabulary: its cut letters on the surfaces, its slanted wipe on the
+  headings (the angle of the signal tick, skewX -22deg), its slanted seam between two
+  sections and the signal tick on a rule. Nothing here is needed to read the page:
+  without the script, and under reduced motion, everything is simply there.
+
+  The page keeps its palette under a phone's automatic dark mode: it declares itself
+  light only, so a browser does not repaint the cream sections brown.
+
+  Breakpoints: 600, 768, 1024, 1280 px, min-width only. Everything is unlayered on
+  purpose, like the file it extends.
+*/
+
+/* ------------------------------------------------------------ one palette */
+
+/* "only": the browser must not derive a dark version of these colours (Chrome's and Android WebView's auto dark). */
+:root {
+  color-scheme: only light;
+}
+
+/* ----------------------------------------------------------------- tokens */
+
+.mp-page {
+  --mp-h2: clamp(2rem, 10vw, 3rem);
+  --mp-h3: clamp(1.5rem, 6.8vw, 2rem);
+  --mp-step: clamp(1.25rem, 5.4vw, 1.5rem);
+  --mp-lead: clamp(1.1875rem, 5.1vw, 1.3125rem);
+  --mp-body: 1.0625rem;
+  /* How far a slanted seam rises across the page's width. */
+  --mp-seam: clamp(1rem, 2.6vw, 3rem);
+}
+
+@media (min-width: 768px) {
+  .mp-page {
+    --mp-h2: clamp(2.75rem, 4.8vw, 4.75rem);
+    --mp-h3: clamp(1.75rem, 2.9vw, 2.75rem);
+    --mp-step: clamp(1.25rem, 1.6vw, 1.625rem);
+    --mp-lead: clamp(1.25rem, 1.5vw, 1.5rem);
+    --mp-body: clamp(1.0625rem, 1.15vw, 1.1875rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* A shorter logo strip than /automotive's, for pages that carry one. */
+  .mp-page {
+    --brands-h: 104px;
+  }
+}
+
+/* ------------------------------------------------------------------- type */
+
+.mp-page .mp-h2,
+.mp-page .mp-h3,
+.mp-page .mp-display {
+  margin: 0;
+  /* A long word never runs past its column when a visitor has raised the text size. */
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.mp-page .mp-h2 {
+  font-size: var(--mp-h2);
+  line-height: 0.95;
+}
+
+.mp-page .mp-h3 {
+  font-size: var(--mp-h3);
+  line-height: 0.98;
+}
+
+.mp-page .mp-display {
+  font-size: clamp(3.25rem, 10vw, 7.5rem);
+  line-height: 0.9;
+}
+
+/* A title's line is its own block; the space between two lines keeps the words apart when read. */
+.mp-title-line {
+  display: block;
+}
+
+.mp-page .auto-lead {
+  margin: 0;
+  font-size: var(--mp-lead);
+  line-height: 1.45;
+}
+
+.mp-page .auto-body {
+  margin: 0;
+  font-size: var(--mp-body);
+  line-height: 1.6;
+}
+
+/*
+  Running text breaks inside a word only when the word cannot fit its column at
+  all, which happens only when a visitor has raised the browser's default text
+  size (a 200 per cent root size in a narrow column).
+*/
+.mp-page .auto-lead,
+.mp-page .auto-body {
+  overflow-wrap: break-word;
+}
+
+.mp-page .auto-step-name {
+  font-size: var(--mp-step);
+}
+
+.mp-hero .auto-video-icon {
+  right: 0.875rem;
+  bottom: 0.875rem;
+}
+
+/* The cut letters behind the type, each layer moved by the pointer (src/lib/money-page-motion.ts). */
+.mp-hero-letters {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mp-hero-letters > div {
+  position: absolute;
+  inset: 0;
+}
+
+/*
+  Screens: the headline and the paragraph at the left, resting on the foot of the
+  first screen; the film at the right, as tall as the first screen allows above
+  the logo strip (never wider than 46 per cent), flush with the top, the right
+  edge and the strip. Its left edge leans like the logo's tick.
+*/
+@media (min-width: 1024px) {
+  .mp-hero {
+    --mp-film-w: min(calc((100svh - var(--brands-h)) * 0.75), 46vw);
+    --mp-slant: clamp(3rem, 6vw, 7.5rem);
+  }
+}
+
+/* ---------------------------------------------------------------- letters */
+
+/*
+  The mark's cut letters (the site's fragments and their drift): two behind the
+  opening, then one where a section leaves a corner free. The page clips sideways;
+  the sections do not, so the pixel a seam paints over the section above is never
+  cut.
+*/
+.mp-letter {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  height: auto;
+  color: var(--color-paper);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.mp-page .auto-section > .auto-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.mp-letter--hero-a {
+  top: 3%;
+  right: -10vw;
+  width: 46vw;
+  opacity: 0.08;
+}
+
+.mp-letter--hero-b {
+  top: 1.75rem;
+  right: 42vw;
+  width: 11vw;
+  color: var(--color-signal);
+  opacity: 0.55;
+}
+
+.mp-letter--wwd,
+.mp-letter--about {
+  color: var(--color-ink);
+}
+
+.mp-letter--wwd {
+  top: 2.5rem;
+  right: -10vw;
+  width: 34vw;
+  opacity: 0.05;
+}
+
+.mp-letter--about {
+  top: 2rem;
+  right: -9vw;
+  width: 32vw;
+  opacity: 0.05;
+}
+
+.mp-letter--process-a {
+  top: 2.5rem;
+  right: -4vw;
+  width: 24vw;
+  color: var(--color-signal);
+  opacity: 0.14;
+}
+
+.mp-letter--contact-a {
+  bottom: 4%;
+  left: -16vw;
+  width: 46vw;
+  opacity: 0.07;
+}
+
+.mp-letter--contact-b {
+  top: 2.5rem;
+  right: -9vw;
+  width: 30vw;
+  color: var(--color-signal);
+  opacity: 0.14;
+}
+
+@media (min-width: 768px) {
+  /* Tablets: the large letter takes the free corner under the paragraph. */
+  .mp-hero-letters .mp-letter--hero-a {
+    top: auto;
+    right: auto;
+    bottom: 3%;
+    left: 2vw;
+    width: 36vw;
+  }
+
+  .mp-hero-letters .mp-letter--hero-b {
+    top: 2rem;
+    left: 40vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mp-hero-letters .mp-letter--hero-a {
+    top: 13%;
+    bottom: auto;
+    left: 24vw;
+    width: 23vw;
+    opacity: 0.085;
+  }
+
+  .mp-hero-letters .mp-letter--hero-b {
+    top: 2.5rem;
+    left: 27vw;
+  }
+}
+
+@media (min-width: 768px) {
+  .mp-letter--hero-b {
+    right: auto;
+    width: 8vw;
+    opacity: 0.55;
+  }
+
+  .mp-letter--wwd {
+    top: 3rem;
+    right: -5vw;
+    width: 16vw;
+  }
+
+  .mp-letter--about {
+    top: 1.5rem;
+    right: -6vw;
+    width: 18vw;
+  }
+
+  .mp-letter--process-a {
+    top: 3rem;
+    right: 5vw;
+    width: 11vw;
+  }
+
+  .mp-letter--contact-a {
+    top: auto;
+    bottom: 5%;
+    left: -4vw;
+    width: 22vw;
+  }
+
+  .mp-letter--contact-b {
+    top: 3rem;
+    right: 12vw;
+    width: 12vw;
+  }
+}
+
+/* ----------------------------------------------------------- what we do */
+
+/*
+  The heading and the introduction on one line, then the three offers as editorial
+  rows: the name set large, in two lines, beside its paragraph. Phones: one
+  column, compact.
+*/
+.mp-wwd {
+  padding-block: calc(var(--pad) * 0.75) calc(var(--pad) * 0.65);
+}
+
+.mp-offers {
+  margin: clamp(1.5rem, 4vw, 3.25rem) 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--hair);
+  list-style: none;
+}
+
+.mp-offer {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.625rem;
+  padding-block: 1.25rem 1.375rem;
+  border-top: 1px solid var(--hair);
+}
+
+/* The logo's signal tick on the rule; it is drawn as the row comes in and grows under the pointer. */
+.mp-offer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 5.5rem;
+  height: 3px;
+  background: var(--color-signal);
+  transform: skewX(-22deg) scaleX(calc(var(--tick) * 0.5));
+  transform-origin: 0 50%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mp-page .mp-offer .auto-body {
+  max-width: 56ch;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.mp-page .mp-offer .mp-h3 {
+  transition: color 0.25s ease;
+}
+
+@media (min-width: 600px) {
+  .mp-page .mp-offer .auto-body {
+    font-size: var(--mp-body);
+    line-height: 1.6;
+  }
+}
+
+@media (min-width: 768px) {
+
+  .mp-offer {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+    padding-block: clamp(1.5rem, 2.4vw, 2.25rem);
+  }
+
+  .mp-offer > h3 {
+    grid-column: 1 / span 6;
+  }
+
+  .mp-offer > p {
+    grid-column: 7 / -1;
+    padding-top: 0.2rem;
+  }
+}
+
+.mp-project {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.25rem;
+}
+
+.mp-project--ruled {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--hair);
+}
+
+.mp-project--ruled::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 2.75rem;
+  height: 3px;
+  background: var(--color-signal);
+  transform: skewX(-22deg);
+}
+
+.mp-project-copy {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.mp-page .mp-project-copy .auto-lead {
+  max-width: 34em;
+}
+
+.mp-page .mp-project-copy .auto-body {
+  max-width: 60ch;
+}
+
+/* The drawn arrow of this page's links: the size and colour of the text around it. */
+.mp-arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.25;
+  vertical-align: -0.125em;
+}
+
+.mp-project-film {
+  min-width: 0;
+  margin-top: 0.5rem;
+}
+
+/* The wall's film runs edge to edge on a phone. */
+.mp-project--wall > .mp-project-film {
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+@media (min-width: 768px) {
+  .mp-project {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .mp-project--wall > h2 {
+    grid-column: 1 / span 6;
+  }
+
+  .mp-project--wall > .mp-project-copy {
+    grid-column: 7 / -1;
+  }
+
+  .mp-project--wall > .mp-project-film {
+    grid-column: 1 / -1;
+    margin: clamp(0.5rem, 1.5vw, 1.25rem) 0 0;
+  }
+}
+
+/*
+  Screens only: a project's wide film takes eight columns, at the left of its
+  words.
+*/
+@media (min-width: 1024px) {
+
+  .mp-project--wall {
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+
+  .mp-project--wall > h2 {
+    grid-column: 9 / -1;
+    grid-row: 2;
+  }
+
+  .mp-project--wall > .mp-project-copy {
+    grid-column: 9 / -1;
+    grid-row: 3;
+  }
+
+  .mp-project--wall > .mp-project-film {
+    grid-column: 1 / span 8;
+    grid-row: 1 / -1;
+    align-self: center;
+    width: min(100%, calc(56svh * 16 / 9));
+    margin: 0;
+  }
+}
+
+/* ------------------------------------------------- studio, budget, process */
+
+/*
+  The process stands on the soft surface, so it never shares one with its neighbours.
+*/
+.mp-process {
+  background: var(--surface-soft);
+}
+
+.mp-process {
+  padding-block: calc(var(--pad) * 0.9);
+}
+
+/* Where the studio is, set off by the slanted signal tick. */
+.mp-about-place {
+  position: relative;
+  margin: 0.5rem 0 0;
+  padding-left: 2rem;
+  font-family: var(--font-body);
+  font-size: var(--mp-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.mp-about-place::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 1.25rem;
+  height: 3px;
+  background: var(--color-signal);
+  transform: skewX(-22deg);
+}
+
+/* ------------------------------------------------------------ how we work */
+
+/*
+  A sequence of steps. Each step's rule fills with the signal colour as it
+  crosses the screen (`--p`, 0 to 100, moved by the script), and with no gap
+  between the columns the rules join into one line running from the brief to the
+  production. The numerals are large and outlined and fill with a slanted wipe
+  that a signal slash leads: the same figure drawn again from `data-n`, clipped,
+  its edge leaning at the angle of the tick (0.4 em over the figure's height).
+  Without the script, or under reduced motion, `--p` stays at 100: rules and
+  figures are filled.
+*/
+.mp-process .auto-process-layout {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.mp-process .auto-steps {
+  margin-top: clamp(1.75rem, 3.5vw, 3rem);
+  border-bottom: 0;
+  column-gap: 0;
+  row-gap: 1.75rem;
+}
+
+/* Phones: the numeral stands in a narrow column beside the step's name and text, so the words lead. */
+.mp-process .auto-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  align-content: start;
+  padding: 1.5rem 0 0;
+  border-top: 0;
+}
+
+.mp-process .auto-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--hair);
+}
+
+.mp-process .auto-step::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-signal);
+  transform: scaleX(calc(var(--p) / 100));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.mp-process .auto-step-n {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: block;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 2.9rem;
+  font-weight: 610;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  color: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-ink) 62%, transparent);
+}
+
+.mp-process .auto-step-name {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mp-page .mp-process .auto-step .auto-body {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0.5rem;
+}
+
+/* The fill: the figure again, cut by the slanted wipe. */
+.mp-process .auto-step-n::after {
+  content: attr(data-n);
+  content: attr(data-n) / "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color-ink);
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+  transition: color 0.4s ease;
+  clip-path: polygon(
+    -0.06em -0.1em,
+    calc(var(--p) * 1% + var(--p) * 0.004em - 0.02em) -0.1em,
+    calc(var(--p) * 1% + var(--p) * 0.004em - 0.42em) calc(100% + 0.1em),
+    -0.06em calc(100% + 0.1em)
+  );
+}
+
+/* The signal slash on the wipe's edge: nothing at the start, the figure's punctuation at the end. */
+.mp-process .auto-step-n::before {
+  content: "";
+  position: absolute;
+  top: -0.04em;
+  bottom: -0.04em;
+  left: calc(var(--p) * 1% + var(--p) * 0.004em - 0.255em);
+  width: 0.07em;
+  background: var(--color-signal);
+  opacity: calc(var(--p) / 6);
+  transform: skewX(-22deg);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .mp-process .auto-step {
+    display: block;
+    padding: 1.5rem var(--gap) 0 0;
+  }
+
+  .mp-process .auto-step::after {
+    height: 3px;
+  }
+
+  .mp-process .auto-step-n {
+    margin-bottom: clamp(0.875rem, 1.5vw, 1.25rem);
+    font-size: clamp(3.25rem, 4.6vw, 5rem);
+  }
+
+  .mp-page .mp-process .auto-step .auto-body {
+    margin-top: 0.75rem;
+  }
+}
+
+/* Four across only where each column keeps a readable measure; below that, two rows of two. */
+@media (min-width: 1024px) {
+  .mp-process .auto-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.25rem;
+  }
+
+  .mp-page .mp-process .auto-step .auto-body {
+    max-width: 46ch;
+  }
+}
+
+@media (min-width: 1280px) {
+  .mp-process .auto-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .mp-page .mp-process .auto-step .auto-body {
+    max-width: 34ch;
+  }
+}
+
+/* ---------------------------------------------------------------- contact */
+
+/* The close: the second large headline of the page, then the invitation and the two direct routes. */
+.mp-contact {
+  padding-block: calc(var(--pad) * 0.95);
+}
+
+.mp-contact .auto-contact-layout {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* The number and the address each stay on one line, down to a 320 px screen. */
+.mp-contact .auto-contact-value {
+  font-size: clamp(1.25rem, 6vw, 2.4rem);
+}
+
+/* The label over the two direct routes. */
+.mp-contact-cta {
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .mp-contact .auto-contact-value {
+    font-size: clamp(1.5rem, 2.7vw, 3.1rem);
+  }
+
+  .mp-contact .auto-contact-layout {
+    align-items: start;
+  }
+
+  .mp-contact .auto-contact-ask {
+    grid-column: 1 / span 4;
+  }
+
+  .mp-contact .auto-contact-routes {
+    grid-column: 6 / -1;
+  }
+}
+
+/* ------------------------------------------------------------------- cuts */
+
+/*
+  A slanted wipe from the left, at the angle of the signal tick, once, as a
+  heading enters (src/lib/money-page-motion.ts). The clip is drawn from
+  `--cut` (0: nothing, 1: everything, and more room than the box so no glyph is
+  ever trimmed once it is open). Where `@property` is unknown the clip is dropped.
+*/
+@property --cut {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* An offer's tick: 0 to 1 once, as its row comes in (the script); 1 without it. */
+@property --tick {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* `--p` is read by the step's rule and its numeral's two pseudo-elements, so it is inherited. */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 100;
+}
+
+[data-mp-cut],
+[data-mp-cut-in] {
+  clip-path: polygon(
+    -0.05em -0.12em,
+    calc(var(--cut) * (100% + 0.65em) - 0.05em) -0.12em,
+    calc(var(--cut) * (100% + 0.65em) - 0.45em) calc(100% + 0.2em),
+    -0.05em calc(100% + 0.2em)
+  );
+}
+
+/* The entrance of the opening headline: its lines, one after the other, once, on load. */
+@keyframes mp-cut-in {
+  from {
+    --cut: 0;
+    transform: translateX(-0.12em);
+  }
+
+  to {
+    --cut: 1;
+    transform: none;
+  }
+}
+
+[data-mp-cut-in] {
+  animation: mp-cut-in 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+}
+
+/* ------------------------------------------------------------------ seams */
+
+/*
+  The seam between two sections is cut at a slant, like the fracture of the logo
+  (rising to the right, the angle of the signal tick), not ruled across: the
+  section below paints a wedge of the surface above it over its own padding.
+*/
+.mp-wwd::before,
+.mp-process::before,
+.mp-contact::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: calc(var(--mp-seam) + 1px);
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.mp-wwd::before {
+  background: var(--color-ink);
+}
+
+.mp-process::before {
+  background: var(--color-paper);
+}
+
+.mp-contact::before {
+  background: var(--surface-soft);
+}
+
+@media (hover: hover) {
+
+  .mp-offer:hover::before {
+    transform: skewX(-22deg) scaleX(1);
+  }
+
+  .mp-page .mp-offer:hover .mp-h3 {
+    color: var(--color-clay);
+  }
+
+  .mp-process .auto-step:hover .auto-step-n::after {
+    color: var(--color-signal);
+  }
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+/*
+  The call to action: a plain flat button, the signal arrow after the words. On the
+  ink it is paper (it empties to a ghost on hover); `--ink` is its twin for the light
+  surfaces and `--lg` the one the page closes on.
+*/
+.mp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.25rem;
+  padding: 0.875rem 1.375rem;
+  border: 1px solid var(--color-paper-bright);
+  background: var(--color-paper-bright);
+  color: var(--color-ink);
+  font-family: var(--font-notation);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.mp-btn-arrow {
+  display: inline-flex;
+  color: var(--color-signal);
+  transition: transform 0.22s cubic-bezier(0.32, 0, 0.2, 1);
+}
+
+.mp-btn .mp-arrow {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.mp-btn:hover {
+  background: transparent;
+  color: var(--color-paper-bright);
+}
+
+.mp-btn:hover .mp-btn-arrow {
+  transform: translateX(3px);
+}
+
+.mp-btn--ink {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper-bright);
+}
+
+.mp-btn--ink:hover {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.mp-btn--lg {
+  min-height: 3.75rem;
+  padding-inline: 1.75rem;
+  font-size: 0.875rem;
+}
+
+/*
+  The primary button in the site's accent: the signal colour, taken a step towards
+  the ink so the paper type on it keeps a contrast of 4.8:1 (the pure signal gives
+  4.2:1). On hover it turns to paper with ink type. `--mp-accent` is on :root because
+  the layer the button grows into (`.mp-grow`, src/lib/money-page-cta-grow.ts) is
+  appended to the body, outside the page.
+*/
+:root {
+  --mp-accent: color-mix(in srgb, var(--color-signal) 86%, var(--color-ink));
+}
+
+.mp-btn--accent {
+  border-color: var(--mp-accent);
+  background: var(--mp-accent);
+  color: var(--color-paper-bright);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.mp-btn--accent .mp-btn-arrow {
+  color: var(--color-paper-bright);
+}
+
+.mp-btn--accent:hover,
+.mp-btn--accent:focus-visible {
+  border-color: var(--color-paper-bright);
+  background: var(--color-paper-bright);
+  color: var(--color-ink);
+}
+
+.mp-btn--accent:hover .mp-btn-arrow,
+.mp-btn--accent:focus-visible .mp-btn-arrow {
+  color: var(--mp-accent);
+}
+
+/* The button's own colour, growing until it fills the screen before the brief opens over it. */
+.mp-grow {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--mp-accent);
+}
+
+/* The narrowest phones: the label keeps to one line. */
+@media (max-width: 359px) {
+  .mp-btn,
+  .mp-btn--lg {
+    gap: 0.625rem;
+    padding-inline: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* An inline link inside running text: underlined with the signal colour. */
+.mp-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  transition: color 0.2s ease;
+}
+
+.mp-link:hover {
+  color: var(--color-clay);
+}
+
+/* ------------------------------------------------------------ disclosures */
+
+/*
+  Rows that open: native `<details>`, so no script, keyboard and screen reader
+  support for free, and every word is in the HTML whether or not it is open (and
+  all of it is open without CSS). The summary is the row's name (anything: a title,
+  a title and a sentence), the plus at its end folds into a minus, and the logo's
+  signal tick is drawn on the row's rule when it is open or under the pointer.
+  Put `name="..."` on a group of them and the browser keeps one open at a time.
+  Used for a list of sectors and for the questions.
+*/
+.mp-disclosures {
+  border-bottom: 1px solid var(--hair);
+}
+
+.mp-disclosure {
+  position: relative;
+  border-top: 1px solid var(--hair);
+}
+
+.mp-disclosure > summary {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mp-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mp-disclosure > summary:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+.mp-disclosure::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 5.5rem;
+  height: 3px;
+  background: var(--color-signal);
+  transform: skewX(-22deg) scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mp-disclosure[open]::before {
+  transform: skewX(-22deg) scaleX(1);
+}
+
+.mp-disclosure--compact::before {
+  width: 2.75rem;
+}
+
+/* A plus that turns into a minus: two strokes, the vertical one folding away when open. */
+.mp-disclosure-icon {
+  position: relative;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mp-disclosure-icon::before,
+.mp-disclosure-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-signal);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mp-disclosure-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.mp-disclosure[open] .mp-disclosure-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* What opens arrives a few pixels higher and settles (not a height animation: nothing below it jumps). */
+@keyframes mp-disclosure-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mp-disclosure[open] > summary ~ * {
+  animation: mp-disclosure-open 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (hover: hover) {
+  .mp-disclosure:hover::before {
+    transform: skewX(-22deg) scaleX(1);
+  }
+
+  .mp-disclosure > summary:hover .mp-h3,
+  .mp-disclosure > summary:hover h3 {
+    color: var(--color-clay);
+  }
+}
+
+/* ----------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mp-cut-in] {
+    animation: none;
+  }
+
+  .mp-offer::before,
+  .mp-page .mp-offer .mp-h3,
+  .mp-process .auto-step-n::after,
+  .mp-btn,
+  .mp-btn-arrow,
+  .mp-link,
+  .mp-disclosure::before,
+  .mp-disclosure-icon::before,
+  .mp-disclosure-icon::after {
+    transition: none;
+  }
+
+  .mp-disclosure[open] > summary ~ * {
+    animation: none;
+  }
+}

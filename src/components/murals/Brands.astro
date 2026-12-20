@@ -1,0 +1,44 @@
+---
+import type { ImageMetadata } from "astro";
+import { brands } from "@/content/murals";
+import bmwGroup from "@/assets/automotive-brands/bmw-group.webp";
+import louisVuitton from "@/assets/automotive-brands/louis-vuitton.webp";
+import jetour from "@/assets/automotive-brands/jetour.webp";
+import icaur from "@/assets/automotive-brands/icaur.webp";
+import binance from "@/assets/events-brands/binance.webp";
+import financeHouse from "@/assets/events-brands/finance-house.webp";
+
+/*
+  The strip of marks of /art-for-brands, under the first button: the same six marks
+  (the files of src/assets/automotive-brands and src/assets/events-brands, read by
+  name, never copied; every mark light on transparency, none ever redrawn), in one
+  quiet row on the ink (three then three below 768 px), no heading, no caption, no
+  card, no carousel. It is this page's own component and stylesheet rules
+  (`.murals-brands`, src/styles/murals.css): it reads nothing from the Art for Brands
+  page. Nothing here says what a brand commissioned. Majid Al Futtaim and Carrefour
+  are never shown (docs/ART-FOR-BRANDS-MEDIA.md).
+*/
+const logos: Record<(typeof brands.items)[number]["id"], ImageMetadata> = {
+  "bmw-group": bmwGroup,
+  "louis-vuitton": louisVuitton,
+  "finance-house": financeHouse,
+  binance,
+  jetour,
+  icaur
+};
+---
+
+<section class="murals-brands surface-dark" aria-label={brands.ariaLabel}>
+  <div class="auto-wrap">
+    <ul class="murals-brands-list" role="list">
+      {brands.items.map((brand) => {
+        const logo = logos[brand.id];
+        return (
+          <li class={`murals-brand murals-brand--${brand.id}`}>
+            <img src={logo.src} width={logo.width} height={logo.height} alt={brand.alt} loading="lazy" decoding="async" />
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

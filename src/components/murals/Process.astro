@@ -1,0 +1,56 @@
+---
+import { process } from "@/content/murals";
+import ImpactFragment from "../ImpactFragment.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  "Our process": the owner's four steps, set high on the page, right after the work
+  and the studio's introduction, so a buyer knows how a commission runs before the
+  detail by sector. It is /art-for-brands' ledger made touchable: a large outlined
+  numeral that fills through the slanted wipe, a rule that fills with the signal
+  colour, a name and its sentence.
+
+    - Screens: four columns on the ink; the step in turn is wider and carries its
+      sentence, the others stay as a numeral and a name. The rules of the steps
+      already passed stay filled, so the progression from the first conversation
+      to the handover reads as one line.
+    - Phones and tablets: a short list, each step a row (numeral, name, a small
+      plus); one row is open at a time.
+    - It starts by showing the four steps once, a step each 1.2 seconds, then rests
+      on the first; any touch, click or key press ends that. Nothing moves for a
+      visitor who prefers reduced motion (src/lib/money-page-stepper.ts).
+
+  Without the script everything is simply there: four numerals, four names, four
+  sentences. With it each name becomes a real button (aria-expanded, aria-controls)
+  and the sentence a labelled region, so a screen reader and the keyboard get the
+  usual accordion. The text is always in the HTML.
+*/
+---
+
+<section class="auto-section murals-process surface-dark" aria-labelledby="murals-process-title" data-from="paper">
+  <ImpactFragment fragment="08" drift={56} driftX={-24} rotate={8} class="mp-letter mp-letter--process-a" />
+  <div class="auto-wrap">
+    <h2 id="murals-process-title" class="headline-display mp-h2 murals-process-head" data-mp-cut>{process.headline}</h2>
+    <ol class="murals-stepper" role="list" data-mp-stepper>
+      {process.steps.map((step, index) => {
+        const n = String(index + 1).padStart(2, "0");
+        return (
+          <li class="murals-step" data-mp-step-item>
+            <h3 class="murals-step-title">
+              <span class="murals-step-head" data-mp-step-head>
+                <span class="murals-step-n" aria-hidden="true" data-n={n}>{n}</span>
+                <span class="murals-step-name">{step.title}</span>
+                <span class="murals-step-plus" aria-hidden="true"></span>
+              </span>
+            </h3>
+            <div class="murals-step-panel" data-mp-step-panel>
+              <div class="murals-step-panel-inner">
+                <p class="auto-body"><Tight text={step.body} /></p>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

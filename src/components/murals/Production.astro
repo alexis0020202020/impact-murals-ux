@@ -1,0 +1,44 @@
+---
+import { production, legacyAnchors } from "@/content/murals";
+import { requireMuralsMedia } from "@/lib/murals-media";
+import MoneyMedia from "../money-page/MoneyMedia.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  "Planning mural production in the UAE": the three things a project team asks
+  before commissioning (the surface, the materials and the finished environment,
+  an active site). The title and the studio's own film of a painter on a lifting
+  platform stand at the left (a still until it scrolls into view; it claims no
+  project: it is the studio's footage, shown for the height and the access it implies), the three practical
+  blocks at the right, each a name over its first paragraph in full tone and the
+  second one set back. It is a practical section, so it reads like one: type and
+  hairlines only.
+*/
+const media = await requireMuralsMedia("ON_SITE");
+---
+
+<section class="auto-section murals-production" aria-labelledby="murals-production-title" data-from="ink">
+  <div class="auto-wrap">
+    <div class="murals-production-layout">
+      <div class="murals-production-side">
+        <h2 id="murals-production-title" class="headline-display mp-h2" data-mp-cut>{production.headline}</h2>
+        <div class="murals-production-media" data-auto-reveal>
+          <div data-auto-scale>
+            <MoneyMedia media={media} mediaSlot="ON_SITE" alt={production.alt} sizes="(min-width: 1024px) 28vw, (min-width: 768px) 34vw, 80vw" />
+          </div>
+        </div>
+      </div>
+
+      <ul class="murals-production-list" role="list">
+        {production.items.map((item, index) => (
+          <li class="murals-production-item" id={index === production.items.length - 1 ? legacyAnchors.production : undefined} data-auto-reveal>
+            <h3 class="auto-step-name">{item.title}</h3>
+            <div class="murals-production-copy">
+              {item.body.map((paragraph, at) => <p class:list={["auto-body", at > 0 && "murals-more"]}><Tight text={paragraph} /></p>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

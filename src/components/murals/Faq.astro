@@ -1,0 +1,34 @@
+---
+import { faq } from "@/content/murals";
+import Rich from "./Rich.astro";
+
+/*
+  Frequently asked questions as native disclosures: no script, keyboard and screen
+  reader support for free, and every answer is in the HTML whether or not it is
+  open. The question is the heading (an h3 inside the summary, which HTML allows),
+  so the page's outline lists them. They answer what a buyer asks by name: price,
+  concept, supplied designs, time, working in an open venue, materials, wall
+  preparation, care, climate, panels, repeats, usage rights and reach. A link inside
+  an answer (the large-scale service) is a real anchor.
+*/
+---
+
+<section class="auto-section murals-faq" aria-labelledby="murals-faq-title" data-from="soft">
+  <div class="auto-wrap">
+    <div class="murals-faq-layout">
+      <h2 id="murals-faq-title" class="headline-display mp-h2 murals-faq-head" data-mp-cut>{faq.headline}</h2>
+
+      <div class="mp-disclosures murals-faq-list">
+        {faq.items.map((item) => (
+          <details class="mp-disclosure mp-disclosure--compact">
+            <summary>
+              <h3 class="murals-faq-q">{item.q}</h3>
+              <span class="mp-disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <p class="auto-body murals-faq-answer"><Rich text={item.a} /></p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

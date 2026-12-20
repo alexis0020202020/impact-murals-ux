@@ -1,0 +1,17 @@
+---
+/**
+ * The one drawn arrow of the money pages' links. The typed arrows of the sister
+ * pages are not in the brand fonts and came out as empty boxes in some browsers,
+ * so these pages draw them: it takes the size and colour of the text around it and
+ * is hidden from assistive technology (the link's words say where it goes).
+ */
+interface Props {
+  /** "out": up and right (leaves the page). "on": straight ahead. */
+  direction?: "out" | "on";
+}
+
+const { direction = "on" } = Astro.props;
+const path = direction === "out" ? "M6 18 18 6M8 6h10v10" : "M4 12h15M13 6l6 6-6 6";
+---
+
+<svg class="mp-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={path} /></svg>

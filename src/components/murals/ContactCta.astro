@@ -1,0 +1,58 @@
+---
+import { contact, CTA_PRIMARY, muralsSeo } from "@/content/murals";
+import { global } from "@/content/global";
+import Arrow from "../money-page/Arrow.astro";
+import ImpactFragment from "../ImpactFragment.astro";
+import Tight from "../automotive/Tight.astro";
+import BriefCta from "../brief/BriefCta.astro";
+
+/*
+  The close, on the ink: the heading across the width, then the invitation with its
+  five-point checklist at the left (what makes a first message useful) and, at the
+  right, the page's main action: the project brief, opened with murals already
+  chosen (a plain link to it without script), and the two direct routes as large
+  ruled lines of type. Email and WhatsApp are read from src/content/global.ts, never
+  written here.
+*/
+---
+
+<section id={contact.id} class="auto-section auto-contact mp-contact murals-contact surface-dark" aria-labelledby="murals-contact-title" data-from="soft">
+  <ImpactFragment fragment="11" drift={72} driftX={-20} rotate={-7} class="mp-letter mp-letter--contact-a" />
+  <ImpactFragment fragment="09" drift={46} driftX={26} rotate={10} class="mp-letter mp-letter--contact-b" />
+  <div class="auto-wrap">
+    <h2 id="murals-contact-title" class="headline-display mp-display murals-contact-title" data-mp-cut>{contact.headline}</h2>
+    <div class="auto-contact-layout">
+      <div class="auto-contact-ask" data-auto-reveal>
+        <p class="auto-lead"><Tight text={contact.lead} /></p>
+        <p class="auto-body murals-contact-intro"><Tight text={contact.listIntro} /></p>
+        <ul class="murals-checklist" role="list">
+          {contact.list.map((entry) => <li><Tight text={entry} /></li>)}
+        </ul>
+      </div>
+
+      <div class="auto-contact-routes">
+        <p class="murals-contact-primary" data-auto-reveal>
+          <BriefCta service={muralsSeo.service} class="mp-btn mp-btn--lg mp-btn--accent" data-track="murals_cta_final">
+            <span>{CTA_PRIMARY}</span><span class="mp-btn-arrow" aria-hidden="true"><Arrow /></span>
+          </BriefCta>
+        </p>
+        <ul class="auto-contact-list" role="list" data-auto-reveal>
+          <li>
+            <a href={`mailto:${global.contact.email}`} class="auto-contact-row" data-track="murals_email_click">
+              <span class="auto-contact-label">{contact.email}</span>{" "}
+              <span class="auto-contact-value">{global.contact.email}</span>
+              <span class="auto-contact-arrow" aria-hidden="true"><Arrow direction="out" /></span>
+            </a>
+          </li>
+          <li>
+            <a href={global.contact.whatsapp} target="_blank" rel="noopener noreferrer" class="auto-contact-row" data-track="murals_whatsapp_click">
+              <span class="auto-contact-label">{contact.whatsapp}</span>{" "}
+              <span class="auto-contact-value">{global.contact.phoneDisplay}</span>
+              <span class="auto-contact-arrow" aria-hidden="true"><Arrow direction="out" /></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

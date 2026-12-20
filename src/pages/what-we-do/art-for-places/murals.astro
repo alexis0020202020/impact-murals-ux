@@ -1,0 +1,147 @@
+---
+/**
+ * /what-we-do/art-for-places/murals: the commercial murals page, the first
+ * "master page" of the SEO plan.
+ *
+ * It keeps the page's address, its place in the route registry (so its
+ * breadcrumb trail, its sitemap entry, its canonical and the links the Art for
+ * Places hub and the guides send to it are unchanged) and it is INDEXED: nothing
+ * here asks for `noindex`. It is the generic capability template
+ * (src/pages/what-we-do/[offer]/[capability].astro) that no longer renders it;
+ * that file leaves this one capability out of its paths.
+ *
+ * Presentation is the shared money page base (src/styles/money-page.css,
+ * src/lib/money-page-motion.ts, src/components/money-page/: cut letters, slanted
+ * wipes and seams, the drawn arrow, the buttons, the rows that open, the media frame)
+ * composed in src/components/murals/ and src/styles/murals.css for what this page
+ * needs. It reads nothing from the Art for Brands page, which is untouched and stays
+ * unlisted.
+ *
+ * Unlike the outreach pages this one keeps the site's header, footer and
+ * breadcrumb: it is part of the site's architecture. The visible trail stands at the
+ * foot of the page (above the footer), not above the opening, so the film starts
+ * right under the header; its BreadcrumbList data is unchanged.
+ *
+ * Reading order, and what each part is for (the page is a sales page: what a buyer
+ * needs first comes first, the detail opens when it is asked for):
+ *   1. the opening: the studio's film with the headline and the promise laid over it (ink)
+ *   2. the first call to action (the brief button, two quiet routes) and the strip of marks (ink)
+ *   3. the studio and "Mural design" (paper)
+ *   4. our process: four steps, touchable (ink)
+ *   5. where we paint: six sectors, the detail opens under each, its title over a photograph (soft)
+ *   6. mural styles and painting techniques, with the studio's Art for Brands film (paper)
+ *   7. working with your creative and project teams, with the middle call to action (ink)
+ *   8. planning production in the UAE, with the studio's film of a lifting platform (soft)
+ *   9. Dubai, Abu Dhabi and the wider GCC (ink)
+ *  10. pricing and timing (soft)
+ *  11. the questions, as disclosures (paper)
+ *  12. related guides (soft), then the close with the brief and the direct routes (ink)
+ * The copy is kept in src/content/murals.ts (docs/MURALS-MEDIA.md for the media).
+ *
+ * Internal links: everything the page linked to before is still linked (see
+ * docs/seo-geo/murals-links-after.md): the header, footer and breadcrumb come from
+ * the layout, the related guides from src/lib/capability-related.ts (the same rule
+ * as every capability page), and its calls to action open the project brief with
+ * `murals` already chosen (<BriefCta>, src/content/brief.ts).
+ */
+import "@/styles/automotive.css";
+import "@/styles/money-page.css";
+import "@/styles/murals.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import FragmentMotion from "@/components/FragmentMotion.astro";
+import Hero from "@/components/murals/Hero.astro";
+import Cta from "@/components/murals/Cta.astro";
+import Brands from "@/components/murals/Brands.astro";
+import Intro from "@/components/murals/Intro.astro";
+import Sectors from "@/components/murals/Sectors.astro";
+import Styles from "@/components/murals/Styles.astro";
+import Collaboration from "@/components/murals/Collaboration.astro";
+import Process from "@/components/murals/Process.astro";
+import Production from "@/components/murals/Production.astro";
+import Region from "@/components/murals/Region.astro";
+import Pricing from "@/components/murals/Pricing.astro";
+import Faq from "@/components/murals/Faq.astro";
+import Related from "@/components/murals/Related.astro";
+import ContactCta from "@/components/murals/ContactCta.astro";
+import { capabilities } from "@/content/capabilities";
+import { getOfferByKey } from "@/content/offers";
+import { global } from "@/content/global";
+import { related, muralsSeo } from "@/content/murals";
+import { seo } from "@/content/seo";
+import { breadcrumbsFor } from "@/lib/routes";
+import { relatedForCapability } from "@/lib/capability-related";
+import { toJsonLd } from "@/lib/json-ld";
+
+const capability = capabilities.find((entry) => entry.offerKey === "art-for-places" && entry.slug === "murals");
+if (!capability) throw new Error("[murals] The capability record art-for-places/murals is missing.");
+const offer = getOfferByKey(capability.offerKey)!;
+
+// The same address and canonical the page has always had (no trailing slash).
+const path = `/what-we-do/${offer.slug}/${capability.slug}`;
+const canonical = `${global.domain}${path}`;
+const trail = await breadcrumbsFor(path);
+const visibleRelatedGuides = await relatedForCapability(capability);
+
+/*
+  Service, truthful and complete only as far as the visible page goes: who provides
+  it (the site's own organisation), what it is and where. No price, rating, review,
+  guarantee, office or phone is claimed beyond what the page says. The organisation
+  and website entities are written by the layout for every page.
+*/
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Custom murals for commercial spaces",
+  serviceType: "Mural design and hand-painted murals",
+  description: muralsSeo.description,
+  url: canonical,
+  provider: { "@type": "Organization", name: seo.organization.name, url: seo.canonicalBase },
+  areaServed: [
+    { "@type": "City", name: "Dubai" },
+    { "@type": "City", name: "Abu Dhabi" },
+    { "@type": "Country", name: global.areaServed }
+  ]
+};
+---
+
+<BaseLayout title={muralsSeo.title} useTemplate={false} description={muralsSeo.description} canonical={canonical} colorScheme="only light">
+  <div class="auto-page mp-page murals-page">
+    <Hero />
+    <Cta />
+    <Brands />
+    <Intro />
+    <Process />
+    <Sectors />
+    <Styles />
+    <Collaboration />
+    <Production />
+    <Region />
+    <Pricing />
+    <Faq />
+    <Related heading={related.heading} intro={capability.relatedIntro} items={visibleRelatedGuides} />
+    <ContactCta />
+  </div>
+
+  {/* The trail (and its BreadcrumbList data) stays, at the foot of the page: above the opening it only pushed the film down. */}
+  <div class="murals-crumbs">
+    <Breadcrumbs trail={trail} currentLabel={capability.shortTitle} />
+  </div>
+
+  <script type="application/ld+json" set:html={toJsonLd(serviceSchema)} is:inline />
+  {/* The site's own drift of the cut letters, unchanged: the fragments behind the sections move as they scroll by. */}
+  <FragmentMotion />
+</BaseLayout>
+
+<script>
+  import { initAutomotiveVideo } from "@/lib/automotive-video";
+  import { initMoneyPageMotion } from "@/lib/money-page-motion";
+  import { initMoneyHeroVideo } from "@/lib/money-page-hero-video";
+  import { initCtaGrow } from "@/lib/money-page-cta-grow";
+  import { initMoneyStepper } from "@/lib/money-page-stepper";
+  initAutomotiveVideo(document);
+  initMoneyHeroVideo(document);
+  initMoneyPageMotion(document);
+  initCtaGrow(document);
+  initMoneyStepper(document);
+</script>

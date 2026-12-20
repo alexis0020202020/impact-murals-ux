@@ -1,0 +1,58 @@
+---
+import { pricing, CTA_PRIMARY, muralsSeo } from "@/content/murals";
+import Arrow from "../money-page/Arrow.astro";
+import Tight from "../automotive/Tight.astro";
+import BriefCta from "../brief/BriefCta.astro";
+
+/*
+  "Mural pricing and timing". The three questions a buyer asks, in the order they
+  ask them: what decides the cost (the five factors set as a ruled list beside the
+  explanation), how to work towards a budget and when to start (two short blocks
+  side by side), then the call to action. No figure, no range, no rate and no
+  threshold anywhere: the copy gives none and none is added.
+*/
+const { cost, budget, timing } = pricing;
+---
+
+<section class="auto-section murals-pricing" aria-labelledby="murals-pricing-title" data-from="ink">
+  <div class="auto-wrap">
+    <h2 id="murals-pricing-title" class="headline-display mp-h2 murals-pricing-head" data-mp-cut>{pricing.headline}</h2>
+
+    <div class="murals-cost" data-auto-reveal>
+      <div class="murals-cost-copy">
+        <h3 class="murals-q">{cost.title}</h3>
+        <p class="auto-lead"><Tight text={cost.body[0]} /></p>
+        <p class="auto-body"><Tight text={cost.body[1]} /></p>
+      </div>
+      <div class="murals-cost-factors">
+        <p class="auto-eyebrow">{cost.factorsIntro}</p>
+        <ul class="murals-factors" role="list">
+          {cost.factors.map((factor) => (
+            <li>
+              <strong>{factor.label}</strong>
+              <span><Tight text={factor.text} /></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="murals-notes">
+      <section class="murals-note" aria-labelledby="murals-budget-title" data-auto-reveal>
+        <h3 id="murals-budget-title" class="murals-q">{budget.title}</h3>
+        {budget.body.map((paragraph, index) => <p class:list={["auto-body", index === 0 && "murals-note-lead"]}><Tight text={paragraph} /></p>)}
+      </section>
+
+      <section class="murals-note" aria-labelledby="murals-timing-title" data-auto-reveal>
+        <h3 id="murals-timing-title" class="murals-q">{timing.title}</h3>
+        {timing.body.map((paragraph, index) => <p class:list={["auto-body", index === 0 && "murals-note-lead"]}><Tight text={paragraph} /></p>)}
+      </section>
+    </div>
+
+    <p class="murals-pricing-cta" data-auto-reveal>
+      <BriefCta service={muralsSeo.service} class="mp-btn mp-btn--ink" data-track="murals_cta_pricing">
+        <span>{CTA_PRIMARY}</span><span class="mp-btn-arrow" aria-hidden="true"><Arrow /></span>
+      </BriefCta>
+    </p>
+  </div>
+</section>

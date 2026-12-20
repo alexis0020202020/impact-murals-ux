@@ -1,0 +1,42 @@
+---
+import Arrow from "../money-page/Arrow.astro";
+
+/*
+  The page's related guides and insights, kept exactly as the page has always
+  produced them: the links come from the same computation as every other
+  capability page (src/lib/capability-related.ts: the page's own related pages, its
+  curated guides that are published, then the published guides of the same offer),
+  with the same wording and the same destinations. Only the presentation is the new
+  page's: a labelled list of ruled links.
+*/
+interface Props {
+  intro: string;
+  items: Array<{ title: string; href: string }>;
+  heading: string;
+}
+
+const { intro, items, heading } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="auto-section murals-related" aria-labelledby="murals-related-title" data-from="paper">
+    <div class="auto-wrap">
+      <div class="murals-related-layout">
+        <div class="murals-related-head">
+          <h2 id="murals-related-title" class="auto-eyebrow">{heading}</h2>
+          <p class="auto-body">{intro}</p>
+        </div>
+        <ul class="murals-related-list" role="list">
+          {items.map((item) => (
+            <li>
+              <a href={item.href} class="murals-related-link">
+                <span>{item.title}</span>
+                <span class="murals-related-arrow" aria-hidden="true"><Arrow direction="out" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}

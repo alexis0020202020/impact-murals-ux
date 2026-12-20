@@ -1,0 +1,43 @@
+---
+import { collaboration, CTA_BRIEF, muralsSeo, legacyAnchors } from "@/content/murals";
+import ImpactFragment from "../ImpactFragment.astro";
+import Arrow from "../money-page/Arrow.astro";
+import Tight from "../automotive/Tight.astro";
+import BriefCta from "../brief/BriefCta.astro";
+
+/*
+  "Working with your creative and project teams", on the ink: the three ways to
+  be brought in (from the start, alongside your designers, from approved artwork)
+  as three ruled columns, the three of them equal (they are not a sequence, so no
+  numeral), then the line on responsibilities and the page's middle call to
+  action, as the brief asks, right after the section that answers "how do we work
+  with you". The button is the same link as the opening's, to the brief with
+  murals already chosen.
+*/
+---
+
+<section id={legacyAnchors.collaboration} class="auto-section murals-collab surface-dark" aria-labelledby="murals-collab-title" data-from="paper">
+  <ImpactFragment fragment="08" drift={56} driftX={-24} rotate={8} class="mp-letter mp-letter--process-a" />
+  <div class="auto-wrap">
+    <div class="murals-collab-head">
+      <h2 id="murals-collab-title" class="headline-display mp-h2" data-mp-cut>{collaboration.headline}</h2>
+      <p class="auto-lead" data-auto-reveal><Tight text={collaboration.lead} /></p>
+    </div>
+
+    <ul class="murals-collab-list" role="list">
+      {collaboration.items.map((item) => (
+        <li class="murals-collab-item" data-auto-reveal>
+          <h3 class="auto-step-name">{item.title}</h3>
+          <p class="auto-body"><Tight text={item.body} /></p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="murals-collab-foot" data-auto-reveal>
+      <p class="auto-body"><Tight text={collaboration.closing} /></p>
+      <BriefCta service={muralsSeo.service} class="mp-btn" data-track="murals_cta_brief">
+        <span>{CTA_BRIEF}</span><span class="mp-btn-arrow" aria-hidden="true"><Arrow /></span>
+      </BriefCta>
+    </div>
+  </div>
+</section>

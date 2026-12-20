@@ -1,0 +1,37 @@
+---
+import { region } from "@/content/murals";
+import { requireMuralsMedia } from "@/lib/murals-media";
+import ImpactFragment from "../ImpactFragment.astro";
+import MoneyMedia from "../money-page/MoneyMedia.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  "Dubai, Abu Dhabi and the wider GCC": where the studio works, on the ink, in two
+  short paragraphs. The UAE is the service area and the rest of the region is
+  projects considered: the words keep that line, and so does the layout (a title and
+  its words, nothing that looks like a map of offices). Beside the words, the studio's
+  own Art for Places film (a painter on a scaffold at a large wall), shown for the
+  scale of the work and claiming no project or place: it plays only while it is on
+  screen, never for a visitor who prefers reduced motion (the poster stays).
+*/
+const [base, several] = region.body;
+const media = await requireMuralsMedia("REGION");
+---
+
+<section class="auto-section murals-region surface-dark" aria-labelledby="murals-region-title" data-from="paper">
+  <ImpactFragment fragment="11" drift={72} driftX={-20} rotate={-7} class="mp-letter mp-letter--contact-a" />
+  <div class="auto-wrap">
+    <div class="murals-region-layout">
+      <h2 id="murals-region-title" class="headline-display mp-h2 murals-region-head" data-mp-cut>{region.headline}</h2>
+      <div class="murals-region-copy" data-auto-reveal>
+        <p class="auto-lead"><Tight text={base} /></p>
+        <p class="auto-body"><Tight text={several} /></p>
+      </div>
+      <div class="murals-region-media" data-auto-reveal>
+        <div data-auto-scale>
+          <MoneyMedia media={media} mediaSlot="REGION" alt={region.alt} sizes="(min-width: 1024px) 26vw, (min-width: 768px) 34vw, 80vw" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

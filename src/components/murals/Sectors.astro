@@ -1,0 +1,62 @@
+---
+import { sectors, legacyAnchors } from "@/content/murals";
+import { requireMuralsMedia } from "@/lib/murals-media";
+import MoneyMedia from "../money-page/MoneyMedia.astro";
+import Rich from "./Rich.astro";
+import Tight from "../automotive/Tight.astro";
+
+/*
+  "Where we paint": six sectors as a list of rows that open. Each row shows what a
+  buyer scans for (the sector's name, large, and the one sentence that says what it
+  is); the paragraphs on how the artwork is composed for it open under it. They are
+  native disclosures: no script, keyboard and screen reader support for free, one
+  open at a time where the browser supports `name`, and every word is in the HTML
+  whether or not it is open (and all of it is open without CSS). The first row starts
+  open so the pattern is seen. No picture and no icon per sector. The two inline links
+  (branded murals, large-scale murals) are real anchors inside the paragraphs they
+  belong to.
+
+  The section's title stands over a photograph of the studio's lettering (two blue
+  eyes across a yellow wall): it is the page's pause for the work, and it takes no
+  room of its own (it was a panoramic band of its own before). A scrim of ink keeps
+  the title legible; the slanted seam of the section is drawn over the picture's top
+  and the picture's foot is cut at the same angle.
+*/
+const eyes = await requireMuralsMedia("BAND");
+---
+
+<section id={legacyAnchors.sectors} class="auto-section murals-sectors" aria-labelledby="murals-sectors-title" data-from="ink">
+  <div class="murals-sectors-top">
+    <div class="murals-sectors-eyes">
+      <MoneyMedia media={eyes} mediaSlot="BAND" alt="Two blue eyes with heavy black lashes and brows, set in blue and orange lettering across a yellow wall" sizes="100vw" />
+    </div>
+    <div class="murals-sectors-scrim" aria-hidden="true"></div>
+    <div class="auto-wrap">
+      <h2 id="murals-sectors-title" class="headline-display mp-h2 murals-sectors-head" data-mp-cut>{sectors.headline}</h2>
+    </div>
+  </div>
+
+  <div class="auto-wrap">
+    <div class="mp-disclosures murals-sector-list">
+      {sectors.items.map((sector, index) => (
+        <details class="mp-disclosure murals-sector" name="murals-sector" open={index === 0} data-auto-reveal>
+          <summary>
+            <h3 class="headline-display mp-h3 murals-sector-title">
+              {sector.lines.map((line, at) => (
+                <>
+                  <span class="mp-title-line">{line}</span>
+                  {at < sector.lines.length - 1 && " "}
+                </>
+              ))}
+            </h3>
+            <span class="murals-sector-lead"><Tight text={sector.lead} /></span>
+            <span class="mp-disclosure-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="murals-sector-body">
+            {sector.body.map((paragraph) => <p class="auto-body"><Rich text={paragraph} /></p>)}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
