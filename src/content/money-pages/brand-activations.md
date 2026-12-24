@@ -1,7 +1,7 @@
 ---
 id: brand-activations
 path: /what-we-do/art-for-brands/brand-activations
-title: Art-Led Brand Activations & Launches | Impact Murals
+title: Art-Led Brand Activations & Launches in Dubai | Impact Murals
 description: Artist-led creative direction and art production for brand activations, campaigns and product launches across Dubai, the UAE and the wider GCC.
 source: IMPACT_MURALS_EVENT_MONEY_PAGES_COPY_FINAL.md, page 4
 ---
