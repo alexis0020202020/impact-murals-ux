@@ -173,8 +173,13 @@ for (const file of files) {
   }
 
   if (!isStressBuild && /^\/(guides|insights)\/(?!page\/)./.test(route)) {
-    const article = html.match(/<article[\s>][\s\S]*<\/article>/)?.[0];
-    if (article && repeatsItsHeadings(article)) {
+    /* The written text only: the shared template keeps it in "editorial-body". */
+    const text =
+      html.match(/editorial-body"[^>]*>([\s\S]*?)<\/section>/)?.[1] ??
+      html.match(/<main[\s>][\s\S]*<\/main>/)?.[0];
+    if (!text) {
+      problems.push(`${route}: no written text found to check.`);
+    } else if (repeatsItsHeadings(text)) {
       problems.push(`${route}: template-filled text (sections keep repeating their own heading).`);
     }
   }
