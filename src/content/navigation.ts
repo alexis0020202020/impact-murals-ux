@@ -25,7 +25,9 @@ export const footerNavigation: Array<{ heading: string; items: NavigationItem[] 
     items: [
       { label: "What We Do", href: "/what-we-do" },
       { label: "Studio", href: "/studio" },
-      { label: "Start a project", href: "/discuss-a-project" }
+      { label: "Start a project", href: "/discuss-a-project" },
+      /* The only site-wide way to the GCC page and, through it, to the country pages. */
+      { label: "GCC projects", href: "/gcc" }
     ]
   },
   {
