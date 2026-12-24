@@ -834,7 +834,13 @@ The wider design team keeps control of the interior. We focus on the artwork and
       { title: "Commissioned Artwork for Commercial Interior Design Studios in the UAE", href: "https://impactmurals.ae/guides/commissioned-artwork-for-commercial-interior-design-studios-in-the-uae" },
       { title: "Commissioned Artwork for Private Clinics & Patient-Facing Healthcare Spaces in the UAE", href: "https://impactmurals.ae/guides/commissioned-artwork-for-private-clinics-patient-facing-healthcare-spaces-in-the-uae" },
       { title: "Commissioned Artwork for Fitness Chains in the UAE", href: "https://impactmurals.ae/guides/commissioned-artwork-for-fitness-chains-in-the-uae" },
-      { title: "Commissioned Artwork for Industrial Sites in the UAE", href: "https://impactmurals.ae/guides/commissioned-artwork-for-industrial-sites-in-the-uae" }
+      { title: "Commissioned Artwork for Industrial Sites in the UAE", href: "https://impactmurals.ae/guides/commissioned-artwork-for-industrial-sites-in-the-uae" },
+      { title: "Art for Banks & Financial Headquarters Dubai", href: "https://impactmurals.ae/guides/art-for-banks-and-financial-headquarters-dubai" },
+      { title: "Artwork for Private Members' Clubs UAE", href: "https://impactmurals.ae/guides/artwork-for-private-members-clubs-uae" },
+      { title: "Art for Spa & Wellness Environments Dubai", href: "https://impactmurals.ae/guides/art-for-spa-and-wellness-environments-dubai" },
+      { title: "Artwork for Serviced Apartments and Extended-Stay Residences UAE", href: "https://impactmurals.ae/guides/artwork-serviced-apartments-extended-stay-residences-uae" },
+      { title: "Art for Jewellery & Watch Boutiques Dubai", href: "https://impactmurals.ae/guides/art-for-jewellery-and-watch-boutiques-dubai" },
+      { title: "Artwork for Dental Clinic Waiting Areas UAE", href: "https://impactmurals.ae/guides/artwork-for-dental-clinic-waiting-areas-uae" }
     ],
     closingHeading: "COMMISSIONING ART FOR A SPACE?",
     closingBody:
@@ -911,7 +917,13 @@ In active fit-outs and operating venues across the UAE, this coordination can be
       { title: "Retail Murals in Dubai", href: "https://impactmurals.ae/guides/retail-murals-in-dubai" },
       { title: "School & Education Murals in Dubai", href: "https://impactmurals.ae/guides/school-and-education-murals-in-dubai" },
       { title: "Restaurant & Café Murals in Dubai", href: "https://impactmurals.ae/guides/restaurant-and-caf-murals-in-dubai" },
-      { title: "Murals for Interior Designers & Architects in Dubai", href: "https://impactmurals.ae/guides/murals-for-interior-designers-and-architects-in-dubai" }
+      { title: "Murals for Interior Designers & Architects in Dubai", href: "https://impactmurals.ae/guides/murals-for-interior-designers-and-architects-in-dubai" },
+      { title: "Healthcare Murals Dubai", href: "https://impactmurals.ae/guides/healthcare-murals-dubai" },
+      { title: "Developer Amenity Space Murals Dubai", href: "https://impactmurals.ae/guides/developer-amenity-space-murals-dubai" },
+      { title: "Residential Tower Common Area Murals Dubai", href: "https://impactmurals.ae/guides/residential-tower-common-area-murals-dubai" },
+      { title: "Coworking Space Murals Dubai", href: "https://impactmurals.ae/guides/coworking-space-murals-dubai" },
+      { title: "Food Hall & Food Court Murals Dubai", href: "https://impactmurals.ae/guides/food-hall-food-court-murals-dubai" },
+      { title: "Storefront Murals Dubai", href: "https://impactmurals.ae/guides/storefront-murals-dubai" }
     ],
     closingHeading: "PLANNING A MURAL FOR AN INTERIOR OR DEVELOPMENT?",
     closingBody:
@@ -999,7 +1011,13 @@ The process stays proportional to the complexity of the piece.`,
       { title: "Art Installations & Artistic Environments for Private Clinics & Patient-Facing Healthcare Spaces in the UAE", href: "https://impactmurals.ae/guides/art-installations-artistic-environments-for-private-clinics-patient-facing-healthcare-spaces-in-the-uae" },
       { title: "Art Installations & Artistic Environments for Residential Communities & Community Managers in the UAE", href: "https://impactmurals.ae/guides/art-installations-artistic-environments-for-residential-communities-community-managers-in-the-uae" },
       { title: "How to Decide Between a Mural, Painting and Art Installation", href: "https://impactmurals.ae/insights/how-to-decide-between-a-mural-painting-and-art-installation" },
-      { title: "How to Combine Murals, Canvas Art and Installations in One Interior", href: "https://impactmurals.ae/insights/how-to-combine-murals-canvas-art-and-installations-in-one-interior" }
+      { title: "How to Combine Murals, Canvas Art and Installations in One Interior", href: "https://impactmurals.ae/insights/how-to-combine-murals-canvas-art-and-installations-in-one-interior" },
+      { title: "Developer Amenity Space Murals Dubai", href: "https://impactmurals.ae/guides/developer-amenity-space-murals-dubai" },
+      { title: "Art for Corporate Campuses Dubai", href: "https://impactmurals.ae/guides/art-for-corporate-campuses-dubai" },
+      { title: "Family Entertainment Centre Murals Dubai", href: "https://impactmurals.ae/guides/family-entertainment-centre-murals-dubai" },
+      { title: "Healthcare Murals Dubai", href: "https://impactmurals.ae/guides/healthcare-murals-dubai" },
+      { title: "Food Hall & Food Court Murals Dubai", href: "https://impactmurals.ae/guides/food-hall-food-court-murals-dubai" },
+      { title: "Exhibition & Trade Show Murals UAE", href: "https://impactmurals.ae/guides/exhibition-trade-show-murals-uae" }
     ],
     closingHeading: "HAVE A SPACE THAT NEEDS A SITE-SPECIFIC ARTWORK?",
     closingBody:
@@ -1079,7 +1097,12 @@ Impact Murals can coordinate that artistic production as one programme, giving t
       { title: "Hospitality Art in Dubai", href: "https://impactmurals.ae/guides/hospitality-art-in-dubai" },
       { title: "Office Artwork & Workplace Art in Dubai", href: "https://impactmurals.ae/guides/office-artwork-and-workplace-art-in-dubai" },
       { title: "Art for Retail Environments in Dubai", href: "https://impactmurals.ae/guides/art-for-retail-environments-in-dubai" },
-      { title: "How to Combine Murals, Canvas Art and Installations in One Interior", href: "https://impactmurals.ae/insights/how-to-combine-murals-canvas-art-and-installations-in-one-interior" }
+      { title: "How to Combine Murals, Canvas Art and Installations in One Interior", href: "https://impactmurals.ae/insights/how-to-combine-murals-canvas-art-and-installations-in-one-interior" },
+      { title: "Artwork for Serviced Apartments and Extended-Stay Residences UAE", href: "https://impactmurals.ae/guides/artwork-serviced-apartments-extended-stay-residences-uae" },
+      { title: "Art for Spa & Wellness Environments Dubai", href: "https://impactmurals.ae/guides/art-for-spa-and-wellness-environments-dubai" },
+      { title: "Artwork for Co-Living and Build-to-Rent Developments UAE", href: "https://impactmurals.ae/guides/artwork-for-co-living-and-build-to-rent-developments-uae" },
+      { title: "Art for Corporate Campuses Dubai", href: "https://impactmurals.ae/guides/art-for-corporate-campuses-dubai" },
+      { title: "Artwork for Coffee Shop and Cafe Chains UAE", href: "https://impactmurals.ae/guides/artwork-for-coffee-shop-and-cafe-chains-uae" }
     ],
     closingHeading: "PLANNING ART ACROSS SEVERAL SPACES?",
     closingBody:
@@ -1167,7 +1190,13 @@ An early project brief is enough to start.`,
       { title: "Art & Murals for Fit-Out Companies in the UAE", href: "https://impactmurals.ae/guides/art-and-murals-for-fit-out-companies-in-the-uae" },
       { title: "Hospitality Art in Dubai", href: "https://impactmurals.ae/guides/hospitality-art-in-dubai" },
       { title: "Art for Real Estate Developers in Dubai", href: "https://impactmurals.ae/guides/art-for-real-estate-developers-in-dubai" },
-      { title: "Art Direction & Creative Development for Hotel Owners & Operators in the UAE", href: "https://impactmurals.ae/guides/art-direction-creative-development-for-hotel-owners-operators-in-the-uae" }
+      { title: "Art Direction & Creative Development for Hotel Owners & Operators in the UAE", href: "https://impactmurals.ae/guides/art-direction-creative-development-for-hotel-owners-operators-in-the-uae" },
+      { title: "Art Programmes for Coworking & Flexible Workspaces Dubai", href: "https://impactmurals.ae/guides/art-programmes-coworking-flexible-workspaces-dubai" },
+      { title: "Art for Corporate Campuses Dubai", href: "https://impactmurals.ae/guides/art-for-corporate-campuses-dubai" },
+      { title: "Artwork for Co-Living and Build-to-Rent Developments UAE", href: "https://impactmurals.ae/guides/artwork-for-co-living-and-build-to-rent-developments-uae" },
+      { title: "How to Compare Mural Quotations from Different Artists", href: "https://impactmurals.ae/insights/how-to-compare-mural-quotations-from-different-artists" },
+      { title: "What Happens to Artwork When a Space Changes Operator or Tenant?", href: "https://impactmurals.ae/insights/what-happens-to-artwork-when-a-space-changes-operator-or-tenant" },
+      { title: "Developer Amenity Space Murals Dubai", href: "https://impactmurals.ae/guides/developer-amenity-space-murals-dubai" }
     ],
     closingHeading: "NEED HELP DEFINING THE ART FOR A PROJECT?",
     closingBody:
@@ -1267,7 +1296,11 @@ A programme can begin with a pilot site and expand across openings, refurbishmen
       { title: "How to Structure an Art Programme for Corporate Office Projects in the UAE", href: "https://impactmurals.ae/guides/how-to-structure-an-art-programme-for-corporate-office-projects-in-the-uae" },
       { title: "Multi-Site Rollouts for Commissioned Original Artwork & Series in Shopping Malls", href: "https://impactmurals.ae/guides/multi-site-rollouts-for-commissioned-original-artwork-series-in-shopping-malls-with-funded-art-programming-uae" },
       { title: "How to Structure an Art Programme for Exhibition, Museography & Interpretation-Experience Designers in the UAE", href: "https://impactmurals.ae/guides/how-to-structure-an-art-programme-for-exhibition-museography-and-interpretation-experience-designers-in-the-ua" },
-      { title: "How to Plan a Rotating Art Programme as a Development Amenity", href: "https://impactmurals.ae/insights/how-to-plan-a-rotating-art-programme-as-a-development-amenity" }
+      { title: "How to Plan a Rotating Art Programme as a Development Amenity", href: "https://impactmurals.ae/insights/how-to-plan-a-rotating-art-programme-as-a-development-amenity" },
+      { title: "Artwork for Coffee Shop and Cafe Chains UAE", href: "https://impactmurals.ae/guides/artwork-for-coffee-shop-and-cafe-chains-uae" },
+      { title: "Artwork for Pharmacy and Health Retail Chains UAE", href: "https://impactmurals.ae/guides/artwork-pharmacy-health-retail-chains-uae" },
+      { title: "Artwork for Supermarket and Grocery Retail Chains UAE", href: "https://impactmurals.ae/guides/artwork-for-supermarket-and-grocery-retail-chains-uae" },
+      { title: "Artwork for Optical and Eyewear Retail Chains UAE", href: "https://impactmurals.ae/guides/artwork-optical-eyewear-retail-chains-uae" }
     ],
     closingHeading: "PLANNING ART ACROSS MULTIPLE LOCATIONS?",
     closingBody:
