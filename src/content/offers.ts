@@ -139,7 +139,7 @@ export const offers: Offer[] = [
       "Send the brand context and what the moment is: a launch, an event, a campaign or a product. The studio comes back with the artistic direction it would recommend, who could author it, and what producing it would involve.",
     image: {
       src: "/assets/projects/portrait-detail.svg",
-      alt: "Placeholder for a brand environment artwork detail",
+      alt: "Studio film: an artist spray painting by hand",
       video: "/videos/impact-murals-art-for-brands.mp4",
       poster: "/videos/impact-murals-art-for-brands-poster.jpg"
     }
@@ -189,7 +189,7 @@ export const offers: Offer[] = [
       "Share the drawings, mood boards or photographs and the design intent behind them. The studio comes back with an approach that works within it and the artists it would put forward.",
     image: {
       src: "/assets/projects/architectural-landscape.svg",
-      alt: "Placeholder for artwork integrated into an architectural interior",
+      alt: "Studio film: an artist painting a large interior mural from a ladder",
       video: "/videos/impact-murals-art-for-places.mp4",
       poster: "/videos/impact-murals-art-for-places-poster.jpg"
     }
@@ -240,7 +240,7 @@ export const offers: Offer[] = [
       "Send photographs of the wall or the site and any constraints you already know about. The studio comes back on feasibility, who could paint it, and what a proposal would cover. Size is not a qualifying condition.",
     image: {
       src: "/assets/projects/environment-panorama.svg",
-      alt: "Placeholder for a large-scale exterior mural in its environment",
+      alt: "Studio film: an artist spray painting a large wall mural",
       video: "/videos/impact-murals-public-art-large-scale-murals.mp4",
       poster: "/videos/impact-murals-public-art-large-scale-murals-poster.jpg"
     }

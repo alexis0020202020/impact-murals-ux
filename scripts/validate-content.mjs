@@ -197,7 +197,7 @@ for (const file of files) {
     }
   }
 
-  if (html.includes("TEST FIXTURE") || html.includes("template-test")) {
+  if (html.includes("TEST FIXTURE") || html.includes("template-test") || html.includes("Placeholder for ")) {
     problems.push(`${route}: contains test fixture content in a build output.`);
   }
   /*
