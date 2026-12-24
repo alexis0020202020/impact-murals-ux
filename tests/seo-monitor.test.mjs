@@ -27,3 +27,8 @@ test("a query answered by two pages is reported when the export links them", () 
   const rows = [{ key: "live painting", page: PAGE + "/", impressions: 9 }, { key: "live painting", page: "https://www.impactmurals.ae/guides/x/", impressions: 5 }];
   assert.match(report({ pages: [], queries: [], countries: [], pairs: rows }, null, null), /"live painting": .*murals\/ \(9\), \/guides\/x\/ \(5\)/);
 });
+
+test("the two address forms of a page are not two pages competing", () => {
+  const rows = [{ key: "gcc", page: "https://www.impactmurals.ae/gcc", impressions: 9 }, { key: "gcc", page: "https://www.impactmurals.ae/gcc/", impressions: 5 }];
+  assert.doesNotMatch(report({ pages: [], queries: [], countries: [], pairs: rows }, null, null), /"gcc":/);
+});

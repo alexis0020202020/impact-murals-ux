@@ -79,8 +79,31 @@ const PROTECTED = [
   "/qatar",
   "/kuwait",
   "/studio",
-  "/discuss-a-project"
+  "/discuss-a-project",
+  "/automotive",
+  "/what-we-do/art-for-brands",
+  "/what-we-do/art-for-places",
+  "/what-we-do/public-art"
 ];
+
+/* A protected page emptied of its text is as lost as a missing one. The form page is short by nature. */
+const MIN_WORDS = 100;
+const SHORT = new Set(["/discuss-a-project"]);
+
+/** Every object of a structured data block, however deeply it sits. */
+function* nodes(value) {
+  if (Array.isArray(value)) for (const item of value) yield* nodes(item);
+  else if (value && typeof value === "object") {
+    yield value;
+    for (const item of Object.values(value)) yield* nodes(item);
+  }
+}
+
+function wordsOf(html) {
+  const main = html.match(/<main[\s>][\s\S]*<\/main>/)?.[0] ?? "";
+  const text = main.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
+  return text.split(/\s+/).filter(Boolean).length;
+}
 
 /** The same test the publishing rule applies to source text, read from the built page. */
 function repeatsItsHeadings(html) {
@@ -146,7 +169,10 @@ for (const file of files) {
   if (h1Count !== 1) problems.push(`${route}: expected exactly one h1, found ${h1Count}.`);
 
   const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? "";
-  const noindex = /noindex/i.test(robots);
+  const noindex = /noindex|\bnone\b/i.test(robots);
+  if (noindex && /^\/(guides|insights)\/./.test(route)) {
+    problems.push(`${route}: an editorial page is marked noindex.`);
+  }
 
   // The host answers 200 at the trailing-slash form only; anything else is a 301.
   if (canonical && !new URL(canonical).pathname.endsWith("/")) {
@@ -159,6 +185,8 @@ for (const file of files) {
     }
   }
 
+  const declared = new Set();
+  const referred = new Set();
   for (const match of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
     let data;
     try {
@@ -167,9 +195,43 @@ for (const file of files) {
       problems.push(`${route}: structured data is not valid JSON.`);
       continue;
     }
-    if (data.author?.["@type"] === "Person" && /^impact murals/i.test(data.author.name ?? "")) {
-      problems.push(`${route}: the studio byline is declared as a person in structured data.`);
+    for (const node of nodes(data)) {
+      if (node["@id"]) (node["@type"] ? declared : referred).add(node["@id"]);
+      if (node["@type"] === "Person" && /impact murals/i.test(node.name ?? "")) {
+        problems.push(`${route}: the studio is declared as a person in structured data.`);
+      }
     }
+  }
+  for (const id of referred) {
+    if (!declared.has(id)) problems.push(`${route}: structured data refers to "${id}", which the page does not describe.`);
+  }
+
+  /* Our own address written in full is an internal link too. */
+  const origin = canonical ? new URL(canonical).origin : null;
+  const anchors = html.replace(/<script\b[\s\S]*?<\/script>/g, "");
+  for (const match of anchors.matchAll(/<a\b[^>]*?\shref="(https?:\/\/[^"]*)"/g)) {
+    if (!origin || !match[1].startsWith(origin + "/")) continue;
+    const href = normaliseHref(match[1].slice(origin.length));
+    if (href && !ASSET.test(href) && !routes.has(href)) {
+      problems.push(`${route}: internal link "${match[1]}" does not match a generated route.`);
+    }
+  }
+
+  /* Pictures and films the page names must be in the build. */
+  const media = new Set();
+  for (const match of anchors.matchAll(/\s(?:src|poster|data-src|data-src-narrow)="(\/[^"/][^"]*)"/g)) media.add(match[1]);
+  for (const match of anchors.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const candidate of match[1].split(",")) media.add(candidate.trim().split(/\s+/)[0]);
+  }
+  for (const source of media) {
+    if (!source.startsWith("/") || source.startsWith("//")) continue;
+    let file = source.split("#")[0].split("?")[0];
+    try { file = decodeURIComponent(file); } catch {}
+    if (!existsSync(join(DIST, file))) problems.push(`${route}: missing file "${source}".`);
+  }
+
+  if (PROTECTED.includes(route) && !SHORT.has(route) && wordsOf(html) < MIN_WORDS) {
+    problems.push(`${route}: a page that brings enquiries has almost no text.`);
   }
 
   if (!isStressBuild && /^\/(guides|insights)\/(?!page\/)./.test(route)) {
@@ -213,6 +275,35 @@ for (const file of files) {
   }
 
   pages.set(route, { canonical, noindex, links, title });
+}
+
+/* ----------------------------------------------------------- crawl access */
+
+const robotsFile = join(DIST, "robots.txt");
+if (existsSync(robotsFile)) {
+  let everyone = false;
+  let grouping = false;
+  for (const line of (await readFile(robotsFile, "utf8")).split(/\r?\n/)) {
+    const agent = line.match(/^\s*user-agent:\s*(\S+)/i)?.[1];
+    if (agent) {
+      everyone = (grouping && everyone) || agent === "*";
+      grouping = true;
+      continue;
+    }
+    if (line.trim()) grouping = false;
+    if (everyone && /^\s*disallow:\s*\/\s*$/i.test(line)) problems.push("robots.txt blocks the whole site.");
+  }
+}
+
+const headersFile = join(DIST, "_headers");
+if (existsSync(headersFile)) {
+  let rule = "";
+  for (const line of (await readFile(headersFile, "utf8")).split(/\r?\n/)) {
+    if (/^\S/.test(line)) rule = line.trim();
+    else if ((rule === "/*" || rule === "/") && /x-robots-tag:.*(noindex|none)/i.test(line)) {
+      problems.push(`_headers: ${rule} is sent with noindex.`);
+    }
+  }
 }
 
 /* -------------------------------------------------------- protected pages */

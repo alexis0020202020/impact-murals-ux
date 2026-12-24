@@ -99,6 +99,21 @@ export function mergePages(rows) {
   return merged;
 }
 
+function decoded(url) {
+  try { return decodeURIComponent(url); } catch { return url; }
+}
+
+/** Addresses that answer with a redirect: still served, so not "gone". */
+function redirected(dist) {
+  const from = new Set();
+  const read = (file) => (existsSync(file) ? readFileSync(file, "utf8") : "");
+  for (const line of read(join(dist, "_redirects")).split(/\r?\n/)) {
+    if (line.startsWith("/")) from.add(path(line.split(/\s+/)[0]));
+  }
+  for (const m of read(join(dist, "..", "netlify.toml")).matchAll(/^\s*from\s*=\s*"(\/[^"*:]*)"/gm)) from.add(path(m[1]));
+  return from;
+}
+
 export function report(current, before, dist) {
   const lines = [];
   const say = (line = "") => lines.push(line);
@@ -149,6 +164,8 @@ export function report(current, before, dist) {
   else {
     const groups = new Map();
     for (const r of current.pairs) (groups.get(r.key) ?? groups.set(r.key, []).get(r.key)).push(r);
+    /* The two address forms of one page are one page. */
+    for (const [query, rows] of groups) groups.set(query, [...mergePages(rows.map((r) => ({ ...r, key: r.page }))).values()].map((r) => ({ ...r, page: r.key })));
     [...groups]
       .filter(([, rows]) => rows.filter((r) => r.impressions >= 3).length > 1)
       .slice(0, 20)
@@ -158,7 +175,8 @@ export function report(current, before, dist) {
   if (dist) {
     say();
     say("## Searched pages the build does not serve");
-    const gone = [...pages].filter(([url]) => !existsSync(join(dist, decodeURIComponent(url), "index.html")));
+    const moved = redirected(dist);
+    const gone = [...pages].filter(([url]) => !moved.has(url) && !existsSync(join(dist, decoded(url), "index.html")));
     say(gone.length ? `${gone.length} of ${pages.size}:` : "None.");
     gone.sort((a, b) => b[1].clicks - a[1].clicks || b[1].impressions - a[1].impressions)
       .slice(0, 30)
@@ -174,10 +192,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.error("Usage: node scripts/seo/search-report.mjs <export_folder> [--before <folder>] [--dist <build folder>]");
     process.exit(2);
   }
-  const current = readExport(args[0]);
-  if (!current.pages.length && !current.queries.length) {
-    console.error(`No Search Console performance CSV found in ${args[0]}.`);
-    process.exit(1);
+  const load = (folder) => {
+    const data = folder && existsSync(folder) ? readExport(folder) : null;
+    if (!data || (!data.pages.length && !data.queries.length)) {
+      console.error(`No Search Console performance CSV found in ${folder ?? "(no folder given)"}.`);
+      process.exit(1);
+    }
+    return data;
+  };
+  for (const name of ["--before", "--dist"]) {
+    if (args.includes(name) && !(flag(name) && existsSync(flag(name)))) {
+      console.error(`${name} needs an existing folder.`);
+      process.exit(2);
+    }
   }
-  console.log(report(current, flag("--before") ? readExport(flag("--before")) : null, flag("--dist")));
+  console.log(report(load(args[0]), args.includes("--before") ? load(flag("--before")) : null, flag("--dist")));
 }

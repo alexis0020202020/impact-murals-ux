@@ -79,10 +79,10 @@ export async function loadContentRecords(): Promise<ContentRecord[]> {
 }
 
 /** Adds the repository library, when it is switched on. */
-function withLibrary(records: ContentRecord[]): ContentRecord[] {
+function withLibrary(records: ContentRecord[], unapproved: Set<string> = new Set()): ContentRecord[] {
   const config = readLibraryConfig();
   if (!config.enabled) return records;
-  return applyLibrary(records, readLibrary(), config);
+  return applyLibrary(records, readLibrary(), config, new Date(), unapproved);
 }
 
 /**
@@ -112,7 +112,9 @@ function finalise(
   }
 
   /* The library is laid over the screened rows: a rewritten text replaces a withheld one. */
-  const screened = withLibrary(applyQuarantine(records));
+  /* An unticked approval in Airtable still takes a page offline, rewritten or not. */
+  const unapproved = new Set(records.filter((record) => record.status === "draft").map((record) => record.id));
+  const screened = withLibrary(applyQuarantine(records), unapproved);
   const withheld = records.filter(isQuarantined).length;
   if (withheld) console.warn(`[content] ${withheld} record(s) caught by the quarantine rule.`);
 

@@ -5,7 +5,7 @@ import EditorialPage from "@/components/editorial/EditorialPage.astro";
 import { loadContentRecords } from "@/lib/content-source";
 import { renderMarkdown } from "@/lib/content-source/markdown";
 import { filterPublic } from "@/lib/publishing";
-import { breadcrumbsFor, routeFor, LANDING_SEGMENT } from "@/lib/routes";
+import { breadcrumbsFor, routeFor, reliableLastmod, LANDING_SEGMENT } from "@/lib/routes";
 import { editorialGraph } from "@/lib/relations";
 import { offers } from "@/content/offers";
 import { global } from "@/content/global";
@@ -39,7 +39,7 @@ const schema: Record<string, unknown> = {
   name: page.title,
   description: page.description,
   url: pageUrl(`/${LANDING_SEGMENT}/${page.slug}`, global.domain),
-  ...(page.libraryUpdated ? { dateModified: `${page.libraryUpdated}T00:00:00+04:00` } : {}),
+  ...(page.libraryUpdated ? { dateModified: `${reliableLastmod(page)}T00:00:00+04:00` } : {}),
   publisher: { "@type": "Organization", "@id": seo.organization.id, name: global.name }
 };
 ---

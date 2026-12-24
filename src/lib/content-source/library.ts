@@ -15,6 +15,9 @@ import { repeatsItsHeadings } from "./quarantine";
  * a file, or switching the library off, brings the site back to exactly what
  * Airtable holds.
  *
+ * Airtable keeps the last word on an existing page: unticking its approval
+ * takes it offline, and a later publication date is respected.
+ *
  * Off switch: `"enabled": false` in content-library/config.json, or
  * EDITORIAL_LIBRARY=off in the build environment.
  */
@@ -147,7 +150,8 @@ export function applyLibrary(
   records: ContentRecord[],
   entries: LibraryEntry[],
   config: LibraryConfig,
-  now: Date = new Date()
+  now: Date = new Date(),
+  unapproved: Set<string> = new Set()
 ): ContentRecord[] {
   if (!config.enabled) return records;
 
@@ -165,6 +169,10 @@ export function applyLibrary(
     }
 
     const current = byId.get(entry.id);
+    if (current && unapproved.has(entry.id)) {
+      if (!entry.append) waiting.push(entry);
+      continue;
+    }
     if (current) {
       if (current.type !== entry.type) {
         throw new Error(`${entry.file}: ${entry.id} is a ${current.type} in Airtable; move the file.`);
@@ -172,7 +180,7 @@ export function applyLibrary(
       if (entry.fields.slug && current.slug && entry.fields.slug !== current.slug) {
         throw new Error(`${entry.file}: ${entry.id} already lives at "${current.slug}"; keep that slug.`);
       }
-      const kept = current.publishAt && new Date(current.publishAt) <= now ? current.publishAt : release;
+      const kept = current.publishAt || release;
       /* A supplement never brings a draft online. */
       if (entry.append && current.status !== "published") continue;
       byId.set(entry.id, {

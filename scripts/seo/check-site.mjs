@@ -15,7 +15,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
 const PROD = "https://www.impactmurals.ae";
-const base = (args[0] && !args[0].startsWith("--") ? args[0] : PROD).replace(/\/$/, "");
+/* The address may come before or after the options; a mistake must never fall back to the live site. */
+const free = args.filter((a, i) => !a.startsWith("--") && !["--save", "--against"].includes(args[i - 1]));
+const unknown = args.filter((a) => a.startsWith("--") && !["--all", "--save", "--against"].includes(a));
+if (free.length > 1 || unknown.length || (free[0] && !/^https?:\/\//.test(free[0]))) {
+  console.error("Usage: node scripts/seo/check-site.mjs [http(s)://base] [--all] [--save <file>] [--against <file>]");
+  process.exit(2);
+}
+const base = (free[0] ?? PROD).replace(/\/$/, "");
 const local = (url) => url.replace(PROD, base);
 
 const SALES = ["/", "/what-we-do/art-for-places/murals/", "/what-we-do/public-art/large-scale-murals/",
@@ -58,7 +65,7 @@ for (const url of [...SALES.map((p) => PROD + p), ...sample, ...UNLISTED.map((p)
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
-  const noindex = /<meta name="robots" content="[^"]*noindex/i.test(html) || /noindex/i.test(r.headers.get("x-robots-tag") ?? "");
+  const noindex = /<meta name="robots" content="[^"]*(noindex|\bnone\b)/i.test(html) || /noindex|\bnone\b/i.test(r.headers.get("x-robots-tag") ?? "");
   if (UNLISTED.includes(path)) { if (!noindex) problems.push(`${path} must stay noindex`); continue; }
   if (noindex) problems.push(`${path} is marked noindex`);
   if (canonical !== url) problems.push(`${path} declares canonical ${canonical || "none"}`);

@@ -320,3 +320,14 @@ test("manual-upload output includes legacy offer redirects and security headers"
   assert.ok(headers.includes("X-Content-Type-Options: nosniff"));
   assert.ok(headers.includes("/deploy-proof.json\n  X-Robots-Tag: noindex, nofollow"));
 });
+
+test("an unticked approval keeps a rewritten page offline, and links to it lose only the link", async () => {
+  const { applyLibrary, parseEntry } = await import("../src/lib/content-source/library.ts");
+  const file = (id, body) => parseEntry(`---\nid: ${id}\nwave: 1\nupdated: 2026-12-24\n---\n${body}`, "guide", "test.md");
+  const row = (id, slug) => ({ id, type: "guide", slug, title: id, description: "d", offer: "art-for-places", body: "old", author: "x", topics: [], status: "draft", publishAt: "2026-10-01" });
+  const entries = [file("A-1", "New text."), file("B-1", "See [the other](/guides/first/).")];
+  const [first, second] = applyLibrary([row("A-1", "first"), row("B-1", "second")], entries, { enabled: true, waves: { 1: "2026-12-30" } }, new Date("2026-12-31"), new Set(["A-1"]));
+  assert.equal(first.status, "draft");
+  assert.equal(first.body, "old");
+  assert.equal(second.body, "See the other.");
+});

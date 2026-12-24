@@ -16,6 +16,8 @@ const read = (file) => {
 };
 const before = read(a), after = read(b);
 const found = [];
+if (!before.size || !after.size) found.push(`${after.size ? "the reference" : "the new run"} has no measurement: it did not finish`);
+for (const key of before.keys()) if (after.size && !after.has(key)) found.push(`${key}: not measured this time`);
 for (const [key, now] of after) {
   const was = before.get(key);
   if (Number(now.status) !== 200) found.push(`${key}: answers ${now.status}`);
