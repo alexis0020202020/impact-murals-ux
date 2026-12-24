@@ -196,7 +196,7 @@ Design options and collection arrangements are agreed before the event, so the a
 
 We offer live product personalisation for brand launches, retail events and corporate occasions in Dubai, Abu Dhabi and across the UAE.
 
-We also consider activations in Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and Europe, subject to artist availability, product supply and local production arrangements. Our [GCC overview](/gcc) explains how we plan regional campaigns.
+We also consider activations in Saudi Arabia, Qatar, [Kuwait](/kuwait), Bahrain, Oman and Europe, subject to artist availability, product supply and local production arrangements. Our [GCC overview](/gcc) explains how we plan regional campaigns.
 
 For campaigns that run across several GCC locations, the brand can establish a common approved visual system while the guest format and production scope are confirmed for each venue. A change in the supplied item or its material may also require the painting approach to be reassessed.
 

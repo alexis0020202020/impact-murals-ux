@@ -51,7 +51,7 @@ For a permanent commercial mural commission that is not performed as part of an 
 
 ### Live vehicle painting
 
-Live vehicle painting suits automotive launches, motorsport events and activations where a car is the main feature.
+Live vehicle painting suits [automotive launches](/automotive), motorsport events and activations where a car is the main feature.
 
 We develop the artwork around the car, brand and occasion. The painting technique and finish must suit the approved surface and the intended use of the vehicle.
 

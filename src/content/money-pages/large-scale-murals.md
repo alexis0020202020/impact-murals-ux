@@ -63,7 +63,7 @@ For commissions that involve a wider cultural programme, public art strategy or 
 
 ## Composition and painting techniques
 
-Impact Murals is led by Alexis, a mural artist with around fifteen years of experience in graffiti, figurative painting and abstraction. He guides the design and the execution of the artwork, including the painting techniques and how we adapt the composition at full scale.
+Impact Murals is led by [Alexis](/studio), a mural artist with around fifteen years of experience in graffiti, figurative painting and abstraction. He guides the design and the execution of the artwork, including the painting techniques and how we adapt the composition at full scale.
 
 ### Designing for different viewing distances
 

@@ -201,7 +201,7 @@ We organise corporate workshops at offices, conferences, company gatherings and 
 
 Share the venue, group size and schedule so we can plan workstations, materials and participation.
 
-We take enquiries from teams and agencies organising creative programmes in Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, as well as Europe. For a regional programme, the creative concept can connect teams at different locations while the artist requirements, participant flow, materials and production arrangements are assessed for each session. Our [GCC overview](/gcc) explains how we plan work across several markets.
+We take enquiries from teams and agencies organising creative programmes in Saudi Arabia, [Qatar](/qatar), Kuwait, Bahrain and Oman, as well as Europe. For a regional programme, the creative concept can connect teams at different locations while the artist requirements, participant flow, materials and production arrangements are assessed for each session. Our [GCC overview](/gcc) explains how we plan work across several markets.
 
 ## What does a corporate art workshop cost?
 

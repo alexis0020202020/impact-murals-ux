@@ -24,6 +24,8 @@ export interface Capability {
   shortTitle: string;
   /** One-line hook, right under the H1. Also used as the meta description. */
   tagline: string;
+  /** Search result description, when the tagline is too short to serve as one. Not shown on the page. */
+  metaDescription?: string;
   /** The longer paragraph before the first CTA. */
   intro: string;
   /** Markdown: every "##" section between the intro and RELATED GUIDES & INSIGHTS. */
@@ -935,6 +937,8 @@ In active fit-outs and operating venues across the UAE, this coordination can be
     title: "SITE-SPECIFIC ARTWORKS & INSTALLATIONS",
     shortTitle: "Site-Specific Artworks & Installations",
     tagline: "Artworks developed around a particular architectural opportunity.",
+    metaDescription:
+      "Artworks and installations designed around a real niche, wall, void or circulation route, by an artist-led studio in Dubai working across the UAE.",
     intro:
       "Some architectural opportunities call for a more specific intervention than a standard canvas or mural. Impact Murals can develop the work directly from a niche, void, wall system, circulation route, architectural element or another part of the interior.",
     body: `## LET THE SPACE DEFINE THE OPPORTUNITY
@@ -1029,6 +1033,8 @@ The process stays proportional to the complexity of the piece.`,
     title: "COORDINATED SETS OF ARTWORKS ACROSS A SPACE",
     shortTitle: "Coordinated Sets of Artworks Across a Space",
     tagline: "Plan several artworks as one coherent part of the interior.",
+    metaDescription:
+      "Coordinated sets of artworks for hotels, workplaces, residences and retail spaces in Dubai and the UAE, planned as one coherent part of the interior.",
     intro:
       "Hotels, workplaces, residences, retail environments and developments often need art across more than one room or wall. Impact Murals can structure the relationship between the pieces so the project feels connected while each area keeps its own role.",
     body: `## THINK BEYOND THE SINGLE ARTWORK
@@ -1114,6 +1120,8 @@ Impact Murals can coordinate that artistic production as one programme, giving t
     title: "ART CONSULTING",
     shortTitle: "Art Consulting",
     tagline: "Turn an open art requirement into a clear plan for the project.",
+    metaDescription:
+      "Art consulting in Dubai for interiors, hospitality, workplaces and developments: where art can contribute, what to commission and how to produce it.",
     intro:
       "Impact Murals provides art consulting for interiors, hospitality, workplaces and developments where the design team needs specialist input before individual works are commissioned. We help define where art can contribute, what kind of work makes sense and how the artistic direction can move into real production.",
     body: `## DEFINE THE ART LAYER EARLY
@@ -1152,7 +1160,7 @@ The scope can focus on one key area or extend across the whole project.
 
 Impact Murals is strongest when the artwork is developed around the project.
 
-That may mean commissioning new work, integrating murals, developing site-specific pieces or coordinating several artists across a wider programme.
+That may mean commissioning new work, integrating murals, developing [site-specific pieces](/what-we-do/art-for-places/site-specific-artworks) or coordinating several artists across a wider programme.
 
 Existing artwork can still be considered where it genuinely fits. The objective is to build the right art layer for the project and choose the sourcing route accordingly.
 
