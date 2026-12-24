@@ -58,7 +58,7 @@ const articleSchema: Record<string, unknown> = {
   /* A studio byline is the studio itself, never a person. */
   author: entry.author.startsWith(global.name)
     ? { "@type": "Organization", "@id": seo.organization.id, name: entry.author }
-    : { "@type": "Person", name: entry.author },
+    : { "@type": "Person", name: entry.author, url: pageUrl("/studio", global.domain) },
   publisher: { "@type": "Organization", "@id": seo.organization.id, name: global.name },
   mainEntityOfPage: pageUrl(`/insights/${entry.slug}`, global.domain)
 };
