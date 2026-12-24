@@ -1,4 +1,5 @@
 ---
+import { pageUrl } from "@/lib/urls";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import StrikeRule from "@/components/StrikeRule.astro";
@@ -55,7 +56,7 @@ const articleSchema: Record<string, unknown> = {
   datePublished: entry.publishAt,
   author: { "@type": "Person", name: entry.author },
   publisher: { "@type": "Organization", name: global.name },
-  mainEntityOfPage: `${global.domain}/insights/${entry.slug}`
+  mainEntityOfPage: pageUrl(`/insights/${entry.slug}`, global.domain)
 };
 if (showUpdated) articleSchema.dateModified = entry.updatedAt;
 if (entry.image?.src) articleSchema.image = entry.image.src;

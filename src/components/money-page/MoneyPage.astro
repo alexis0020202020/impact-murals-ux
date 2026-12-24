@@ -1,4 +1,5 @@
 ---
+import { pageUrl } from "@/lib/urls";
 /**
  * One money page: the template the ten SEO pages share (docs/MONEY-PAGES-CONTENT.md).
  *
@@ -65,7 +66,7 @@ const mediaOf = (key: string) => {
   return { media: resolveMoneyMedia(`[money-pages/${id}]`, NOTES, key, entry), slot: key, alt: entry.alt };
 };
 
-const canonical = `${global.domain}${config.path}`;
+const canonical = pageUrl(config.path, global.domain);
 const trail = await breadcrumbsFor(config.path);
 const capability = config.capability
   ? capabilities.find((entry) => entry.offerKey === config.capability!.offerKey && entry.slug === config.capability!.slug)

@@ -1,4 +1,5 @@
 ---
+import { pageUrl } from "@/lib/urls";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import OfferMedia from "@/components/OfferMedia.astro";
@@ -30,7 +31,7 @@ export function getStaticPaths() {
 }
 
 const { offer, redirectedFrom } = Astro.props;
-const canonical = `${global.domain}/what-we-do/${offer.slug}`;
+const canonical = pageUrl(`/what-we-do/${offer.slug}`, global.domain);
 const trail = await breadcrumbsFor(`/what-we-do/${offer.slug}`);
 const reading = await contentForOffer(offer.key);
 /** Same order as offer.formats: zips each locked format label to its sales page. */

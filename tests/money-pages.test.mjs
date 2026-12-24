@@ -181,7 +181,7 @@ test("one page per address: the generic capability template leaves the five out"
   assert.match(route, /moneyPages\.map/);
   assert.doesNotMatch(route, /noindex|noIndex/i, "a money page never asks not to be indexed");
   const template = read("src/components/money-page/MoneyPage.astro");
-  assert.match(template, /canonical = `\$\{global\.domain\}\$\{config\.path\}`/, "a self-referencing canonical, no trailing slash");
+  assert.match(template, /canonical = pageUrl\(config\.path, global\.domain\)/, "a self-referencing canonical, in the served (trailing slash) form");
   assert.doesNotMatch(template, /noindex|noIndex/i);
   assert.match(template, /relatedForCapability\(capability\)/, "the five keep the guides the site computes for them");
 });

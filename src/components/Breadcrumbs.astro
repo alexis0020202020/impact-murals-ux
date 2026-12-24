@@ -1,4 +1,5 @@
 ---
+import { pageUrl } from "@/lib/urls";
 import { global } from "@/content/global";
 import { toJsonLd } from "@/lib/json-ld";
 
@@ -39,7 +40,7 @@ const schema = {
     "@type": "ListItem",
     position: index + 1,
     name: crumb.label,
-    item: `${global.domain}${crumb.path === "/" ? "" : crumb.path}`
+    item: pageUrl(crumb.path, global.domain)
   }))
 };
 ---

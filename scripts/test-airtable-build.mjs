@@ -36,7 +36,7 @@ assert.equal(existsSync("dist/deploy-manifest.json"), false);
 assert.equal(existsSync("dist/insights/integration-future/index.html"), false);
 assert.equal(existsSync("dist/insights/integration-draft/index.html"), false);
 const redirects = await readFile("dist/_redirects", "utf8");
-for (const slug of ["earlier-article", "first-article", "previous-article"]) assert.ok(redirects.includes(`/insights/${slug}  /insights/integration-article  301!`));
+for (const slug of ["earlier-article", "first-article", "previous-article"]) assert.ok(redirects.includes(`/insights/${slug}  /insights/integration-article/  301!`));
 assert.ok(!(await readFile("dist/sitemap-insights.xml", "utf8")).includes("integration-noindex"));
 const proof = JSON.parse(await readFile("dist/deploy-proof.json", "utf8"));
 const rows = structuredClone(mockRows);

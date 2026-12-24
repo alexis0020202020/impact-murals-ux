@@ -1,4 +1,5 @@
 ---
+import { pageUrl } from "@/lib/urls";
 import { moneyCapabilityKeys } from "@/content/money-pages";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
@@ -41,7 +42,7 @@ if (!offer.image.video) {
 }
 
 const path = `/what-we-do/${offer.slug}/${capability.slug}`;
-const canonical = `${global.domain}${path}`;
+const canonical = pageUrl(path, global.domain);
 const trail = await breadcrumbsFor(path);
 const body = renderMarkdown(capability.body);
 

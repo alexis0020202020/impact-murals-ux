@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
   // Manual Netlify Drop does not run the repository's build configuration.
   // Carry the existing offer redirects in the published output as well.
   const legacy = Object.entries(legacyOfferRedirects)
-    .map(([oldSlug, offer]) => `/what-we-do/${oldSlug}  /what-we-do/${offer}  301!`)
+    .map(([oldSlug, offer]) => `/what-we-do/${oldSlug}  /what-we-do/${offer}/  301!`)
     .join("\n");
   return new Response(`${formatRedirectsFile(result)}\n# Existing offer URLs\n${legacy}\n`, {
     headers: { "Content-Type": "text/plain; charset=utf-8" }

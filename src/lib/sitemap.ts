@@ -1,5 +1,6 @@
 import { seo } from "@/content/seo";
 import { buildRoutes, type RouteEntry, type SitemapGroup } from "./routes";
+import { pageUrl } from "@/lib/urls";
 
 /**
  * Sitemap generation, derived from the route registry and nothing else.
@@ -31,7 +32,7 @@ function escapeXml(value: string): string {
 }
 
 function absolute(path: string): string {
-  return escapeXml(`${seo.canonicalBase}${path === "/" ? "/" : path}`);
+  return escapeXml(pageUrl(path, seo.canonicalBase));
 }
 
 /** Indexable, canonical routes of one group, in a stable order. */

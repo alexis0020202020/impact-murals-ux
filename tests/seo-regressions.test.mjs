@@ -314,7 +314,7 @@ test("manual-upload output includes legacy offer redirects and security headers"
   const { legacyOfferRedirects } = await import("../src/content/offers.ts");
   const redirects = await (await GET()).text();
   for (const [oldSlug, offer] of Object.entries(legacyOfferRedirects)) {
-    assert.ok(redirects.includes(`/what-we-do/${oldSlug}  /what-we-do/${offer}  301!`));
+    assert.ok(redirects.includes(`/what-we-do/${oldSlug}  /what-we-do/${offer}/  301!`));
   }
   const headers = await readFile("public/_headers", "utf8");
   assert.ok(headers.includes("X-Content-Type-Options: nosniff"));

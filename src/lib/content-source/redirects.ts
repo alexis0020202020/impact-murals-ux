@@ -1,6 +1,7 @@
 import type { ContentRecord } from "./types";
 import { LANDING_SEGMENT } from "@/lib/routes";
 import { isPublic } from "@/lib/publishing";
+import { pageUrlPath } from "@/lib/urls";
 
 /**
  * Redirects for URLs a record has previously been live under.
@@ -120,7 +121,8 @@ export function formatRedirectsFile(result: RedirectResult): string {
 
   for (const redirect of result.redirects) {
     lines.push(`# ${redirect.recordId}`);
-    lines.push(`${redirect.from}  ${redirect.to}  301!`);
+    // The destination is the served form, so a renamed page redirects in one step.
+    lines.push(`${redirect.from}  ${pageUrlPath(redirect.to)}  301!`);
   }
 
   if (result.skipped.length) {

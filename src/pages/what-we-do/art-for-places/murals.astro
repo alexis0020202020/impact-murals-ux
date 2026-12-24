@@ -1,4 +1,5 @@
 ---
+import { pageUrl } from "@/lib/urls";
 /**
  * /what-we-do/art-for-places/murals: the commercial murals page, the first
  * "master page" of the SEO plan.
@@ -77,9 +78,9 @@ const capability = capabilities.find((entry) => entry.offerKey === "art-for-plac
 if (!capability) throw new Error("[murals] The capability record art-for-places/murals is missing.");
 const offer = getOfferByKey(capability.offerKey)!;
 
-// The same address and canonical the page has always had (no trailing slash).
+// The same address as always; the canonical names the form the host serves.
 const path = `/what-we-do/${offer.slug}/${capability.slug}`;
-const canonical = `${global.domain}${path}`;
+const canonical = pageUrl(path, global.domain);
 const trail = await breadcrumbsFor(path);
 const visibleRelatedGuides = await relatedForCapability(capability);
 

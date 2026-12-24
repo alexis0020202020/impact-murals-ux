@@ -6,6 +6,7 @@ import BriefLauncher from "@/components/brief/BriefLauncher.astro";
 import { seo } from "@/content/seo";
 import { global } from "@/content/global";
 import { toJsonLd } from "@/lib/json-ld";
+import { pageUrl } from "@/lib/urls";
 
 interface Props {
   title?: string;
@@ -47,24 +48,16 @@ const {
   colorScheme = 'only light'
 } = Astro.props;
 
+/* Editorial SEO titles sometimes already end with the brand: never add it twice. */
+const brandSuffix = seo.titleTemplate.replace("%s", "");
 const resolvedTitle = title
-  ? useTemplate
+  ? useTemplate && !title.endsWith(brandSuffix)
     ? seo.titleTemplate.replace("%s", title)
     : title
   : seo.defaultTitle;
 
-/*
-  Astro.url.pathname carries a trailing slash for a directory-style route
-  (e.g. "/studio/"), but the route registry, the sitemap and the two pages
-  that build their own canonical (offer and capability pages) all use the
-  no-trailing-slash form ("/studio"). Left alone, every other page's own
-  canonical tag would disagree with its own sitemap entry by exactly one
-  trailing slash. Normalised here so the whole site canonicalises the same
-  way; "/" is left untouched, since stripping it would leave an empty path.
-*/
-const normalizedPathname =
-  Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
-const canonicalUrl = canonical ?? new URL(normalizedPathname, seo.canonicalBase).toString();
+/* One address form for the whole site: the one the host answers 200 (src/lib/urls.ts). */
+const canonicalUrl = canonical ?? pageUrl(Astro.url.pathname, seo.canonicalBase);
 const ogImageUrl = new URL(ogImage, seo.canonicalBase).toString();
 
 const organizationSchema: Record<string, unknown> = {

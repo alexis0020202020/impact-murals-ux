@@ -99,6 +99,17 @@ for (const file of files) {
   const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? "";
   const noindex = /noindex/i.test(robots);
 
+  // The host answers 200 at the trailing-slash form only; anything else is a 301.
+  if (canonical && !new URL(canonical).pathname.endsWith("/")) {
+    problems.push(`${route}: canonical "${canonical}" is not the served (trailing slash) form.`);
+  }
+  for (const match of html.replace(/<script\b[\s\S]*?<\/script>/g, "").matchAll(/<a\b[^>]*?\shref="(\/[^"/][^"]*)"/g)) {
+    const pathname = match[1].split("#")[0].split("?")[0];
+    if (!pathname.endsWith("/") && routes.has(normaliseHref(pathname))) {
+      problems.push(`${route}: internal link "${match[1]}" points at the redirecting form.`);
+    }
+  }
+
   const links = new Set();
   for (const match of html.matchAll(/href="(\/[^"]*)"/g)) {
     const href = normaliseHref(match[1]);
@@ -237,7 +248,7 @@ const page0 = (p) => pages.get(p);
         problems.push(`${name}: ${loc} is listed but the page is marked noindex.`);
       }
 
-      if (page.canonical && page.canonical.replace(/\/$/, "") !== loc.replace(/\/$/, "")) {
+      if (page.canonical && page.canonical !== loc) {
         problems.push(
           `${name}: ${loc} does not match the canonical on the page (${page.canonical}).`
         );

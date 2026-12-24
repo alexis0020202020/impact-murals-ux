@@ -34,25 +34,25 @@
 # these rules are unambiguous. `force = true` is kept as a second guarantee.
 [[redirects]]
   from = "/what-we-do/brand-retail-environments"
-  to = "/what-we-do/art-for-brands"
+  to = "/what-we-do/art-for-brands/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/what-we-do/art-activations"
-  to = "/what-we-do/art-for-brands"
+  to = "/what-we-do/art-for-brands/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/what-we-do/hospitality-property-destinations"
-  to = "/what-we-do/art-for-places"
+  to = "/what-we-do/art-for-places/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/what-we-do/workshops-community"
-  to = "/what-we-do/art-for-places"
+  to = "/what-we-do/art-for-places/"
   status = 301
   force = true
 
