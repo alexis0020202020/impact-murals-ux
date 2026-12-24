@@ -56,6 +56,13 @@ if (!family || !video || !poster) {
   throw new Error(`[EditorialPage] "${offer}" has no pillar film. An editorial page is never built without it.`);
 }
 
+/*
+  The film's first frame, at the film's own size. The small poster is counted as a
+  smaller picture than the film, so phones waited for the film to call the page
+  shown. The validator fails the build if a frame file is missing.
+*/
+const frame = poster.replace(/-poster\.jpg$/, "-frame.jpg");
+
 /* The brief opens on the service of the page's hub, else of its offer. */
 const service = (hub && capabilityServices[hub.href.replace("/what-we-do/", "")]) || offerServices[offer];
 
@@ -75,7 +82,7 @@ const links = [
     <section class="murals-hero murals-hero--portrait surface-dark" aria-labelledby="editorial-title">
       <div class="murals-hero-stage">
         <div class="auto-frame murals-hero-film" data-editorial-family-video={offer} data-media-state="video" data-video-state="idle">
-          <img src={poster} alt={`${family.shortTitle}: the studio at work`} loading="eager" fetchpriority="high" decoding="async" />
+          <img src={frame} alt={`${family.shortTitle}: the studio at work`} loading="eager" fetchpriority="high" decoding="async" />
           <video
             class="auto-video"
             muted
