@@ -123,7 +123,8 @@ export function initAutomotiveVideo(root: ParentNode = document) {
     entry.attached = true;
     setState(entry, "loading");
     entry.video.preload = "auto";
-    entry.video.src = entry.video.dataset.src ?? "";
+    const narrow = window.matchMedia("(max-width: 767px)").matches ? entry.video.dataset.srcNarrow : undefined;
+    entry.video.src = narrow ?? entry.video.dataset.src ?? "";
     entry.video.load();
   };
 

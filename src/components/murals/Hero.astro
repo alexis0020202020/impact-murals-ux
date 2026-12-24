@@ -3,6 +3,7 @@ import { hero as muralsHero } from "@/content/murals";
 import { requireMuralsMedia } from "@/lib/murals-media";
 import type { ResolvedMoneyMedia } from "@/lib/money-page-media";
 import { responsiveSet } from "@/lib/automotive-media";
+import { narrowRendition } from "@/lib/video-renditions";
 import Tight from "../automotive/Tight.astro";
 import HeroLogo from "../HeroLogo.astro";
 import CutText from "../money-page/CutText.astro";
@@ -89,6 +90,7 @@ const longest = Astro.props.data ? Math.max(...hero.h1Lines.map((line) => line.l
         aria-hidden="true"
         data-hero-video
         data-src={media.video?.src}
+        data-src-narrow={narrowRendition(media.video?.src)}
       ></video>
       <button
         type="button"

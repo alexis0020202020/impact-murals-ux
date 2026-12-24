@@ -2,6 +2,7 @@
 import type { OfferKey } from "@/content/offers";
 import { getOfferByKey } from "@/content/offers";
 import { editorialCommercial } from "@/content/editorial-commercial";
+import { narrowRendition, NARROW_VIDEO_QUERY } from "@/lib/video-renditions";
 
 interface Props {
   offer: OfferKey;
@@ -48,6 +49,7 @@ if (!videoSrc) {
         aria-label={`${familyOffer.shortTitle} project footage`}
         class="aspect-[4/5] w-full object-cover"
       >
+        {narrowRendition(videoSrc) && <source src={narrowRendition(videoSrc)} media={NARROW_VIDEO_QUERY} type="video/mp4" />}
         <source src={videoSrc} type="video/mp4" />
       </video>
     </div>

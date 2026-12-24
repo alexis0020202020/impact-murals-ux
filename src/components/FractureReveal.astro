@@ -15,6 +15,7 @@
  * avoid, even with synchronized `currentTime`.
  */
 import type { OfferKey } from "@/content/offers";
+import { narrowRendition, NARROW_VIDEO_QUERY } from "@/lib/video-renditions";
 
 interface Props {
   offer: OfferKey;
@@ -116,6 +117,7 @@ const Tag = href ? "a" : "div";
       data-fracture-video
       aria-hidden="true"
     >
+      {narrowRendition(video) && <source src={narrowRendition(video)} media={NARROW_VIDEO_QUERY} type="video/mp4" />}
       <source src={video} type="video/mp4" />
     </video>
   )}

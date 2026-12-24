@@ -1,5 +1,6 @@
 ---
 import type { OfferKey } from "@/content/offers";
+import { narrowRendition, NARROW_VIDEO_QUERY } from "@/lib/video-renditions";
 
 interface Props {
   offer: OfferKey;
@@ -51,6 +52,7 @@ const variant = offer === "art-for-brands" ? "brands" : offer === "art-for-place
       data-autoplay-video
       aria-label={alt || label}
     >
+      {narrowRendition(video) && <source src={narrowRendition(video)} media={NARROW_VIDEO_QUERY} type="video/mp4" />}
       <source src={video} type="video/mp4" />
     </video>
   </div>

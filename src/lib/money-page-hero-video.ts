@@ -14,7 +14,8 @@ type SavingConnection = { saveData?: boolean; effectiveType?: string };
 export function initMoneyHeroVideo(root: ParentNode = document) {
   const video = root.querySelector<HTMLVideoElement>("video[data-hero-video]");
   const frame = video?.closest<HTMLElement>(".auto-frame");
-  const source = video?.dataset.src;
+  const narrow = window.matchMedia("(max-width: 767px)").matches ? video?.dataset.srcNarrow : undefined;
+  const source = narrow ?? video?.dataset.src;
   if (!video || !frame || !source || !("IntersectionObserver" in window)) return;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");

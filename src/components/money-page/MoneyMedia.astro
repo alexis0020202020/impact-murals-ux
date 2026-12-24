@@ -16,6 +16,7 @@
  */
 import { Image } from "astro:assets";
 import { imageWidths } from "@/lib/automotive-media";
+import { narrowRendition } from "@/lib/video-renditions";
 import type { ResolvedMoneyMedia } from "@/lib/money-page-media";
 
 interface Props {
@@ -91,6 +92,7 @@ const play = subject ? `Play video: ${subject}` : "Play video";
         aria-hidden="true"
         data-auto-video
         data-src={video.src}
+        data-src-narrow={narrowRendition(video.src)}
       ></video>
       <button
         type="button"
