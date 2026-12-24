@@ -316,7 +316,7 @@ test("manual-upload output includes legacy offer redirects and security headers"
   for (const [oldSlug, offer] of Object.entries(legacyOfferRedirects)) {
     assert.ok(redirects.includes(`/what-we-do/${oldSlug}  /what-we-do/${offer}/  301!`));
   }
-  const headers = await readFile("public/_headers", "utf8");
+  const headers = (await readFile("public/_headers", "utf8")).replace(/\r\n/g, "\n");
   assert.ok(headers.includes("X-Content-Type-Options: nosniff"));
   assert.ok(headers.includes("/deploy-proof.json\n  X-Robots-Tag: noindex, nofollow"));
 });
