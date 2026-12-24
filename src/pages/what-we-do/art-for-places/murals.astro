@@ -97,7 +97,7 @@ const serviceSchema = {
   serviceType: "Mural design and hand-painted murals",
   description: muralsSeo.description,
   url: canonical,
-  provider: { "@type": "Organization", name: seo.organization.name, url: seo.canonicalBase },
+  provider: { "@type": "Organization", "@id": seo.organization.id, name: seo.organization.name, url: seo.canonicalBase },
   areaServed: [
     { "@type": "City", name: "Dubai" },
     { "@type": "City", name: "Abu Dhabi" },

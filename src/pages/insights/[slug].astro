@@ -10,6 +10,7 @@ import { editorialGraph } from "@/lib/relations";
 import { offers } from "@/content/offers";
 import { global } from "@/content/global";
 import { toJsonLd } from "@/lib/json-ld";
+import { seo } from "@/content/seo";
 import { commercialHubFor } from "@/content/commercial-hubs";
 
 /**
@@ -54,8 +55,11 @@ const articleSchema: Record<string, unknown> = {
   headline: entry.title,
   description: entry.description,
   datePublished: zoned(entry.publishAt),
-  author: { "@type": "Person", name: entry.author },
-  publisher: { "@type": "Organization", name: global.name },
+  /* A studio byline is the studio itself, never a person. */
+  author: entry.author.startsWith(global.name)
+    ? { "@type": "Organization", "@id": seo.organization.id, name: entry.author }
+    : { "@type": "Person", name: entry.author },
+  publisher: { "@type": "Organization", "@id": seo.organization.id, name: global.name },
   mainEntityOfPage: pageUrl(`/insights/${entry.slug}`, global.domain)
 };
 if (showUpdated) articleSchema.dateModified = zoned(entry.updatedAt);

@@ -10,6 +10,7 @@ import { editorialGraph } from "@/lib/relations";
 import { offers } from "@/content/offers";
 import { global } from "@/content/global";
 import { toJsonLd } from "@/lib/json-ld";
+import { seo } from "@/content/seo";
 import { commercialHubFor } from "@/content/commercial-hubs";
 
 /**
@@ -39,7 +40,7 @@ const schema: Record<string, unknown> = {
   description: page.description,
   url: pageUrl(`/${LANDING_SEGMENT}/${page.slug}`, global.domain),
   ...(page.libraryUpdated ? { dateModified: `${page.libraryUpdated}T00:00:00+04:00` } : {}),
-  publisher: { "@type": "Organization", name: global.name }
+  publisher: { "@type": "Organization", "@id": seo.organization.id, name: global.name }
 };
 ---
 

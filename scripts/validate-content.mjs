@@ -8,6 +8,9 @@
  *
  * It checks, in order:
  *   - per page: canonical, description, exactly one h1, no fixture content
+ *   - structured data that parses, and no studio byline typed as a person
+ *   - the pages that sell the studio still exist and are still indexable
+ *   - no template-filled text (the rule that withholds the generated guides)
  *   - internal links that point nowhere
  *   - reachability: every page must be findable by following links from /
  *   - the sitemap index and its sub-sitemaps
@@ -54,6 +57,52 @@ function normaliseHref(href) {
   const clean = href.split("#")[0].split("?")[0];
   if (!clean.startsWith("/")) return null;
   return clean.replace(/\/$/, "") || "/";
+}
+
+/*
+  The pages that bring enquiries. A build that loses one, or tells search engines
+  to drop it, must not replace the site that is online. Removing a route here is
+  a decision of the site's owner.
+*/
+const PROTECTED = [
+  "/",
+  "/what-we-do",
+  "/what-we-do/art-for-places/murals",
+  "/what-we-do/public-art/large-scale-murals",
+  "/what-we-do/art-for-brands/live-painting",
+  "/what-we-do/art-for-brands/creative-workshops",
+  "/what-we-do/art-for-brands/product-customisation",
+  "/what-we-do/art-for-brands/brand-activations",
+  "/gcc",
+  "/saudi-arabia/murals",
+  "/saudi-arabia/live-painting",
+  "/qatar",
+  "/kuwait",
+  "/studio",
+  "/discuss-a-project"
+];
+
+/** The same test the publishing rule applies to source text, read from the built page. */
+function repeatsItsHeadings(html) {
+  const plain = (value) =>
+    value
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&#x27;|&#39;/g, "'")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  let sections = 0;
+  let repeating = 0;
+  for (const block of html.split(/(?=<h[234][\s>])/)) {
+    const match = block.match(/^<h([234])[^>]*>([\s\S]*?)<\/h\1>/);
+    if (!match) continue;
+    const heading = plain(match[2]).replace(/[?:.!\s]+$/, "");
+    if (!heading) continue;
+    sections += 1;
+    if (plain(block.slice(match[0].length)).split(heading).length - 1 >= 2) repeating += 1;
+  }
+  return repeating >= 3 && repeating / sections >= 0.4;
 }
 
 const ASSET = /\.(svg|png|jpe?g|webp|avif|gif|css|js|xml|txt|ico|json|woff2?|pdf)$/i;
@@ -110,6 +159,28 @@ for (const file of files) {
     }
   }
 
+  for (const match of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+    let data;
+    try {
+      data = JSON.parse(match[1]);
+    } catch {
+      problems.push(`${route}: structured data is not valid JSON.`);
+      continue;
+    }
+    if (data.author?.["@type"] === "Person" && /^impact murals/i.test(data.author.name ?? "")) {
+      problems.push(`${route}: the studio byline is declared as a person in structured data.`);
+    }
+  }
+
+  if (!isStressBuild && /^\/(guides|insights)\/(?!page\/)./.test(route)) {
+    const article = html.match(/<article[\s>][\s\S]*<\/article>/)?.[0];
+    if (article && repeatsItsHeadings(article)) {
+      problems.push(`${route}: template-filled text (sections keep repeating their own heading).`);
+    }
+  }
+
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+
   const links = new Set();
   for (const match of html.matchAll(/href="(\/[^"]*)"/g)) {
     const href = normaliseHref(match[1]);
@@ -136,7 +207,24 @@ for (const file of files) {
     }
   }
 
-  pages.set(route, { canonical, noindex, links });
+  pages.set(route, { canonical, noindex, links, title });
+}
+
+/* -------------------------------------------------------- protected pages */
+
+for (const route of PROTECTED) {
+  const page = pages.get(route);
+  if (!page) problems.push(`${route}: a page that brings enquiries is missing from the build.`);
+  else if (page.noindex) problems.push(`${route}: a page that brings enquiries is marked noindex.`);
+}
+
+/* Titles typed in the editorial source can collide: reported, never blocking. */
+const titles = new Map();
+for (const [route, page] of pages) {
+  if (page.noindex || !page.title) continue;
+  if (titles.has(page.title)) {
+    warnings.push(`${route}: same title as ${titles.get(page.title)}.`);
+  } else titles.set(page.title, route);
 }
 
 /* ----------------------------------------------------------- reachability */

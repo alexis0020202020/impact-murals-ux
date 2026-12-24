@@ -12,6 +12,8 @@ export const seo = {
   defaultOgImage: "/assets/social/impact-murals-share.jpg",
 
   organization: {
+    /* One identifier, so every page's structured data points at the same studio. */
+    id: `${global.domain}/#organization`,
     name: global.name,
     legalName: "REPLACE_IF_REQUIRED",
     email: global.contact.email,

@@ -64,6 +64,7 @@ const ogImageUrl = new URL(ogImage, seo.canonicalBase).toString();
 const organizationSchema: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": seo.organization.id,
   name: seo.organization.name,
   url: seo.canonicalBase,
   description: seo.defaultDescription,
@@ -85,7 +86,8 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: seo.siteName,
-  url: seo.canonicalBase
+  url: seo.canonicalBase,
+  publisher: { "@id": seo.organization.id }
 };
 ---
 

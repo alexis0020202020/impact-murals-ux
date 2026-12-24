@@ -124,7 +124,7 @@ const serviceSchema = {
   serviceType: config.schema.serviceType,
   description: content.description,
   url: canonical,
-  provider: { "@type": "Organization", name: seo.organization.name, url: seo.canonicalBase },
+  provider: { "@type": "Organization", "@id": seo.organization.id, name: seo.organization.name, url: seo.canonicalBase },
   areaServed: config.schema.areas.map((entry) => ({ "@type": entry.type, name: entry.name }))
 };
 ---
