@@ -1,0 +1,67 @@
+/*
+  Guides and articles on the money page base (automotive.css, money-page.css,
+  murals.css, money-pages.css, imported before this file).
+
+  The one difference with a money page: the headline is a full sentence, often
+  two or three lines, so it is set smaller and the stage grows with its words
+  instead of holding a fixed height.
+*/
+
+.editorial-page .murals-hero .murals-hero-stage {
+  height: auto;
+  min-height: clamp(30rem, 70svh, 38rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.editorial-page .murals-hero .murals-hero-overlay {
+  position: relative;
+  inset: auto;
+  padding-top: clamp(9rem, 26svh, 13rem);
+}
+
+.editorial-page .murals-hero .murals-hero-title {
+  font-size: clamp(1.75rem, 7.6vw, 2.5rem);
+  line-height: 0.98;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.editorial-page .murals-hero .murals-hero-sub {
+  font-size: clamp(1rem, 4.2vw, 1.1875rem);
+}
+
+/* A wrapped headline leaves the small mark no line of its own on a phone. */
+.editorial-page .murals-hero-logo {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .editorial-page .murals-hero .murals-hero-stage {
+    --film-w: 52vw;
+    min-height: clamp(34rem, 68svh, 44rem);
+  }
+
+  .editorial-page .murals-hero .murals-hero-title,
+  .editorial-page .murals-hero .murals-hero-sub {
+    max-width: min(100%, 56vw);
+  }
+
+  .editorial-page .murals-hero .murals-hero-title {
+    font-size: clamp(2.25rem, 3.9vw, 3.75rem);
+  }
+
+  .editorial-page .murals-hero .murals-hero-sub {
+    font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  }
+
+  .editorial-page .murals-hero-logo {
+    display: block;
+  }
+}
+
+/* The text keeps the site's own article typography. */
+.editorial-page .editorial-body .article-body {
+  max-width: 68ch;
+}

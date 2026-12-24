@@ -104,6 +104,10 @@ export interface ContentRecord extends Publishable {
    * Templates do not expose this automatically.
    */
   intent?: string;
+  /** Date of the repository library text now rendered for this page. */
+  libraryUpdated?: string;
+  /** The page exists only in the repository library, not in Airtable. */
+  libraryOnly?: boolean;
 }
 
 /** What a source adapter must provide. */

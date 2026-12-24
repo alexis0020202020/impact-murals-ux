@@ -72,6 +72,9 @@ export function versionOf(record: ContentRecord): string {
 }
 
 export function buildManifest(published: ContentRecord[], allRecords: ContentRecord[] = published): DeployManifest {
+  /* Library-only pages have no Airtable row, so there is nothing to confirm for them. */
+  published = published.filter((record) => !record.libraryOnly);
+  allRecords = allRecords.filter((record) => !record.libraryOnly);
   const publishedIds = new Set(published.map((record) => record.id));
   return {
     schemaVersion: 2,

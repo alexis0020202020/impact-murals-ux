@@ -1,0 +1,91 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import ProjectCta from "@/components/ProjectCta.astro";
+import { commercialHubs } from "@/content/commercial-hubs";
+import { offers } from "@/content/offers";
+import { breadcrumbsFor, publishedOfType, sectionSegment } from "@/lib/routes";
+
+/**
+ * Every published guide and article, grouped under the service it supports.
+ *
+ * The two indexes are paginated by date, so an older page sits many clicks
+ * deep. This page keeps each one two clicks from the homepage and next to the
+ * service it belongs to.
+ */
+const published = [...(await publishedOfType("guide")), ...(await publishedOfType("insight"))]
+  .filter((entry) => !entry.noIndex && !entry.isTestFixture)
+  .sort((a, b) => a.title.localeCompare(b.title));
+
+const hubCodes = new Set(commercialHubs.map((hub) => hub.code));
+
+const groups = offers.map((offer) => ({
+  offer,
+  hubs: commercialHubs
+    .filter((hub) => hub.href.includes(`/${offer.slug}/`))
+    .map((hub) => ({ hub, entries: published.filter((entry) => entry.commercialHubCode === hub.code) }))
+    .filter((group) => group.entries.length > 0),
+  rest: published.filter(
+    (entry) => entry.offer === offer.key && !hubCodes.has(entry.commercialHubCode ?? "")
+  )
+}));
+
+const trail = await breadcrumbsFor("/topics");
+const href = (entry: (typeof published)[number]) => `/${sectionSegment(entry.type)}/${entry.slug}`;
+const lead =
+  "Guides and articles from the studio, grouped by the service they support: murals, live art, workshops, customisation, commissioned artwork and public art.";
+---
+
+<BaseLayout title="Guides and Articles by Topic" description={lead}>
+  <Breadcrumbs trail={trail} />
+  <PageHeader eyebrow="TOPICS" heading="Browse by topic" lead={lead} />
+
+  <div class="px-[var(--gutter)] pb-24 md:pb-28">
+    <nav aria-label="Offers" class="flex flex-wrap gap-x-8 gap-y-3">
+      {groups.map(({ offer }) => (
+        <a href={`#${offer.slug}`} class="cta-secondary text-[11px]">{offer.shortTitle}</a>
+      ))}
+    </nav>
+
+    {groups.map(({ offer, hubs, rest }) => (
+      <section id={offer.slug} class="mt-16 md:mt-20">
+        <h2 class="headline-display text-[7vw] sm:text-[4.6vw] md:text-[2.6vw]">{offer.shortTitle}</h2>
+
+        {hubs.map(({ hub, entries }) => (
+          <div class="mt-10 border-t border-stone-line/50 pt-6">
+            <h3 class="font-body text-[18px] text-ink">
+              <a href={hub.href}>{hub.title}</a>
+            </h3>
+            <ul class="mt-4 grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-2">
+              {entries.map((entry) => (
+                <li>
+                  <a href={href(entry)} class="font-body text-[15px] leading-relaxed text-stone hover:text-ink">
+                    {entry.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {rest.length > 0 && (
+          <div class="mt-10 border-t border-stone-line/50 pt-6">
+            <h3 class="font-body text-[18px] text-ink">More on {offer.shortTitle}</h3>
+            <ul class="mt-4 grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-2">
+              {rest.map((entry) => (
+                <li>
+                  <a href={href(entry)} class="font-body text-[15px] leading-relaxed text-stone hover:text-ink">
+                    {entry.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <ProjectCta />
+</BaseLayout>

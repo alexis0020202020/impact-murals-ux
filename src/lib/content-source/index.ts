@@ -5,6 +5,7 @@ import { stressRecords, stressCountFromEnv } from "./stress";
 import { resolveSourceConfig } from "./config";
 import { validateBatch, validateForPublication, hasErrors, formatIssues } from "./validate";
 import { applyQuarantine, isQuarantined } from "./quarantine";
+import { applyLibrary, readLibrary, readLibraryConfig } from "./library";
 import { isPreviewEnvironment, isPublic } from "@/lib/publishing";
 
 /**
@@ -52,7 +53,7 @@ export async function loadContentRecords(): Promise<ContentRecord[]> {
   const { mode, paused } = resolveSourceConfig(isProduction);
 
   if (mode === "fixtures") {
-    cached = fixtureRecords;
+    cached = withLibrary(fixtureRecords);
     return cached;
   }
 
@@ -75,6 +76,13 @@ export async function loadContentRecords(): Promise<ContentRecord[]> {
   guardAgainstEmptySnapshot(records);
   cached = finalise(records, paused, isPreviewEnvironment);
   return cached;
+}
+
+/** Adds the repository library, when it is switched on. */
+function withLibrary(records: ContentRecord[]): ContentRecord[] {
+  const config = readLibraryConfig();
+  if (!config.enabled) return records;
+  return applyLibrary(records, readLibrary(), config);
 }
 
 /**
@@ -103,9 +111,15 @@ function finalise(
     );
   }
 
-  const screened = applyQuarantine(records);
+  /* The library is laid over the screened rows: a rewritten text replaces a withheld one. */
+  const screened = withLibrary(applyQuarantine(records));
   const withheld = records.filter(isQuarantined).length;
-  if (withheld) console.warn(`[content] ${withheld} record(s) withheld by the quarantine rule.`);
+  if (withheld) console.warn(`[content] ${withheld} record(s) caught by the quarantine rule.`);
+
+  const merged = validateBatch(screened.filter((record) => isPublic(record, new Date(), false)));
+  if (hasErrors(merged)) {
+    throw new Error("The editorial library conflicts with the source. Nothing was published.\n" + formatIssues(merged));
+  }
 
   const goingLive = screened.filter((record) => isPublic(record, new Date(), false));
   const publicationIssues = goingLive.flatMap(validateForPublication);

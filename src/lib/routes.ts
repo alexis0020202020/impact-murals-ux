@@ -66,6 +66,7 @@ const staticRoutes: Array<Omit<RouteEntry, "group" | "noIndex" | "inSitemap">> =
   { path: "/what-we-do", label: "What We Do", parent: "/" },
   { path: "/studio", label: "Studio", parent: "/" },
   { path: "/discuss-a-project", label: "Discuss a Project", parent: "/" },
+  { path: "/topics", label: "Topics", parent: "/" },
   { path: "/automotive", label: "Automotive", parent: "/", canonicalUrl: AUTOMOTIVE_CANONICAL },
   /* The regional money pages (src/pages/[...money].astro): the GCC hub, then one page per market under it. */
   { path: "/gcc", label: "GCC", parent: "/" },
@@ -99,6 +100,8 @@ export function pageSlice<T>(items: T[], page: number, perPage: number = PER_PAG
  * technical cell is touched and would misreport a change, so none is used here.
  */
 export function reliableLastmod(record: ContentRecord): string | undefined {
+  // A library text carries the real date it was written or revised.
+  if (record.libraryUpdated) return record.libraryUpdated;
   // The stored date belongs to the confirmed version, not a subsequent edit.
   if (!record.liveVersion || record.liveVersion !== versionOf(record)) return undefined;
   const value = record.contentChangedAt;

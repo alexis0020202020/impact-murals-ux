@@ -1,0 +1,147 @@
+---
+/**
+ * The shell of every guide and article: the validated Murals page's own blocks
+ * around the text, so a visitor who lands here from a search reaches a studio
+ * page and not a bare column of copy.
+ *
+ * Order: the opening (the pillar film with the headline over it), the first call
+ * to action, the strip of marks, the text, the service and related pages, the
+ * close with the brief and the direct routes, the breadcrumb at the foot.
+ *
+ * The page's long sales sections (process, sectors, pricing, questions) are not
+ * repeated here: the same copy on hundreds of pages would be duplicate content.
+ */
+import "@/styles/automotive.css";
+import "@/styles/money-page.css";
+import "@/styles/murals.css";
+import "@/styles/money-pages.css";
+import "@/styles/editorial.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import FragmentMotion from "@/components/FragmentMotion.astro";
+import HeroLogo from "@/components/HeroLogo.astro";
+import Cta from "@/components/murals/Cta.astro";
+import Brands from "@/components/murals/Brands.astro";
+import Related from "@/components/murals/Related.astro";
+import ContactCta from "@/components/murals/ContactCta.astro";
+import Tight from "@/components/automotive/Tight.astro";
+import { getOfferByKey, type OfferKey } from "@/content/offers";
+import { capabilityServices, offerServices } from "@/content/brief";
+import { editorialClose, editorialRelated } from "@/content/editorial-commercial";
+import { related } from "@/content/murals";
+import { narrowRendition } from "@/lib/video-renditions";
+import type { EditorialGraph } from "@/lib/relations";
+import type { RouteEntry } from "@/lib/routes";
+
+interface Props {
+  kind: "guide" | "insight";
+  title: string;
+  seoTitle?: string;
+  description: string;
+  offer: OfferKey;
+  hub?: { title: string; href: string };
+  trail: RouteEntry[];
+  graph: EditorialGraph;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { kind, title, seoTitle, description, offer, hub, trail, graph, image, noindex } = Astro.props;
+
+/* The pillar's own film, as before: one per offer, never a silent page without it. */
+const family = getOfferByKey(offer);
+const video = family?.image.video;
+const poster = family?.image.poster;
+if (!family || !video || !poster) {
+  throw new Error(`[EditorialPage] "${offer}" has no pillar film. An editorial page is never built without it.`);
+}
+
+/* The brief opens on the service of the page's hub, else of its offer. */
+const service = (hub && capabilityServices[hub.href.replace("/what-we-do/", "")]) || offerServices[offer];
+
+const serviceLink = hub
+  ? { title: `The service: ${hub.title}`, href: hub.href }
+  : { title: `The service: ${family.title}`, href: `/what-we-do/${family.slug}` };
+const links = [
+  serviceLink,
+  ...(graph.parent ? [graph.parent] : []),
+  ...graph.children,
+  ...graph.related
+].filter((item, index, all) => all.findIndex((other) => other.href === item.href) === index);
+---
+
+<BaseLayout title={seoTitle || title} description={description} ogImage={image} noindex={noindex} colorScheme="only light">
+  <div class="auto-page mp-page murals-page money-page editorial-page">
+    <section class="murals-hero murals-hero--portrait surface-dark" aria-labelledby="editorial-title">
+      <div class="murals-hero-stage">
+        <div class="auto-frame murals-hero-film" data-editorial-family-video={offer} data-media-state="video" data-video-state="idle">
+          <img src={poster} alt={`${family.shortTitle}: the studio at work`} loading="eager" fetchpriority="high" decoding="async" />
+          <video
+            class="auto-video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            disablepictureinpicture
+            disableRemotePlayback
+            tabindex="-1"
+            aria-hidden="true"
+            data-hero-video
+            data-src={video}
+            data-src-narrow={narrowRendition(video)}
+          ></video>
+          <button
+            type="button"
+            class="auto-video-toggle"
+            hidden
+            aria-label="Pause video: Studio film"
+            data-video-toggle
+            data-label-pause="Pause video: Studio film"
+            data-label-play="Play video: Studio film"
+          >
+            <span class="auto-video-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+        <div class="murals-hero-scrim" aria-hidden="true"></div>
+
+        <div class="murals-hero-overlay">
+          <div class="auto-wrap">
+            <h1 id="editorial-title" class="headline-display murals-hero-title">{title}</h1>
+            <p class="murals-hero-sub"><Tight text={description} /></p>
+            <HeroLogo class="murals-hero-logo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Cta service={service} track={kind} />
+    <Brands />
+
+    <section class="auto-section editorial-body">
+      <div class="auto-wrap">
+        <slot />
+      </div>
+    </section>
+
+    <Related heading={related.heading} intro={editorialRelated} items={links} from="paper" />
+    <ContactCta data={editorialClose(offer)} service={service} track={kind} from="soft" />
+  </div>
+
+  <div class="murals-crumbs">
+    <Breadcrumbs trail={trail} currentLabel={title} />
+  </div>
+
+  <slot name="schema" />
+  <FragmentMotion />
+</BaseLayout>
+
+<script>
+  import { initAutomotiveVideo } from "@/lib/automotive-video";
+  import { initMoneyPageMotion } from "@/lib/money-page-motion";
+  import { initMoneyHeroVideo } from "@/lib/money-page-hero-video";
+  import { initCtaGrow } from "@/lib/money-page-cta-grow";
+  initAutomotiveVideo(document);
+  initMoneyHeroVideo(document);
+  initMoneyPageMotion(document);
+  initCtaGrow(document);
+</script>
