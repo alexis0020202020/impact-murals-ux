@@ -833,6 +833,7 @@ export class BriefApp {
     this.serverError = "";
     this.index = this.steps.length;
     this.render(1);
+    if (!preview) document.dispatchEvent(new CustomEvent("impact:enquiry-sent"));
     this.afterStepChange();
   }
 }

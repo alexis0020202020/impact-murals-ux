@@ -40,7 +40,9 @@ export const global = {
   },
 
   /** Empty until real, permitted social accounts are confirmed. */
-  socialLinks: [] as Array<{ label: string; href: string }>,
+  socialLinks: [
+    { label: "Instagram", href: "https://www.instagram.com/impactmurals/" }
+  ] as Array<{ label: string; href: string }>,
 
   form: {
     /**

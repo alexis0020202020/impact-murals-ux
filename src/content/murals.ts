@@ -60,7 +60,7 @@ export type MuralsSlot = keyof typeof muralsMedia;
 export const muralsSeo = {
   title: "Mural Artists in Dubai | Commercial Murals | Impact Murals",
   description:
-    "Artist-led mural design and hand-painted artwork for offices, restaurants, retail and commercial spaces in Dubai, Abu Dhabi and across the UAE.",
+    "Artist-led mural design and hand-painted wall art for offices, restaurants, retail and commercial spaces in Dubai, Abu Dhabi and across the UAE.",
   /** The offer this page belongs to. */
   offerKey: "art-for-places",
   /** The brief service its calls to action open (src/content/brief.ts). */

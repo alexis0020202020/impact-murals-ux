@@ -1,4 +1,5 @@
 ---
+import { measurementId } from "@/lib/measurement";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { breadcrumbsFor } from "@/lib/routes";
@@ -26,7 +27,15 @@ const sections = [
   {
     heading: "Cookies",
     body: "This website does not use advertising or analytics cookies."
-  }
+  },
+  ...(measurementId
+    ? [
+        {
+          heading: "Visit measurement",
+          body: "We use Umami to count visits and contact actions, such as opening the enquiry form or a WhatsApp link. It sets no cookies and we do not send it anything you type."
+        }
+      ]
+    : [])
 ];
 ---
 

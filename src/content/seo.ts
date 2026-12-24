@@ -9,7 +9,7 @@ export const seo = {
     "Impact Murals: Art Direction & Production Studio, Dubai",
   defaultDescription:
     "Art direction and production for site-specific art, public interventions, brand environments and large-scale murals across the UAE.",
-  defaultOgImage: "/assets/social/impact-murals-og-placeholder.svg",
+  defaultOgImage: "/assets/social/impact-murals-share.jpg",
 
   organization: {
     name: global.name,

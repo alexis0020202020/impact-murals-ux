@@ -7,6 +7,7 @@ import { seo } from "@/content/seo";
 import { global } from "@/content/global";
 import { toJsonLd } from "@/lib/json-ld";
 import { pageUrl } from "@/lib/urls";
+import { measurementId } from "@/lib/measurement";
 
 interface Props {
   title?: string;
@@ -67,6 +68,7 @@ const organizationSchema: Record<string, unknown> = {
   url: seo.canonicalBase,
   description: seo.defaultDescription,
   logo: new URL("/assets/logo/impact-murals.svg", seo.canonicalBase).toString(),
+  image: new URL(seo.defaultOgImage, seo.canonicalBase).toString(),
   email: seo.organization.email,
   telephone: seo.organization.telephone,
   address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
@@ -122,5 +124,11 @@ const websiteSchema = {
       {!minimal && <Footer />}
     </div>
     <BriefLauncher />
+    {measurementId && (
+      <Fragment>
+        <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={measurementId} data-domains="www.impactmurals.ae" data-do-not-track="true"></script>
+        <script is:inline defer src="/js/measure.js"></script>
+      </Fragment>
+    )}
   </body>
 </html>

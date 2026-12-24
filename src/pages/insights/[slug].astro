@@ -48,17 +48,22 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   year: "numeric"
 });
 
+// A bare calendar date is read as Dubai midnight: search engines ask for a
+// time zone, and the publishing day is the Dubai one.
+const zoned = (value?: string) =>
+  value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00+04:00` : value;
+
 const articleSchema: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: entry.title,
   description: entry.description,
-  datePublished: entry.publishAt,
+  datePublished: zoned(entry.publishAt),
   author: { "@type": "Person", name: entry.author },
   publisher: { "@type": "Organization", name: global.name },
   mainEntityOfPage: pageUrl(`/insights/${entry.slug}`, global.domain)
 };
-if (showUpdated) articleSchema.dateModified = entry.updatedAt;
+if (showUpdated) articleSchema.dateModified = zoned(entry.updatedAt);
 if (entry.image?.src) articleSchema.image = entry.image.src;
 ---
 
