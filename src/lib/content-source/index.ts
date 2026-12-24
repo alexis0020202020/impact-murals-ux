@@ -4,6 +4,7 @@ import { fixtureRecords } from "./fixtures";
 import { stressRecords, stressCountFromEnv } from "./stress";
 import { resolveSourceConfig } from "./config";
 import { validateBatch, validateForPublication, hasErrors, formatIssues } from "./validate";
+import { applyQuarantine, isQuarantined } from "./quarantine";
 import { isPreviewEnvironment, isPublic } from "@/lib/publishing";
 
 /**
@@ -102,7 +103,11 @@ function finalise(
     );
   }
 
-  const goingLive = records.filter((record) => isPublic(record, new Date(), false));
+  const screened = applyQuarantine(records);
+  const withheld = records.filter(isQuarantined).length;
+  if (withheld) console.warn(`[content] ${withheld} record(s) withheld by the quarantine rule.`);
+
+  const goingLive = screened.filter((record) => isPublic(record, new Date(), false));
   const publicationIssues = goingLive.flatMap(validateForPublication);
   if (hasErrors(publicationIssues)) {
     throw new Error(
@@ -116,7 +121,7 @@ function finalise(
     console.warn(`[content] ${warnings.length} warning(s):\n${formatIssues(warnings)}`);
   }
 
-  const usable = applyPause(records, paused);
+  const usable = applyPause(screened, paused);
 
   return withFixtures ? [...usable, ...fixtureRecords] : usable;
 }

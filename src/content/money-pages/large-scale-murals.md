@@ -231,9 +231,9 @@ A hand-painted mural suits a composition developed for the surface, with artist-
 
 For more specific site types and related creative programmes:
 
-- [Art and murals for farms, factories and production-site visitor experiences in the UAE](/guides/art-murals-for-farms-factories-and-production-site-visitor-experiences-uae)
-- [Participatory art and creative workshops for seasonal destinations and themed attractions in the UAE](/guides/participatory-art-creative-workshops-for-seasonal-destinations-themed-attractions-in-the-uae)
-- [Art-led awareness programmes for recycling operators in the UAE](/guides/when-recycling-operators-running-art-led-awareness-programmes-should-use-art-commercial-trigger-scenarios-uae)
+- [Boundary and compound wall murals in the UAE](/guides/boundary-compound-wall-murals-uae)
+- [Underpass and tunnel murals in the UAE](/guides/underpass-tunnel-murals-uae)
+- [Basketball court murals in Dubai](/guides/basketball-court-murals-dubai)
 
 For artwork commissioned for workplaces, retail, hospitality and other commercial interiors, explore our [custom commercial murals service](/what-we-do/art-for-places/murals).
 
