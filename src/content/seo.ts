@@ -16,7 +16,8 @@ export const seo = {
     legalName: "REPLACE_IF_REQUIRED",
     email: global.contact.email,
     telephone: global.contact.phone,
-    areaServed: [global.areaServed]
+    /* The countries the published service pages already name. */
+    areaServed: [global.areaServed, "Saudi Arabia", "Qatar", "Kuwait"]
   }
 } as const;
 

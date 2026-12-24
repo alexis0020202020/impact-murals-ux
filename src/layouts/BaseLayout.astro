@@ -66,6 +66,10 @@ const organizationSchema: Record<string, unknown> = {
   name: seo.organization.name,
   url: seo.canonicalBase,
   description: seo.defaultDescription,
+  logo: new URL("/assets/logo/impact-murals.svg", seo.canonicalBase).toString(),
+  email: seo.organization.email,
+  telephone: seo.organization.telephone,
+  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
   areaServed: seo.organization.areaServed
 };
 // Omitted while empty, so no unconfirmed profile is ever claimed. Populates
