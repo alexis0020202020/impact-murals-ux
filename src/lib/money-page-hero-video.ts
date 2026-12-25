@@ -97,6 +97,8 @@ export function initMoneyHeroVideo(root: ParentNode = document) {
 
   const begin = () => {
     if (stopped) return;
+    // public/hero-film.js may have started the film before this script: a failure then went unheard here.
+    if (video.error) return stop();
     ready = true;
     if (toggle) toggle.hidden = false;
     syncToggle();
