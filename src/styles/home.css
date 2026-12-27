@@ -318,3 +318,107 @@
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------- opening over the studio film */
+
+.home-film .murals-hero-stage {
+  height: clamp(24rem, 52svh, 32rem);
+}
+
+.home-film-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(1.25rem, 4svh, 2.5rem);
+  pointer-events: none;
+}
+
+.home-film .hero-logo.home-film-logo {
+  width: min(56vw, 20rem);
+  color: var(--color-paper-bright);
+}
+
+.home-film .home-film-title {
+  max-width: 17ch;
+  margin: clamp(0.875rem, 2.4svh, 1.5rem) 0 0;
+  font-size: clamp(1.5rem, 7vw, 2.125rem);
+  line-height: 0.95;
+  color: var(--color-paper-bright);
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+.home-film-foot {
+  padding-block: 0.5rem 2.25rem;
+  background: var(--color-ink);
+  color: var(--color-paper-bright);
+}
+
+.home-film .hm-index,
+.home-film .hm-index li,
+.home-film .hm-index-link {
+  border-color: color-mix(in srgb, var(--color-paper) 22%, transparent);
+}
+
+.home-film .hm-index-link {
+  color: var(--color-paper-bright);
+}
+
+.home-film .hm-index-n {
+  color: var(--color-signal);
+}
+
+.home-film-row {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+/* On a phone the buttons come before the paragraph, so the main one stays on the first screen. */
+@media (max-width: 767px) {
+  .home-film-text {
+    order: 1;
+  }
+}
+
+.home-film-text {
+  max-width: 31rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-paper) 78%, transparent);
+}
+
+.home-film-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .home-film .murals-hero-stage {
+    height: clamp(30rem, 67svh, 46rem);
+  }
+
+  .home-film .hero-logo.home-film-logo {
+    width: min(38vw, 34rem);
+  }
+
+  .home-film .home-film-title {
+    font-size: clamp(1.875rem, 2.7vw, 3rem);
+  }
+
+  .home-film .hm-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-film-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 3rem;
+  }
+}

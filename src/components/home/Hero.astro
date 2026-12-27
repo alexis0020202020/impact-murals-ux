@@ -1,61 +1,73 @@
 ---
 import { homepage } from "@/content/homepage";
 import { offers } from "@/content/offers";
+import { studio } from "@/content/studio";
+import { narrowRendition } from "@/lib/video-renditions";
 import HeroLogo from "../HeroLogo.astro";
 import Contact from "../Contact.astro";
-import ImpactFragment from "../ImpactFragment.astro";
+import Brands from "../murals/Brands.astro";
+import "@/styles/automotive.css";
+import "@/styles/money-page.css";
+import "@/styles/murals.css";
 
 const { hero } = homepage;
+const film = studio.media.video;
+/* The film's first frame at the film's own size (src/components/editorial/EditorialPage.astro does the same). */
+const frame = studio.media.poster.replace(/-poster\.jpg$/, "-frame.jpg");
 ---
 
-<section
-  id="hero"
-  class="relative overflow-hidden px-[var(--gutter)] pb-14 pt-6 md:pb-10 md:pt-8"
-  data-hero
->
-  <div class="relative mx-auto max-w-[1800px]">
-    <!--
-      Desktop-only decorative presence (mobile untouched, per this pass's
-      scope: `hidden md:block` on both, matching the same pattern already
-      used by PointOfView/HowWeJoin/StudioMoment's own primary fragment).
-      The reading group below tops out at max-w-[40rem] and the logo at
-      max-w-[720px], leaving wide desktop viewports with a large empty
-      right-hand field that the hero currently uses for nothing — these sit
-      in it, secondary to the logo (low opacity, well clear of the wordmark,
-      title and buttons), one large and mostly off the right edge near the
-      logo, one smaller lower down near the contact row, giving the top of
-      the page the same layered, asymmetric depth every other section on
-      this page already has.
-    -->
-    <ImpactFragment fragment="09" drift={90} driftX={40} rotate={15} class="pointer-events-none absolute -right-[8vw] top-[0%] hidden w-[24vw] text-ink opacity-[0.07] md:block" />
-    <ImpactFragment fragment="11" drift={80} driftX={-34} rotate={-14} class="pointer-events-none absolute -right-[1vw] top-[46%] hidden w-[10vw] text-signal opacity-[0.22] md:block" />
-    <ImpactFragment fragment="11" drift={90} driftX={-30} rotate={-18} class="pointer-events-none absolute -right-[4vw] top-[1%] w-[18vw] text-signal opacity-[0.2] md:hidden" />
+{/*
+  The opening, on the pattern of the service pages: the studio film across the width
+  with the animated mark and the headline over it, then the three offers and the
+  contact routes on the ink, then the strip of marks.
+*/}
+<div class="auto-page murals-page home-film" data-hero>
+  <section id="hero" class="murals-hero surface-dark" aria-labelledby="home-title">
+    <div class="murals-hero-stage">
+      <div class="auto-frame murals-hero-film" data-media-state="video" data-video-state="idle">
+        <img src={frame} alt="The studio at work" loading="eager" fetchpriority="high" decoding="async" />
+        <video
+          class="auto-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          disableRemotePlayback
+          tabindex="-1"
+          aria-hidden="true"
+          data-hero-video
+          data-src={film}
+          data-src-narrow={narrowRendition(film)}
+        ></video>
+        <button
+          type="button"
+          class="auto-video-toggle"
+          hidden
+          aria-label="Pause video: Studio film"
+          data-video-toggle
+          data-label-pause="Pause video: Studio film"
+          data-label-play="Play video: Studio film"
+        >
+          <span class="auto-video-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <script is:inline src="/hero-film.js"></script>
+      </div>
+      <div class="murals-hero-scrim" aria-hidden="true"></div>
 
-    <HeroLogo class="w-[76vw] max-w-[720px] sm:w-[62vw] md:w-[50vw] lg:w-[44vw]" />
+      <div class="home-film-overlay">
+        <div class="auto-wrap">
+          <HeroLogo class="home-film-logo" />
+          <h1 id="home-title" data-hero-copy class="headline-display home-film-title">{hero.headline}</h1>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!--
-      One left-aligned reading group: title, description and the three
-      contact actions belong together, at a generous but comfortable width —
-      not the old narrow right-hand column. The logo above is back to its
-      long-standing validated size (restored after an intermediate pass over-
-      shrunk it to force everything above the fold); the group below is
-      rebalanced around it instead, and a short natural scroll on shorter
-      screens is accepted rather than compressing the logo again.
-    -->
-    <div class="mt-8 max-w-[40rem] md:mt-10">
-      <h1
-        data-hero-copy
-        class="headline-display max-w-[13ch] text-[11.5vw] sm:text-[7.6vw] md:text-[3.6vw] lg:text-[3.1vw]"
-      >
-        {hero.headline}
-      </h1>
-
-      <p data-hero-copy class="body-copy mt-5 max-w-[31rem] text-[16px] md:mt-6">
-        {hero.supportingText}
-      </p>
-
-      <!-- The three offers come before the contact row: on a phone they are on the first screen. -->
-      <nav data-hero-copy aria-label="Go straight to an offer" class="mt-6 md:mt-7">
+  <div class="home-film-foot surface-dark">
+    <div class="auto-wrap">
+      {/* The three offers come before the contact row: on a phone they are on the first screen. */}
+      <nav data-hero-copy aria-label="Go straight to an offer">
         <ul class="hm-index">
           {offers.map((offer, index) => (
             <li>
@@ -71,24 +83,28 @@ const { hero } = homepage;
         </ul>
       </nav>
 
-      <div data-hero-copy class="mt-6 md:mt-7">
-        <Contact primaryLabel="DISCUSS A PROJECT" />
+      <div class="home-film-row">
+        <p data-hero-copy class="home-film-text">{hero.supportingText}</p>
+        <div data-hero-copy>
+          <Contact primaryLabel="DISCUSS A PROJECT" />
+        </div>
       </div>
 
-      <div data-hero-copy class="mt-6">
-        <a href="#offers" class="editorial-link">Explore what we do <span aria-hidden="true">↓</span></a>
+      <div class="home-film-notes">
+        <a href="#offers" data-hero-copy class="editorial-link">Explore what we do <span aria-hidden="true">↓</span></a>
+        <p data-hero-copy class="image-note">ARTIST-LED / UAE · ART DIRECTION · ARTISTS · PRODUCTION</p>
       </div>
-    </div>
-
-    <div class="mt-10 flex items-end justify-between border-t border-ink/15 pt-3 md:mt-12">
-      <p data-hero-copy class="image-note">ARTIST-LED / UAE</p>
-      <p data-hero-copy class="image-note hidden text-right sm:block">ART DIRECTION · ARTISTS · PRODUCTION</p>
     </div>
   </div>
-</section>
+
+  <Brands />
+</div>
 
 <script>
   import { gsap } from "gsap";
+  import { initMoneyHeroVideo } from "@/lib/money-page-hero-video";
+
+  initMoneyHeroVideo(document.querySelector(".home-film") ?? document);
 
   document.documentElement.dataset.buildStamp = "1788367043";
 
