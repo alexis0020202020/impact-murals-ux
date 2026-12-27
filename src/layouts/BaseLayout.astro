@@ -111,7 +111,9 @@ const websiteSchema = {
     <meta name="twitter:card" content="summary_large_image" />
     {colorScheme && <meta name="color-scheme" content={colorScheme} />}
 
-    <link rel="icon" href="/assets/logo/impact-murals.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <script type="application/ld+json" set:html={toJsonLd(organizationSchema)} is:inline />
     <script type="application/ld+json" set:html={toJsonLd(websiteSchema)} is:inline />
