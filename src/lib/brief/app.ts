@@ -432,7 +432,9 @@ export class BriefApp {
     if (main) main.scrollTop = 0;
     if (this.mode === "page") {
       const top = this.root.getBoundingClientRect().top;
-      if (top < 0) this.root.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
+      // Under the site's fixed header counts as out of sight; the stylesheet's scroll margin clears it.
+      const margin = parseFloat(getComputedStyle(this.root).scrollMarginTop) || 0;
+      if (top < margin) this.root.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
     }
     this.root.querySelector<HTMLElement>(".brief-title")?.focus({ preventScroll: true });
   }
