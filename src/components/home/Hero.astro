@@ -1,7 +1,6 @@
 ---
 import { homepage } from "@/content/homepage";
 import { offers } from "@/content/offers";
-import { studio } from "@/content/studio";
 import { narrowRendition } from "@/lib/video-renditions";
 import HeroLogo from "../HeroLogo.astro";
 import Contact from "../Contact.astro";
@@ -11,21 +10,30 @@ import "@/styles/money-page.css";
 import "@/styles/murals.css";
 
 const { hero } = homepage;
-const film = studio.media.video;
-/* The film's first frame at the film's own size (src/components/editorial/EditorialPage.astro does the same). */
-const frame = studio.media.poster.replace(/-poster\.jpg$/, "-frame.jpg");
+/*
+  The opening film: a short cut made for this page from shots the studio already
+  publishes in its other films (murals at height, a painted car, interiors, an
+  unveiling), with no face in close-up. Its first frame stands in while it loads,
+  in the shape of each of the two files.
+*/
+const film = "/videos/impact-murals-home.mp4";
+const frame = "/videos/impact-murals-home-frame.jpg";
+const frameNarrow = "/videos/impact-murals-home-frame-mobile.jpg";
 ---
 
 {/*
-  The opening, on the pattern of the service pages: the studio film across the width
-  with the animated mark and the headline over it, then the three offers and the
-  contact routes on the ink, then the strip of marks.
+  The opening, on the pattern of the service pages. One order of importance: the
+  mark and the headline over the film, then the one button (email and WhatsApp stay
+  quiet beside it), then the three offers, then the strip of marks, muted.
 */}
 <div class="auto-page murals-page home-film" data-hero>
   <section id="hero" class="murals-hero surface-dark" aria-labelledby="home-title">
     <div class="murals-hero-stage">
       <div class="auto-frame murals-hero-film" data-media-state="video" data-video-state="idle">
-        <img src={frame} alt="The studio at work" loading="eager" fetchpriority="high" decoding="async" />
+        <picture>
+          <source media="(max-width: 767px)" srcset={frameNarrow} />
+          <img src={frame} alt="An artist painting a large mural from a scaffold" loading="eager" fetchpriority="high" decoding="async" />
+        </picture>
         <video
           class="auto-video"
           muted
@@ -44,10 +52,10 @@ const frame = studio.media.poster.replace(/-poster\.jpg$/, "-frame.jpg");
           type="button"
           class="auto-video-toggle"
           hidden
-          aria-label="Pause video: Studio film"
+          aria-label="Pause video: Studio work"
           data-video-toggle
-          data-label-pause="Pause video: Studio film"
-          data-label-play="Play video: Studio film"
+          data-label-pause="Pause video: Studio work"
+          data-label-play="Play video: Studio work"
         >
           <span class="auto-video-icon" aria-hidden="true"><i></i><i></i></span>
         </button>
@@ -59,6 +67,10 @@ const frame = studio.media.poster.replace(/-poster\.jpg$/, "-frame.jpg");
         <div class="auto-wrap">
           <HeroLogo class="home-film-logo" />
           <h1 id="home-title" data-hero-copy class="headline-display home-film-title">{hero.headline}</h1>
+          <div data-hero-copy class="home-film-actions">
+            <a href="/discuss-a-project" class="contact-btn contact-btn-primary home-film-cta">DISCUSS A PROJECT</a>
+            <Contact variant="compact" />
+          </div>
         </div>
       </div>
     </div>
@@ -66,13 +78,11 @@ const frame = studio.media.poster.replace(/-poster\.jpg$/, "-frame.jpg");
 
   <div class="home-film-foot surface-dark">
     <div class="auto-wrap">
-      {/* The three offers come before the contact row: on a phone they are on the first screen. */}
       <nav data-hero-copy aria-label="Go straight to an offer">
         <ul class="hm-index">
-          {offers.map((offer, index) => (
+          {offers.map((offer) => (
             <li>
               <a href={`/what-we-do/${offer.slug}`} class="hm-index-link">
-                <span class="notation hm-index-n">0{index + 1}</span>
                 <span class="hm-index-name">
                   {offer.shortTitle}
                   <span aria-hidden="true" class="hm-index-arrow">↗</span>
@@ -82,18 +92,6 @@ const frame = studio.media.poster.replace(/-poster\.jpg$/, "-frame.jpg");
           ))}
         </ul>
       </nav>
-
-      <div class="home-film-row">
-        <p data-hero-copy class="home-film-text">{hero.supportingText}</p>
-        <div data-hero-copy>
-          <Contact primaryLabel="DISCUSS A PROJECT" />
-        </div>
-      </div>
-
-      <div class="home-film-notes">
-        <a href="#offers" data-hero-copy class="editorial-link">Explore what we do <span aria-hidden="true">↓</span></a>
-        <p data-hero-copy class="image-note">ARTIST-LED / UAE · ART DIRECTION · ARTISTS · PRODUCTION</p>
-      </div>
     </div>
   </div>
 

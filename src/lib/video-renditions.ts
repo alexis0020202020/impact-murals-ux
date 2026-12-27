@@ -1,11 +1,12 @@
 /**
- * The four master films also ship a smaller file for phones, next to the full
+ * The master films and the home page's own film ship a smaller file for phones, next to the full
  * one (`name.mp4` and `name-mobile.mp4`). Components ask here instead of
  * guessing, so a film without a phone file is never pointed at a missing one.
  */
 const WITH_NARROW = new Set([
   "/videos/impact-murals-art-for-brands.mp4",
   "/videos/impact-murals-art-for-places.mp4",
+  "/videos/impact-murals-home.mp4",
   "/videos/impact-murals-public-art-large-scale-murals.mp4",
   "/videos/impact-murals-studio.mp4"
 ]);

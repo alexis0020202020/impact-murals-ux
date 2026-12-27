@@ -1,5 +1,6 @@
 ---
 import { offers } from "@/content/offers";
+import { homepage } from "@/content/homepage";
 import FractureReveal from "../FractureReveal.astro";
 import ImpactFragment from "../ImpactFragment.astro";
 import Cut from "./Cut.astro";
@@ -14,15 +15,15 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
 
   <div class="px-[var(--gutter)]" data-reveal-group>
     <p data-reveal class="body-copy-strong max-w-[24rem]">Start with what the project needs from art.</p>
+    <p data-reveal class="body-copy mt-3 max-w-[31rem]">{homepage.hero.supportingText}</p>
   </div>
 
   <!-- Stays under the header while the three offers are read: where you are, and the way to the others. -->
   <nav class="hm-rail" aria-label="Offers on this page">
     <ol>
-      {[["brands", "Brands"], ["places", "Places"], ["public", "Public Art"]].map(([key, label], index) => (
+      {[["brands", "Brands"], ["places", "Places"], ["public", "Public Art"]].map(([key, label]) => (
         <li>
           <a href={`#offer-${key}`} class="hm-rail-link" data-rail-link>
-            <span class="notation hm-rail-n" aria-hidden="true">0{index + 1}</span>
             {label}
           </a>
         </li>
@@ -59,7 +60,6 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
             ART FOR <Cut word="BRANDS" />
           </h3>
           <p class="body-copy mt-8 max-w-sm">{brands.summary}</p>
-          <p class="image-note mt-5">Activations · Live Art · Artist Collaborations · Murals</p>
           <a href={`/what-we-do/${brands.slug}`} class="hm-go mt-7" data-offer-link="art-for-brands">Art for Brands <span aria-hidden="true">↗</span></a>
         </div>
 
@@ -89,7 +89,6 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
             ART FOR <Cut word="PLACES" />
           </h3>
           <p class="body-copy mt-8 max-w-sm">{places.summary}</p>
-          <p class="image-note mt-5">Murals · Commissioned Artworks · Canvases · Site-Specific Art</p>
           <a href={`/what-we-do/${places.slug}`} class="hm-go mt-7" data-offer-link="art-for-places">Art for Places <span aria-hidden="true">↗</span></a>
         </div>
 
@@ -137,7 +136,6 @@ const publicArt = offers.find((offer) => offer.key === "public-art")!;
           </h3>
           <p class="body-copy-strong mt-8 max-w-sm">Creative intent, built for the real site.</p>
           <p class="body-copy mt-4 max-w-sm">{publicArt.summary}</p>
-          <p class="image-note mt-5">Murals · Facades · Public Art · Multi-Site Programmes</p>
           <a href={`/what-we-do/${publicArt.slug}`} class="hm-go mt-7" data-offer-link="public-art">Public Art <span aria-hidden="true">↗</span></a>
         </div>
 
