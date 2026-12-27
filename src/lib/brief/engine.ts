@@ -1,11 +1,12 @@
 /**
- * The brief's logic, with no DOM in it: which service a link names, the steps of
- * a journey, what a step needs before it lets the visitor on, and how a finished
- * brief becomes the payload the studio receives.
+ * The brief's logic, with no DOM in it: which service a link names, the groups of
+ * fields of a journey, what each needs before the brief can go, and how a
+ * finished brief becomes the payload the studio receives.
  *
  * Everything here is pure and is exercised directly by tests/brief.test.mjs.
  */
 import {
+  DEFAULT_SERVICE,
   FORM_NAME,
   PILLARS,
   capabilityServices,
@@ -118,6 +119,11 @@ export function createState(service = ""): BriefState {
 
 export function stepsFor(serviceId: string): Step[] {
   return getService(serviceId)?.steps ?? [];
+}
+
+/** The visitor need not name a project type: an unnamed one is filed under the default. */
+export function withDefaultService(state: BriefState): BriefState {
+  return state.service ? state : { ...state, service: DEFAULT_SERVICE };
 }
 
 /* ----------------------------------------------------------------- answers */

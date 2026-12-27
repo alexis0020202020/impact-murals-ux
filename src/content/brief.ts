@@ -6,6 +6,9 @@
  * that service already chosen. Adding a service is one `journey(...)` line in
  * this file (the engine in src/lib/brief/ reads it).
  *
+ * The enquiry is one screen. A journey's "steps" are only groups of fields (the
+ * project, then the contact): they are drawn together and checked together.
+ *
  * Rules for what is written here:
  *   - No price, minimum order, budget range or timescale is ever stated or
  *     implied. Budget is an optional free line that the visitor fills or not.
@@ -95,15 +98,15 @@ export interface Service {
 /* ------------------------------------------------------------------ shared */
 
 /**
- * Every journey has the same two screens, so a first enquiry takes under a
- * minute: a free description, then contact details. Location, timing, budget
- * and references sit under one quiet "add details" link on the first screen.
- * Only the name and one way to reach the visitor are required.
+ * Every journey asks the same short things on one screen: a free description,
+ * a name, and an email or a phone number. Company, location, timing, budget and
+ * references sit under one quiet "add details" link. Only the name and one way
+ * to reach the visitor are required.
  *
  * Field ids are shared by every service, so what a visitor has typed survives a
  * change of service.
  */
-const DETAILS_LABEL = "Add location, date, budget or references";
+const DETAILS_LABEL = "Add files, date, budget or other details";
 
 function projectStep(hint: string): Step {
   return {
@@ -138,7 +141,7 @@ const contact: Step = {
   hint: "Your name and an email or phone number are enough.",
   fields: [
     { id: "name", kind: "text", label: "Name", slot: "name", required: true, input: "text", autocomplete: "name" },
-    { id: "company", kind: "text", label: "Company", slot: "company", input: "text", autocomplete: "organization" },
+    { id: "company", kind: "text", label: "Company", slot: "company", more: true, input: "text", autocomplete: "organization" },
     { id: "email", kind: "text", label: "Email", slot: "email", alternative: true, input: "email", autocomplete: "email", placeholder: "you@example.com" },
     { id: "phone", kind: "text", label: "Phone or WhatsApp", slot: "phone", alternative: true, input: "tel", autocomplete: "tel", placeholder: "+971 …" }
   ]
@@ -209,11 +212,16 @@ export const offerServices: Record<string, string> = {
   unsure: "exploring"
 };
 
+/** What an enquiry is filed under when the visitor names no project type. */
+export const DEFAULT_SERVICE = "other";
+
 export const briefCopy = {
-  pickerTopic: "Your project",
-  pickerTitle: "What are you planning?",
+  title: "Tell us about your project",
+  intro: "A few lines are enough. We read every enquiry ourselves and will come back to you personally.",
+  serviceLabel: "Project type",
+  serviceNone: "Choose one",
+  contactNote: "An email or a phone number is enough.",
   detailsLabel: DETAILS_LABEL,
-  sentTopic: "Received",
   sentTitle: "Thank you. We have your enquiry.",
   sentHint: "We read every enquiry ourselves and will come back to you personally.",
   sendLabel: "Send enquiry",

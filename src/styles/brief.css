@@ -1,11 +1,11 @@
 /*
   The project brief, drawn in the site's own vocabulary: cream paper, ink, the
-  display face set tight and capitalised for the question, mono for notations,
-  hairline rules between choices and the signal tick cut at the angle of the
-  logo's fracture (skewX -22deg) as the one accent.
+  display face set tight and capitalised for the title, and the signal colour
+  for the one thing to press. It is a single screen: project type, description,
+  name, email or phone, send.
 
   One stylesheet for both ways of showing it: the full-screen sheet over a page
-  (`dialog.brief--overlay`) and the sheet set into /discuss-a-project
+  (`dialog.brief--overlay`) and the form set into /discuss-a-project
   (`.brief--page`). Everything is scoped under `.brief`. The sheet keeps its
   palette under a phone's automatic dark mode.
 
@@ -21,6 +21,8 @@ html.brief-lock {
   --brief-gutter: 1.25rem;
   --brief-line: var(--color-stone-line);
   --brief-ease: cubic-bezier(0.32, 0, 0.2, 1);
+  --brief-accent: color-mix(in srgb, var(--color-signal) 86%, var(--color-ink));
+  --brief-danger: #a8341a;
   box-sizing: border-box;
   background: var(--color-paper);
   color: var(--color-ink);
@@ -68,16 +70,11 @@ dialog.brief::backdrop {
   background: var(--color-paper);
 }
 
-.brief-shell {
+.brief--overlay .brief-shell {
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
   min-height: 0;
-}
-
-.brief--page .brief-shell {
-  grid-template-rows: auto minmax(0, 1fr);
-  min-height: clamp(30rem, 72svh, 44rem);
 }
 
 .brief-bar {
@@ -86,6 +83,7 @@ dialog.brief::backdrop {
   justify-content: space-between;
   height: 3.5rem;
   padding-inline: var(--brief-gutter);
+  border-bottom: 1px solid var(--brief-line);
 }
 
 @media (min-width: 768px) {
@@ -101,17 +99,16 @@ dialog.brief::backdrop {
 .brief-close {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   min-height: 2.75rem;
   margin-right: -0.4rem;
   padding: 0 0.4rem;
   border: 0;
   background: none;
   color: var(--color-ink);
-  font-family: var(--font-notation);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -129,49 +126,13 @@ dialog.brief::backdrop {
   transform: rotate(90deg);
 }
 
-/* The progress line: ink, with the signal tick cut at the logo's angle at its head. */
-.brief-progress {
-  position: relative;
-  height: 2px;
-  /* The tick leans past the line at the end; it must not widen the page. */
-  overflow-x: clip;
-  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
-}
-
-.brief-progress-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--color-ink);
-  transform: scaleX(var(--p, 0));
-  transform-origin: left;
-  transition: transform 0.65s cubic-bezier(0.65, 0, 0.2, 1);
-}
-
-.brief-progress-tick {
-  position: absolute;
-  top: -6px;
-  left: calc(var(--p, 0) * 100%);
-  width: 3px;
-  height: 14px;
-  background: var(--color-signal);
-  opacity: calc(var(--p, 0) * 40);
-  transform: translateX(-100%) skewX(-22deg);
-  transition:
-    left 0.65s cubic-bezier(0.65, 0, 0.2, 1),
-    opacity 0.3s ease;
-}
-
-.brief-main {
+.brief--overlay .brief-main {
   min-height: 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-stone-line) transparent;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-}
-
-.brief--page .brief-main {
-  overflow: visible;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-stone-line) transparent;
 }
 
 /* ------------------------------------------------------------------- grid */
@@ -180,160 +141,207 @@ dialog.brief::backdrop {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  min-height: 100%;
-  padding: 1.5rem var(--brief-gutter) 2.25rem;
-  row-gap: 1.35rem;
+  row-gap: 1.75rem;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 1.75rem var(--brief-gutter) calc(2.5rem + env(safe-area-inset-bottom));
 }
 
-.brief-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.9rem;
+@media (min-width: 1024px) {
+  .brief--overlay .brief-form {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 5rem;
+    max-width: 76rem;
+    padding-block: 3.5rem;
+  }
+
+  .brief--overlay .brief-aside {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .brief--overlay .brief-direct {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .brief--overlay .brief-step {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* On its own page the heading and the introduction belong to the page itself. */
+.brief--page .brief-form {
+  max-width: none;
   margin: 0;
+  padding: 0;
 }
 
-.brief-count {
-  font-family: var(--font-notation);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--color-ink);
-}
-
-.brief-count-total {
-  color: var(--color-stone);
-}
-
-.brief-topic {
-  margin: 0;
-  font-family: var(--font-notation);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-stone);
-}
-
-.brief-service {
-  display: flex;
-  align-items: baseline;
-  flex-basis: 100%;
-  gap: 0.9rem;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 560;
-  letter-spacing: -0.01em;
-}
-
-.brief-service::before {
-  content: "";
-  align-self: center;
-  flex: none;
-  width: 3px;
-  height: 0.95em;
-  background: var(--color-signal);
-  transform: skewX(-22deg);
+.brief--page .brief-form[data-view="form"] .brief-aside {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .brief-step {
   min-width: 0;
 }
 
-@media (min-width: 1024px) {
-  .brief-form {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    align-content: stretch;
-    column-gap: 3rem;
-    padding-block: 3.5rem;
-  }
-
-  .brief--page .brief-form {
-    padding-block: 3rem;
-  }
-
-  .brief-meta {
-    grid-column: 1;
-    grid-row: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.65rem;
-    align-self: start;
-  }
-
-  .brief-count {
-    font-family: var(--font-display);
-    font-size: clamp(4rem, 6.4vw, 6.25rem);
-    font-weight: 560;
-    letter-spacing: -0.055em;
-    line-height: 0.85;
-  }
-
-  .brief-count-total {
-    font-family: var(--font-notation);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-  }
-
-  .brief-service {
-    flex-basis: auto;
-    margin-top: 1.25rem;
-  }
-
-  .brief-step {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    max-width: 46rem;
-  }
-}
-
-/* --------------------------------------------------------------- the step */
+/* ------------------------------------------------------------------ title */
 
 .brief-title {
-  max-width: 17ch;
+  max-width: 14ch;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 8.6vw, 2.75rem);
+  font-size: clamp(1.9rem, 8.4vw, 2.6rem);
   font-weight: 610;
   line-height: 0.98;
   letter-spacing: -0.04em;
   text-transform: uppercase;
   text-wrap: balance;
-  overflow-wrap: anywhere;
   outline: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .brief-title {
-    max-width: 19ch;
-    font-size: clamp(2.5rem, 4.2vw, 3.9rem);
+    font-size: clamp(2.75rem, 4vw, 3.6rem);
   }
 }
 
-.brief-hint {
-  max-width: 46ch;
-  margin: 0.95rem 0 0;
+.brief-intro {
+  max-width: 40ch;
+  margin: 0.9rem 0 0;
   color: var(--color-paper-dim);
   font-size: 1rem;
   line-height: 1.55;
 }
 
+/* ----------------------------------------------------------------- fields */
+
 .brief-fields {
   display: grid;
-  gap: 1.75rem;
-  margin-top: 1.6rem;
-}
-
-@media (min-width: 768px) {
-  .brief-fields { margin-top: 2.1rem; }
+  gap: 1.05rem;
 }
 
 .brief-field {
   min-width: 0;
 }
 
-/* The quiet "add details" link of the first screen: location, date, budget, references. */
+.brief-label {
+  display: block;
+  margin: 0 0 0.4rem;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.brief-optional {
+  color: var(--color-stone);
+  font-weight: 400;
+}
+
+.brief-note {
+  margin: 0.45rem 0 0;
+  color: var(--color-stone);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.brief-note--above {
+  margin: -0.15rem 0 0.55rem;
+}
+
+.brief-pair {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 600px) {
+  .brief-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.brief-input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--brief-line);
+  border-radius: 0;
+  background: var(--color-paper-bright);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.brief-input:hover {
+  border-color: var(--color-stone);
+}
+
+.brief-input:focus {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+.brief-input::placeholder {
+  color: color-mix(in srgb, var(--color-stone) 75%, transparent);
+}
+
+.brief-input--long {
+  min-height: 6.75rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.brief-input[aria-invalid="true"] {
+  border-color: var(--brief-danger);
+}
+
+.brief-input[aria-invalid="true"]:focus {
+  box-shadow: inset 0 0 0 1px var(--brief-danger);
+}
+
+.brief-select {
+  position: relative;
+}
+
+.brief-select select:not([multiple]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.brief-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.05rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--color-ink);
+  border-bottom: 1.5px solid var(--color-ink);
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+/* ---------------------------------------------------------------- details */
+
 .brief-more {
   min-width: 0;
 }
@@ -385,64 +393,25 @@ dialog.brief::backdrop {
   transform: rotate(0deg);
 }
 
-@media (hover: hover) {
-  .brief-more-toggle:hover .brief-more-plus {
-    background: var(--color-ink);
-  }
-
-  .brief-more-toggle:hover .brief-more-plus::before,
-  .brief-more-toggle:hover .brief-more-plus::after {
-    background: var(--color-paper);
-  }
-}
-
 .brief-more-fields {
   display: grid;
-  gap: 1.4rem;
-  margin-top: 1rem;
+  gap: 1.25rem;
+  margin-top: 0.9rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .brief-more-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
+    column-gap: 1rem;
   }
 
   .brief-more-fields .brief-files {
     grid-column: 1 / -1;
   }
-
-  .brief-step[data-step="contact"] .brief-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
-  }
 }
 
-.brief-label {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-notation);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-stone);
-}
+/* ------------------------------------------------------------------ files */
 
-.brief-optional {
-  opacity: 0.75;
-}
-
-.brief-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* ---------------------------------------------------------------- choices */
-
-.brief-pick,
 .brief-file-input {
   position: absolute;
   width: 1px;
@@ -452,212 +421,14 @@ dialog.brief::backdrop {
   pointer-events: none;
 }
 
-.brief-options {
-  border-bottom: 1px solid var(--brief-line);
-}
-
-.brief-option {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.7rem minmax(0, 1fr) 0.75rem;
-  align-items: center;
-  gap: 1rem;
-  min-height: 3.6rem;
-  padding: 0.8rem 0;
-  border-top: 1px solid var(--brief-line);
-  cursor: pointer;
-  transition:
-    padding 0.28s var(--brief-ease),
-    background-color 0.22s ease,
-    color 0.22s ease,
-    border-color 0.22s ease;
-}
-
-.brief-option:hover {
-  border-top-color: var(--color-ink);
-  padding-left: 0.6rem;
-}
-
-.brief-option:has(.brief-pick:checked) {
-  padding-inline: 0.9rem;
-  border-top-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper-bright);
-}
-
-.brief-option:has(.brief-pick:focus-visible),
-.brief-chip:has(.brief-pick:focus-visible),
-.brief-drop:has(.brief-file-input:focus-visible) {
-  outline: 2px solid var(--color-signal);
-  outline-offset: 3px;
-}
-
-.brief-key {
-  display: grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1px solid var(--brief-line);
-  color: var(--color-stone);
-  font-family: var(--font-notation);
-  font-size: 11px;
-  transition:
-    border-color 0.22s ease,
-    color 0.22s ease;
-}
-
-.brief-option:has(.brief-pick:checked) .brief-key {
-  border-color: color-mix(in srgb, var(--color-paper-bright) 55%, transparent);
-  color: var(--color-paper-bright);
-}
-
-.brief-option-body {
-  display: grid;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.brief-option-label {
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 4.6vw, 1.4rem);
-  font-weight: 560;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.brief-option-hint {
-  color: var(--color-stone);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  transition: color 0.22s ease;
-}
-
-.brief-option:has(.brief-pick:checked) .brief-option-hint {
-  color: color-mix(in srgb, var(--color-paper-bright) 72%, transparent);
-}
-
-.brief-mark {
-  width: 3px;
-  height: 1.1rem;
-  background: var(--color-signal);
-  opacity: 0;
-  transform: skewX(-22deg) scaleY(0.4);
-  transition:
-    opacity 0.22s ease,
-    transform 0.3s var(--brief-ease);
-}
-
-.brief-option:has(.brief-pick:checked) .brief-mark {
-  opacity: 1;
-  transform: skewX(-22deg) scaleY(1);
-}
-
-.brief-follow {
-  display: grid;
-  gap: 0.2rem;
-  padding: 0.9rem 0 1.1rem 2.7rem;
-  border-top: 1px solid var(--brief-line);
-}
-
-.brief-follow[hidden] {
-  display: none;
-}
-
-.brief-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.brief-chip span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.9rem;
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--brief-line);
-  font-size: 0.9375rem;
-  line-height: 1.2;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.brief-chip:hover span {
-  border-color: var(--color-ink);
-}
-
-.brief-chip .brief-pick:checked + span {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper-bright);
-}
-
-/* ------------------------------------------------------------------ input */
-
-.brief-input {
-  display: block;
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.65rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--brief-line);
-  border-radius: 0;
-  background: transparent;
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 1.125rem;
-  line-height: 1.3;
-  outline: none;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.brief-input::placeholder {
-  color: color-mix(in srgb, var(--color-stone) 70%, transparent);
-}
-
-.brief-input:focus {
-  border-bottom-color: var(--color-ink);
-  box-shadow: 0 1px 0 0 var(--color-ink);
-}
-
-.brief-input--lone {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 5.6vw, 2rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.brief-input--long {
-  min-height: 9.5rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--brief-line);
-  line-height: 1.5;
-  resize: vertical;
-}
-
-.brief-input--long:focus {
-  border-color: var(--color-ink);
-  box-shadow: none;
-}
-
-.brief-input[aria-invalid="true"] {
-  border-color: #a8341a;
-}
-
-/* ------------------------------------------------------------------ files */
-
 .brief-drop {
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--brief-line);
+  gap: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px dashed var(--color-stone);
   cursor: pointer;
   transition:
     border-color 0.2s ease,
@@ -670,27 +441,29 @@ dialog.brief::backdrop {
   background: var(--color-paper-bright);
 }
 
+.brief-drop:has(.brief-file-input:focus-visible) {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
 .brief-drop-plus {
   display: grid;
   place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2rem;
+  height: 2rem;
   border: 1px solid var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
 .brief-drop-text {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.1rem;
 }
 
 .brief-drop-title {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 560;
-  letter-spacing: -0.02em;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 .brief-drop-note {
@@ -723,16 +496,16 @@ dialog.brief::backdrop {
 
 .brief-file-size {
   color: var(--color-stone);
-  font-family: var(--font-notation);
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 /* ------------------------------------------------------- messages, actions */
 
 .brief-error {
-  margin: 0.55rem 0 0;
-  color: #a8341a;
+  margin: 0.45rem 0 0;
+  color: var(--brief-danger);
   font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1.4;
 }
 
@@ -748,122 +521,79 @@ dialog.brief::backdrop {
   line-height: 1.5;
 }
 
-.brief-privacy {
-  max-width: 44ch;
-  margin: 1.4rem 0 0;
-  color: var(--color-stone);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-
-.brief-privacy a,
-.brief-direct a {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .brief-actions {
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  margin-top: 1.9rem;
+  margin-top: 1.1rem;
 }
 
 .brief-actions--end {
   flex-wrap: wrap;
 }
 
-.brief-back,
-.brief-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-ink);
-  font-family: var(--font-notation);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.brief-link {
-  min-height: 0;
-  font-size: 10px;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.brief-back .brief-arrow {
-  transition: transform 0.25s var(--brief-ease);
-}
-
-.brief-back:hover .brief-arrow {
-  transform: translateX(-3px);
-}
-
 .brief-next {
   display: inline-flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
-  min-height: 3.25rem;
+  min-height: 3.5rem;
   padding: 0 1.4rem;
-  border: 1px solid var(--color-ink);
-  background: var(--color-ink);
+  border: 1px solid var(--brief-accent);
+  background: var(--brief-accent);
   color: var(--color-paper-bright);
-  font-family: var(--font-notation);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
-    color 0.2s ease;
+    border-color 0.2s ease;
 }
 
-.brief-next .brief-arrow {
-  color: var(--color-signal);
-  transition: transform 0.25s var(--brief-ease);
+.brief-actions--end .brief-next {
+  flex: none;
+  min-width: 12rem;
 }
 
 .brief-next:hover {
-  background: transparent;
-  color: var(--color-ink);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+}
+
+.brief-next .brief-arrow {
+  transition: transform 0.25s var(--brief-ease);
 }
 
 .brief-next:hover .brief-arrow {
   transform: translateX(3px);
 }
 
-.brief-next:disabled,
-.brief-back:disabled {
-  opacity: 0.55;
+.brief-next:disabled {
+  opacity: 0.6;
   cursor: progress;
 }
 
-.brief-back:focus-visible,
+.brief-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
 .brief-next:focus-visible,
 .brief-close:focus-visible,
-.brief-link:focus-visible,
-.brief-input:focus-visible {
-  outline: 2px solid var(--color-signal);
+.brief-link:focus-visible {
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
-}
-
-/* A field already shows focus with its heavier underline; a box around it would only double it. */
-.brief-input:focus-visible {
-  outline: none;
-}
-
-.brief-input--long:focus {
-  border-color: var(--color-ink);
-  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 
 .brief-arrow {
@@ -876,22 +606,20 @@ dialog.brief::backdrop {
   stroke-linejoin: round;
 }
 
-.brief-enter {
-  display: none;
+.brief-privacy {
+  margin: 0.75rem 0 0;
   color: var(--color-stone);
-  font-family: var(--font-notation);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .brief-enter { display: inline; }
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .brief-recap {
   display: grid;
-  gap: 0.3rem;
+  gap: 0.1rem;
+  margin: 0;
+}
+
+.brief-recap .brief-label {
   margin: 0;
 }
 
@@ -905,21 +633,21 @@ dialog.brief::backdrop {
 /* -------------------------------------------------------- direct contacts */
 
 .brief-direct {
-  grid-column: 1;
-  align-self: end;
-  margin: 1.5rem 0 0;
-  color: var(--color-stone);
-  font-family: var(--font-notation);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin: 0;
+  color: var(--color-paper-dim);
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-@media (min-width: 1024px) {
-  .brief-direct {
-    grid-row: 2;
-    margin: 0;
-  }
+.brief-direct a,
+.brief-privacy a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.brief-direct a {
+  font-weight: 600;
 }
 
 .brief-trap {
@@ -930,27 +658,6 @@ dialog.brief::backdrop {
   overflow: hidden;
 }
 
-/* ------------------------------------------------- phone: reachable actions */
-
-@media (max-width: 767px) {
-  .brief-actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    margin: 1.5rem calc(var(--brief-gutter) * -1) 0;
-    padding: 0.9rem var(--brief-gutter) calc(0.9rem + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, var(--color-paper) 72%, color-mix(in srgb, var(--color-paper) 0%, transparent));
-  }
-
-  .brief-actions .brief-next {
-    flex: 1;
-  }
-
-  .brief-actions--end .brief-next {
-    flex: none;
-  }
-}
-
 /* ----------------------------------------------------------------- motion */
 
 @media (prefers-reduced-motion: reduce) {
@@ -959,40 +666,4 @@ dialog.brief::backdrop {
   .brief *::after {
     transition-duration: 0.01ms !important;
   }
-}
-
-/* No keyboard on a touch screen: the option letters are only noise there. */
-@media (hover: none) {
-  .brief-option {
-    grid-template-columns: minmax(0, 1fr) 0.75rem;
-  }
-
-  .brief-key {
-    display: none;
-  }
-
-  .brief-follow {
-    padding-left: 0;
-  }
-}
-
-/* A long list (the service picker, or seven choices and more): two columns on a wide screen keep it in one view. */
-@media (min-width: 1024px) {
-  .brief-step:has(.brief-options--grid) {
-    max-width: 58rem;
-  }
-
-  .brief-options--grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2.5rem;
-  }
-
-  .brief-options--grid .brief-follow {
-    grid-column: 1 / -1;
-  }
-}
-
-.brief-more-fields .brief-input {
-  font-size: 1rem;
 }
